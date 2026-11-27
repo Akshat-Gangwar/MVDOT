@@ -1,0 +1,149 @@
+{
+  "alignment_rate": 0.5,
+  "anchor_count": 5000,
+  "canonical_row_mappings_loaded": false,
+  "cicids_root": "C:\\Users\\aksha\\OneDrive\\Documents\\CICIDS",
+  "config": {
+    "aligned_subset_count": 5000,
+    "alignment_rate": 0.5,
+    "device": "cpu",
+    "model": {
+      "hidden_dims": [
+        16,
+        12
+      ],
+      "input_dims": [
+        7,
+        16,
+        14,
+        23
+      ],
+      "latent_dim": 8,
+      "num_clusters": 4
+    },
+    "name": "cicids2017_four_view_10000_one_epoch_smoke",
+    "seed": 20261017,
+    "subset_size": 10000,
+    "training": {
+      "center_learning_rate": 0.0001,
+      "epochs": 1,
+      "graph_neighbors": 3,
+      "graph_weight": 0.0001,
+      "learning_rate": 0.0001,
+      "mass_momentum": 0.8,
+      "matching_chunk_size": 512,
+      "matching_epsilon": 0.2,
+      "matching_iterations": 100,
+      "matching_marginal_tolerance": 0.001,
+      "matching_neighbors": 3,
+      "transport_epsilon": 0.2,
+      "transport_iterations": 100
+    }
+  },
+  "config_path": "C:\\Users\\aksha\\OneDrive\\Documents\\Arman MVDOT\\mvdot-reproduction\\configs\\cicids2017_10000_smoke.json",
+  "control_run": "C:\\Users\\aksha\\OneDrive\\Documents\\Arman MVDOT\\mvdot-reproduction\\experiments\\cicids4_diagnostic_20261017T175415522511Z_135ddbb3",
+  "explicit_center_updates": 1,
+  "explicit_mass_updates": 1,
+  "joint_optimizer": "Adam over all named parameters except centers; centers updated explicitly from fixed-plan transport gradient; masses updated explicitly from transport plans",
+  "joint_optimizer_updates": 1,
+  "labels_loaded": false,
+  "order": [
+    "same seeded random model construction as control",
+    "5 reconstruction-only autoencoder warmup epochs",
+    "barycenter initialization from post-warmup encoder latents using the existing spherical k-means helper, seed unchanged, 10 iterations",
+    "one joint full-batch epoch using the unchanged smoke objective and explicit center/mass updates"
+  ],
+  "paper_fidelity_note": "Smoke wiring check only; pairwise plans and star inference are documented four-view approximations, not exact paper equivalence.",
+  "paper_order_source": "scripts/train_paper_mvdot.py: warmup_autoencoders -> initialize_barycenter -> build_joint_optimizer -> joint epochs",
+  "seed": 20261017,
+  "selected_rows": 10000,
+  "unaligned_count": 5000,
+  "view_shapes": [
+    [
+      10000,
+      7
+    ],
+    [
+      10000,
+      16
+    ],
+    [
+      10000,
+      14
+    ],
+    [
+      10000,
+      23
+    ]
+  ],
+  "warmup": {
+    "batch_size": 512,
+    "drop_last": true,
+    "epochs": 5,
+    "learning_rate": 0.0001,
+    "objective": "sum of the four per-view MSE reconstruction losses",
+    "optimizer": "Adam over only autoencoders.* parameters",
+    "parameter_scope_verification": {
+      "autoencoder_parameter_count": 48,
+      "centers_bitwise_unchanged": true,
+      "changed_only_autoencoders": true,
+      "changed_parameter_names": [
+        "autoencoders.0.decoder.0.bias",
+        "autoencoders.0.decoder.0.weight",
+        "autoencoders.0.decoder.2.bias",
+        "autoencoders.0.decoder.2.weight",
+        "autoencoders.0.decoder.4.bias",
+        "autoencoders.0.decoder.4.weight",
+        "autoencoders.0.encoder.0.bias",
+        "autoencoders.0.encoder.0.weight",
+        "autoencoders.0.encoder.2.bias",
+        "autoencoders.0.encoder.2.weight",
+        "autoencoders.0.encoder.4.bias",
+        "autoencoders.0.encoder.4.weight",
+        "autoencoders.1.decoder.0.bias",
+        "autoencoders.1.decoder.0.weight",
+        "autoencoders.1.decoder.2.bias",
+        "autoencoders.1.decoder.2.weight",
+        "autoencoders.1.decoder.4.bias",
+        "autoencoders.1.decoder.4.weight",
+        "autoencoders.1.encoder.0.bias",
+        "autoencoders.1.encoder.0.weight",
+        "autoencoders.1.encoder.2.bias",
+        "autoencoders.1.encoder.2.weight",
+        "autoencoders.1.encoder.4.bias",
+        "autoencoders.1.encoder.4.weight",
+        "autoencoders.2.decoder.0.bias",
+        "autoencoders.2.decoder.0.weight",
+        "autoencoders.2.decoder.2.bias",
+        "autoencoders.2.decoder.2.weight",
+        "autoencoders.2.decoder.4.bias",
+        "autoencoders.2.decoder.4.weight",
+        "autoencoders.2.encoder.0.bias",
+        "autoencoders.2.encoder.0.weight",
+        "autoencoders.2.encoder.2.bias",
+        "autoencoders.2.encoder.2.weight",
+        "autoencoders.2.encoder.4.bias",
+        "autoencoders.2.encoder.4.weight",
+        "autoencoders.3.decoder.0.bias",
+        "autoencoders.3.decoder.0.weight",
+        "autoencoders.3.decoder.2.bias",
+        "autoencoders.3.decoder.2.weight",
+        "autoencoders.3.decoder.4.bias",
+        "autoencoders.3.decoder.4.weight",
+        "autoencoders.3.encoder.0.bias",
+        "autoencoders.3.encoder.0.weight",
+        "autoencoders.3.encoder.2.bias",
+        "autoencoders.3.encoder.2.weight",
+        "autoencoders.3.encoder.4.bias",
+        "autoencoders.3.encoder.4.weight"
+      ],
+      "masses_bitwise_unchanged": true,
+      "nonparameter_buffers_bitwise_unchanged": true,
+      "shared_mapping_bitwise_unchanged": true
+    },
+    "shuffle_rng": "global PyTorch RNG seeded with the experiment seed, matching the reference entry point's DataLoader pattern",
+    "total_optimizer_updates": 95,
+    "updates_per_epoch": 19
+  },
+  "warmup_source_semantics": "training.paper_training.warmup_autoencoders uses Adam on autoencoder parameters only and sums per-view batch MSE; four-view adaptation retains that definition with four views"
+}

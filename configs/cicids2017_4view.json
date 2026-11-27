@@ -1,0 +1,68 @@
+{
+  "experiment": {
+    "name": "cicids2017_four_view_stage2",
+    "stage": 2,
+    "alignment_rates": [0.0, 0.25, 0.5, 0.75, 1.0],
+    "sample_count": 10000,
+    "sample_selection_seed": 20261007,
+    "alignment_seed": 20261008
+  },
+  "data": {
+    "cicids_root": "C:/Users/aksha/OneDrive/Documents/CICIDS",
+    "experiment_root": "outputs/mvdot_experiments/n_10000_seed_20261007",
+    "view_names": [
+      "view_1_flow_traffic",
+      "view_2_packet",
+      "view_3_tcp_connection",
+      "view_4_temporal"
+    ],
+    "feature_dims": [7, 16, 14, 23],
+    "stored_dtype": "float32",
+    "load_mode": "read-only memory map, gather observed_order rows only",
+    "training_fields": ["four feature tensors", "common Boolean anchor mask"],
+    "labels_or_row_ids_in_training": false
+  },
+  "model": {
+    "class": "models.four_view_mvdot.FourViewMvDOT",
+    "input_dims": [7, 16, 14, 23],
+    "num_clusters": 20,
+    "latent_dim": 128,
+    "hidden_dims": [500, 500, 2000],
+    "independent_view_autoencoders": 4,
+    "shared_common_space_mapping": true,
+    "shared_barycenter_centers": 20,
+    "transport_plans": 4
+  },
+  "transport": {
+    "solver": "ot.paper_sinkhorn.sinkhorn",
+    "epsilon": 0.1,
+    "iterations": 80,
+    "source_marginal": "uniform over rows within each view",
+    "target_marginal": "shared barycenter masses"
+  },
+  "matching": {
+    "enabled": true,
+    "pairing": "all six unordered pairs, processed sequentially",
+    "pair_weight_rule": "2 * normalized_view_reliability_i * normalized_view_reliability_j, renormalized across positive eligible pairs",
+    "eligible_minimum_unaligned_samples": 2,
+    "zero_weight_pair": "skipped and reported; no redistribution after a solver failure",
+    "no_positive_eligible_pairs": "finite zero scalar loss with six diagnostics",
+    "candidate_support": "union of sparse affinity top-k in both directions and four deterministic fallback derangements",
+    "dense_pairwise_matrices": false,
+    "sinkhorn": "custom sparse log-domain balanced Sinkhorn with residual diagnostics"
+  },
+  "inference": {
+    "enabled": true,
+    "reference_rule": "minimum total per-view sample-to-barycenter transport cost",
+    "plans": "three reference-incident sparse plans, solved sequentially",
+    "realignment": "row or column conditional plan weights according to pair orientation",
+    "fusion": "transport-cost inverse-weighted common-space arithmetic mean; no extra L2 normalization",
+    "cycle_consistency": false
+  },
+  "scope": {
+    "matching": true,
+    "inference": true,
+    "training_run": false,
+    "notes": "Stage 2 matching and inference components added; no full training run or experiment outputs are generated."
+  }
+}

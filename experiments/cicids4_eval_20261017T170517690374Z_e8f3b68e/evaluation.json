@@ -1,0 +1,42 @@
+{
+  "metrics": {
+    "ACC": 0.8138,
+    "ARI": null,
+    "NMI": null,
+    "ground_truth_class_count": 12,
+    "ground_truth_class_distribution": {
+      "BENIGN": 8273,
+      "Bot": 11,
+      "DDoS": 478,
+      "DoS GoldenEye": 39,
+      "DoS Hulk": 760,
+      "DoS Slowhttptest": 20,
+      "DoS slowloris": 18,
+      "FTP-Patator": 27,
+      "PortScan": 354,
+      "SSH-Patator": 11,
+      "Web Attack \ufffd Brute Force": 7,
+      "Web Attack \ufffd XSS": 2
+    },
+    "label_source": "C:\\Users\\aksha\\OneDrive\\Documents\\CICIDS\\outputs\\labels.csv.gz",
+    "predicted_cluster_distribution": {
+      "1": 1,
+      "2": 9846,
+      "3": 153
+    },
+    "reference_view_index": 1,
+    "reference_view_name": "view_2_packet",
+    "row_mapping": "prediction position -> selected reference view observed_order -> labels.csv.gz row_index",
+    "sample_scope": "10,000-row seeded sample from the deduplicated retained CICIDS rows; not full-dataset performance",
+    "samples": 10000,
+    "training_or_matching_used_hidden_row_mappings": false,
+    "training_or_matching_used_labels": false,
+    "unverified_metrics": [
+      "NMI: scikit-learn is unavailable; no fallback was used",
+      "ARI: scikit-learn is unavailable; no fallback was used"
+    ]
+  },
+  "saved_run_dir": "C:\\Users\\aksha\\OneDrive\\Documents\\Arman MVDOT\\mvdot-reproduction\\experiments\\cicids4_10000_smoke_20261017T164655559Z_32385169",
+  "selected_rows": 10000,
+  "source_alignment_manifest": "C:\\Users\\aksha\\OneDrive\\Documents\\CICIDS\\outputs\\mvdot_experiments\\n_10000_seed_20261007\\align_050\\manifest.json"
+}

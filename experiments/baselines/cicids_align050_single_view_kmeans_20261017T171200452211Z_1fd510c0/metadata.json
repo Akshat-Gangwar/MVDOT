@@ -1,0 +1,184 @@
+{
+  "baseline": "four isolated single-view KMeans fits",
+  "configuration": {
+    "best_initialization_selection": "minimum feature-only squared Euclidean inertia",
+    "empty_cluster_policy": "warn and retain previous center",
+    "implementation": "scipy.cluster.vq.kmeans2",
+    "initialization": "k-means++",
+    "k": 4,
+    "max_iter": 300,
+    "n_init": 10,
+    "seed": 20261017,
+    "seed_per_view": {
+      "view_1_flow_traffic": 20261017,
+      "view_2_packet": 20261027,
+      "view_3_tcp_connection": 20261037,
+      "view_4_temporal": 20261047
+    }
+  },
+  "evaluation_metrics": {
+    "view_1_flow_traffic": {
+      "ACC": 0.5815,
+      "ARI": null,
+      "NMI": null,
+      "predicted_cluster_distribution": {
+        "0": 6392,
+        "1": 7,
+        "2": 454,
+        "3": 3147
+      },
+      "unverified_metrics": [
+        "NMI: scikit-learn is unavailable; no fallback was used",
+        "ARI: scikit-learn is unavailable; no fallback was used"
+      ]
+    },
+    "view_2_packet": {
+      "ACC": 0.5186,
+      "ARI": null,
+      "NMI": null,
+      "predicted_cluster_distribution": {
+        "0": 5195,
+        "1": 3491,
+        "2": 125,
+        "3": 1189
+      },
+      "unverified_metrics": [
+        "NMI: scikit-learn is unavailable; no fallback was used",
+        "ARI: scikit-learn is unavailable; no fallback was used"
+      ]
+    },
+    "view_3_tcp_connection": {
+      "ACC": 0.6753,
+      "ARI": null,
+      "NMI": null,
+      "predicted_cluster_distribution": {
+        "0": 8431,
+        "1": 1058,
+        "2": 2,
+        "3": 509
+      },
+      "unverified_metrics": [
+        "NMI: scikit-learn is unavailable; no fallback was used",
+        "ARI: scikit-learn is unavailable; no fallback was used"
+      ]
+    },
+    "view_4_temporal": {
+      "ACC": 0.7968,
+      "ARI": null,
+      "NMI": null,
+      "predicted_cluster_distribution": {
+        "0": 8295,
+        "1": 919,
+        "2": 680,
+        "3": 106
+      },
+      "unverified_metrics": [
+        "NMI: scikit-learn is unavailable; no fallback was used",
+        "ARI: scikit-learn is unavailable; no fallback was used"
+      ]
+    }
+  },
+  "evaluation_protocol": "CICIDS Hungarian ACC and scikit-learn NMI/ARI when available; evaluation after all fits",
+  "feature_shapes": {
+    "view_1_flow_traffic": [
+      10000,
+      7
+    ],
+    "view_2_packet": [
+      10000,
+      16
+    ],
+    "view_3_tcp_connection": [
+      10000,
+      14
+    ],
+    "view_4_temporal": [
+      10000,
+      23
+    ]
+  },
+  "fit_details": {
+    "view_1_flow_traffic": {
+      "cluster_counts": [
+        6392,
+        7,
+        454,
+        3147
+      ],
+      "convergence_warnings": [],
+      "empty_clusters": [],
+      "initialization": "k-means++",
+      "k": 4,
+      "max_iter": 300,
+      "n_init": 10,
+      "seed": 20261017,
+      "selected_initialization_inertia": 8451.414237516401
+    },
+    "view_2_packet": {
+      "cluster_counts": [
+        5195,
+        3491,
+        125,
+        1189
+      ],
+      "convergence_warnings": [],
+      "empty_clusters": [],
+      "initialization": "k-means++",
+      "k": 4,
+      "max_iter": 300,
+      "n_init": 10,
+      "seed": 20261027,
+      "selected_initialization_inertia": 50106.803072694696
+    },
+    "view_3_tcp_connection": {
+      "cluster_counts": [
+        8431,
+        1058,
+        2,
+        509
+      ],
+      "convergence_warnings": [],
+      "empty_clusters": [],
+      "initialization": "k-means++",
+      "k": 4,
+      "max_iter": 300,
+      "n_init": 10,
+      "seed": 20261037,
+      "selected_initialization_inertia": 45864.32387622994
+    },
+    "view_4_temporal": {
+      "cluster_counts": [
+        8295,
+        919,
+        680,
+        106
+      ],
+      "convergence_warnings": [],
+      "empty_clusters": [],
+      "initialization": "k-means++",
+      "k": 4,
+      "max_iter": 300,
+      "n_init": 10,
+      "seed": 20261047,
+      "selected_initialization_inertia": 83886.7586274038
+    }
+  },
+  "row_mapping": "each prediction position -> that view's observed_order -> labels.csv.gz row_index; evaluation only",
+  "selected_rows": 10000,
+  "source_alignment_rate": 0.5,
+  "source_manifest": "C:\\Users\\aksha\\OneDrive\\Documents\\CICIDS\\outputs\\mvdot_experiments\\n_10000_seed_20261007\\align_050\\manifest.json",
+  "training_used_canonical_row_mappings": false,
+  "training_used_labels": false,
+  "versions": {
+    "numpy": "2.5.4",
+    "python": "3.12.10",
+    "scipy": "1.18.1",
+    "torch": "2.14.1+cpu"
+  },
+  "views": [
+    "view_1_flow_traffic",
+    "view_2_packet",
+    "view_3_tcp_connection",
+    "view_4_temporal"
+  ]
+}

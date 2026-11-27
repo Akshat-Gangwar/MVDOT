@@ -1,0 +1,87 @@
+{
+  "anchor_count": 5000,
+  "canonical_row_mappings_used": false,
+  "center_representation_scale_note": "Mapped representations are not row-normalized by model.forward. The existing spherical initializer row-normalizes them, just as it normalizes encoder latents in the control. Raw per-view norms are recorded so this scale change is visible.",
+  "cicids_root": "C:\\Users\\aksha\\OneDrive\\Documents\\CICIDS",
+  "config": {
+    "aligned_subset_count": 5000,
+    "alignment_rate": 0.5,
+    "device": "cpu",
+    "model": {
+      "hidden_dims": [
+        16,
+        12
+      ],
+      "input_dims": [
+        7,
+        16,
+        14,
+        23
+      ],
+      "latent_dim": 8,
+      "num_clusters": 4
+    },
+    "name": "cicids2017_four_view_10000_one_epoch_smoke",
+    "seed": 20261017,
+    "subset_size": 10000,
+    "training": {
+      "center_learning_rate": 0.0001,
+      "epochs": 1,
+      "graph_neighbors": 3,
+      "graph_weight": 0.0001,
+      "learning_rate": 0.0001,
+      "mass_momentum": 0.8,
+      "matching_chunk_size": 512,
+      "matching_epsilon": 0.2,
+      "matching_iterations": 100,
+      "matching_marginal_tolerance": 0.001,
+      "matching_neighbors": 3,
+      "transport_epsilon": 0.2,
+      "transport_iterations": 100
+    }
+  },
+  "config_path": "C:\\Users\\aksha\\OneDrive\\Documents\\Arman MVDOT\\mvdot-reproduction\\configs\\cicids2017_10000_smoke.json",
+  "control_initial_checkpoint_available": false,
+  "control_parameter_verification": "The original instrumented run retained only its final post-epoch checkpoint. Exact initial parameter comparison is unavailable; both variants are reconstructed from the same config/seed, and all non-center model parameters are bitwise equal between variants.",
+  "control_reference_view_index": 1,
+  "control_reproduction_checks": {
+    "center_pairwise_cosine_similarities": true,
+    "center_pairwise_euclidean_distances": true,
+    "fused_embedding_moments_and_norms": true,
+    "inference_matching_feasibility_and_marginals": true,
+    "per_view_posterior_summaries": true,
+    "reference_selection_and_transport_costs": true,
+    "split_counts_and_distance_margins": true
+  },
+  "feature_shapes": [
+    [
+      10000,
+      7
+    ],
+    [
+      10000,
+      16
+    ],
+    [
+      10000,
+      14
+    ],
+    [
+      10000,
+      23
+    ]
+  ],
+  "labels_loaded": false,
+  "mapped_reference_view_index": 2,
+  "mapped_space_choice": "Use the four pre-center-initialization common mapped representations h_v = mapping(z_v); preserve the existing row normalization, spherical assignments, 10 iterations, seeded initialization, and empty-cluster replacement by calling the existing initialize_spherical_kmeans method.",
+  "masses_uniform_in_both_variants": true,
+  "optimizer_steps": 0,
+  "paper_fidelity_note": "Smoke wiring check only; pairwise plans and star inference are documented four-view approximations, not exact paper equivalence.",
+  "reference_instrumented_run": "C:\\Users\\aksha\\OneDrive\\Documents\\Arman MVDOT\\mvdot-reproduction\\experiments\\cicids4_diagnostic_20261017T172134246824Z_8199a763",
+  "reference_selection_changed": true,
+  "same_noncenter_network_parameters_bitwise": true,
+  "seed": 20261017,
+  "selected_rows": 10000,
+  "training_epochs": 0,
+  "unaligned_count": 5000
+}

@@ -1,0 +1,56 @@
+{
+  "canonical_row_mappings_loaded": false,
+  "cicids_root": "C:\\Users\\aksha\\OneDrive\\Documents\\CICIDS",
+  "comparison_tolerance": {
+    "atol": 1e-06,
+    "rtol": 1e-06
+  },
+  "config": {
+    "aligned_subset_count": 5000,
+    "alignment_rate": 0.5,
+    "device": "cpu",
+    "model": {
+      "hidden_dims": [
+        16,
+        12
+      ],
+      "input_dims": [
+        7,
+        16,
+        14,
+        23
+      ],
+      "latent_dim": 8,
+      "num_clusters": 4
+    },
+    "name": "cicids2017_four_view_10000_one_epoch_smoke",
+    "seed": 20261017,
+    "subset_size": 10000,
+    "training": {
+      "center_learning_rate": 0.0001,
+      "epochs": 1,
+      "graph_neighbors": 3,
+      "graph_weight": 0.0001,
+      "learning_rate": 0.0001,
+      "mass_momentum": 0.8,
+      "matching_chunk_size": 512,
+      "matching_epsilon": 0.2,
+      "matching_iterations": 100,
+      "matching_marginal_tolerance": 0.001,
+      "matching_neighbors": 3,
+      "transport_epsilon": 0.2,
+      "transport_iterations": 100
+    }
+  },
+  "config_path": "C:\\Users\\aksha\\OneDrive\\Documents\\Arman MVDOT\\mvdot-reproduction\\configs\\cicids2017_10000_smoke.json",
+  "final_reproduction": {
+    "fused_embeddings_allclose": true,
+    "fused_embeddings_max_abs_delta": 0.0,
+    "predictions_exact": true
+  },
+  "labels_loaded": false,
+  "paper_fidelity_note": "Smoke wiring check only; pairwise plans and star inference are documented four-view approximations, not exact paper equivalence.",
+  "reference_run": "C:\\Users\\aksha\\OneDrive\\Documents\\Arman MVDOT\\mvdot-reproduction\\experiments\\cicids4_10000_smoke_20261017T164655559Z_32385169",
+  "seed": 20261017,
+  "snapshot_intervention": "read-only no-grad forwards, deterministic transport/matching/inference; no optimizer or RNG state changes"
+}

@@ -1,0 +1,1490 @@
+{
+  "metadata": {
+    "anchor_count": 5000,
+    "base_config": {
+      "aligned_subset_count": 5000,
+      "alignment_rate": 0.5,
+      "device": "cpu",
+      "model": {
+        "hidden_dims": [
+          16,
+          12
+        ],
+        "input_dims": [
+          7,
+          16,
+          14,
+          23
+        ],
+        "latent_dim": 8,
+        "num_clusters": 4
+      },
+      "name": "cicids2017_four_view_10000_one_epoch_smoke",
+      "seed": 20261017,
+      "subset_size": 10000,
+      "training": {
+        "center_learning_rate": 0.0001,
+        "epochs": 1,
+        "graph_neighbors": 3,
+        "graph_weight": 0.0001,
+        "learning_rate": 0.0001,
+        "mass_momentum": 0.8,
+        "matching_chunk_size": 512,
+        "matching_epsilon": 0.2,
+        "matching_iterations": 100,
+        "matching_marginal_tolerance": 0.001,
+        "matching_neighbors": 3,
+        "transport_epsilon": 0.2,
+        "transport_iterations": 100
+      }
+    },
+    "canonical_row_mappings_loaded": false,
+    "created_utc": "2026-10-17T19:03:36.817445+00:00",
+    "inference": "Existing predict_four_view implementation; it selects the reference by transport cost and realigns only through incident plans. The adapter's alignment mask defines common anchors; no unaligned positional equality is treated as correspondence.",
+    "initialization_stage_checkpoint_availability": {
+      "control": {
+        "checkpoint_files_in_run": [
+          "checkpoint.pt"
+        ],
+        "diagnostic_snapshot_names": [
+          "initialized_before_updates",
+          "after_epoch_1"
+        ],
+        "initial_snapshot_recomputation_limitation": "No initialization-stage model checkpoint, centers array, or fused embedding array was saved. Initialization diagnostics can be cited from diagnostics.json but cannot be recomputed or subjected to per-center distance analysis without substituting another model state.",
+        "initialization_checkpoint_available": false,
+        "initialization_stage_snapshot": "initialized_before_updates",
+        "post_joint_snapshot": "after_epoch_1"
+      },
+      "warmup": {
+        "checkpoint_files_in_run": [
+          "checkpoint.pt"
+        ],
+        "diagnostic_snapshot_names": [
+          "before_warmup_random_centers",
+          "after_warmup_before_barycenter_initialization",
+          "after_post_warmup_barycenter_initialization",
+          "after_one_joint_epoch"
+        ],
+        "initial_snapshot_recomputation_limitation": "No initialization-stage model checkpoint, centers array, or fused embedding array was saved. Initialization diagnostics can be cited from diagnostics.json but cannot be recomputed or subjected to per-center distance analysis without substituting another model state.",
+        "initialization_checkpoint_available": false,
+        "initialization_stage_snapshot": "after_post_warmup_barycenter_initialization",
+        "post_joint_snapshot": "after_one_joint_epoch"
+      }
+    },
+    "labels_loaded": false,
+    "runs": {
+      "control": "C:\\Users\\aksha\\OneDrive\\Documents\\Arman MVDOT\\mvdot-reproduction\\experiments\\cicids4_diagnostic_20261017T175415522511Z_135ddbb3",
+      "warmup": "C:\\Users\\aksha\\OneDrive\\Documents\\Arman MVDOT\\mvdot-reproduction\\experiments\\cicids4_warmup_ablation_20261017T175601502805Z_d5f13626"
+    },
+    "samples": 10000,
+    "unaligned_count": 5000,
+    "view_shapes": [
+      [
+        10000,
+        7
+      ],
+      [
+        10000,
+        16
+      ],
+      [
+        10000,
+        14
+      ],
+      [
+        10000,
+        23
+      ]
+    ]
+  },
+  "post_joint_checkpoints": {
+    "control": {
+      "checkpoint_path": "C:\\Users\\aksha\\OneDrive\\Documents\\Arman MVDOT\\mvdot-reproduction\\experiments\\cicids4_diagnostic_20261017T175415522511Z_135ddbb3\\checkpoint.pt",
+      "checkpoint_role": "post_joint_epoch_final_checkpoint",
+      "geometry": {
+        "center_norms": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "center_pairwise_cosine_similarities": [
+          [
+            1.0,
+            0.07745856046676636,
+            -0.20046404004096985,
+            -0.2195468246936798
+          ],
+          [
+            0.07745856046676636,
+            1.0,
+            -0.27553215622901917,
+            -0.280195951461792
+          ],
+          [
+            -0.20046404004096985,
+            -0.27553215622901917,
+            1.0,
+            0.9890043139457703
+          ],
+          [
+            -0.2195468246936798,
+            -0.280195951461792,
+            0.9890043139457703,
+            1.000000238418579
+          ]
+        ],
+        "center_pairwise_euclidean_distances": [
+          [
+            0.0,
+            1.3583383560180664,
+            1.5494928359985352,
+            1.5617598295211792
+          ],
+          [
+            1.3583383560180664,
+            0.0,
+            1.5972051620483398,
+            1.6001224517822266
+          ],
+          [
+            1.5494928359985352,
+            1.5972051620483398,
+            0.0,
+            0.14829537272453308
+          ],
+          [
+            1.5617598295211792,
+            1.6001224517822266,
+            0.14829537272453308,
+            0.0
+          ]
+        ],
+        "embedding": {
+          "mean_by_dimension": [
+            -0.09877906739711761,
+            0.30365172028541565,
+            -0.19433549046516418,
+            -0.3286726176738739,
+            -0.12203184515237808,
+            0.23330822587013245,
+            -0.1492251753807068,
+            0.31149229407310486
+          ],
+          "norm": {
+            "max": 1.5924479961395264,
+            "mean": 0.6627859408706427,
+            "median": 0.6690774261951447,
+            "min": 0.49338725209236145,
+            "p05": 0.6070531874895095,
+            "p95": 0.6822567999362945,
+            "std_population": 0.028131704163110893
+          },
+          "shape": [
+            10000,
+            8
+          ],
+          "variance_by_dimension_population": [
+            0.0003134787839371711,
+            0.00016423668421339244,
+            0.0003769303730223328,
+            0.0006269182777032256,
+            0.0005296374438330531,
+            0.000587999471463263,
+            0.0006840841961093247,
+            0.00041904745739884675
+          ]
+        },
+        "relative_to_center_centroid": {
+          "centroid": [
+            -0.06569412350654602,
+            -0.42974066734313965,
+            0.028387531638145447,
+            0.18684548139572144,
+            -0.07906895875930786,
+            0.03944407403469086,
+            0.06764515489339828,
+            -0.15571466088294983
+          ],
+          "centroid_norm": 0.5112147331237793,
+          "distance_to_centroid": {
+            "max": 1.8443479537963867,
+            "mean": 1.078029414153099,
+            "median": 1.0834372639656067,
+            "min": 0.9162377715110779,
+            "p05": 1.0302809536457063,
+            "p95": 1.0957208931446076,
+            "std_population": 0.0249657770722707
+          },
+          "offset_mean_by_dimension": [
+            -0.03308510035276413,
+            0.7333921790122986,
+            -0.2227228581905365,
+            -0.5155185461044312,
+            -0.04296278581023216,
+            0.19386324286460876,
+            -0.21687057614326477,
+            0.46720796823501587
+          ],
+          "offset_variance_by_dimension_population": [
+            0.00031347895856015384,
+            0.00016423694614786655,
+            0.00037692999467253685,
+            0.0006269195000641048,
+            0.0005296375602483749,
+            0.0005879990640096366,
+            0.0006840841961093247,
+            0.00041904611862264574
+          ]
+        },
+        "splits": {
+          "all": {
+            "nearest_center_counts": [
+              0,
+              1,
+              9846,
+              153
+            ],
+            "nearest_distance": {
+              "max": 1.7847539186477661,
+              "mean": 1.2862349948644638,
+              "median": 1.2911290526390076,
+              "min": 1.1394901275634766,
+              "p05": 1.2458513736724854,
+              "p95": 1.3020510911941527,
+              "std_population": 0.020761966884942036
+            },
+            "nearest_distance_by_winning_center": {
+              "1": {
+                "max": 1.7847539186477661,
+                "mean": 1.7847539186477661,
+                "median": 1.7847539186477661,
+                "min": 1.7847539186477661,
+                "p05": 1.7847539186477661,
+                "p95": 1.7847539186477661,
+                "std_population": 0.0
+              },
+              "2": {
+                "max": 1.3553473949432373,
+                "mean": 1.286331173609893,
+                "median": 1.2912286520004272,
+                "min": 1.1454875469207764,
+                "p05": 1.2452426254749298,
+                "p95": 1.3019987344741821,
+                "std_population": 0.020131270043959815
+              },
+              "3": {
+                "max": 1.3726128339767456,
+                "mean": 1.2767873160979326,
+                "median": 1.2756520509719849,
+                "min": 1.1394901275634766,
+                "p05": 1.258404302597046,
+                "p95": 1.3085363864898683,
+                "std_population": 0.01947931084752076
+              }
+            },
+            "nearest_second_margin": {
+              "max": 0.25938665866851807,
+              "mean": 0.012428321194648742,
+              "median": 0.013243794441223145,
+              "min": 3.814697265625e-06,
+              "p05": 0.005967932939529419,
+              "p95": 0.015528118610382072,
+              "std_population": 0.003976220824657446
+            },
+            "per_center": [
+              {
+                "center_index": 0,
+                "distance": {
+                  "max": 2.186321973800659,
+                  "mean": 1.3705413999795915,
+                  "median": 1.3726264834403992,
+                  "min": 1.274267315864563,
+                  "p05": 1.3473900437355042,
+                  "p95": 1.38315652012825,
+                  "std_population": 0.015447134395879764
+                },
+                "distance_minus_nearest": {
+                  "max": 0.40156805515289307,
+                  "mean": 0.08430640511512756,
+                  "median": 0.08111536502838135,
+                  "min": 0.04932749271392822,
+                  "p05": 0.07509917616844178,
+                  "p95": 0.10570579171180723,
+                  "std_population": 0.010696191458700117
+                },
+                "rank_fraction": {
+                  "farthest": 0.0003,
+                  "nearest": 0.0,
+                  "second_nearest": 0.0,
+                  "third_nearest": 0.9997
+                }
+              },
+              {
+                "center_index": 1,
+                "distance": {
+                  "max": 1.7847539186477661,
+                  "mean": 1.5442079062104226,
+                  "median": 1.5493189096450806,
+                  "min": 1.382759928703308,
+                  "p05": 1.498938763141632,
+                  "p95": 1.5630662441253662,
+                  "std_population": 0.022727760660292442
+                },
+                "distance_minus_nearest": {
+                  "max": 0.42940616607666016,
+                  "mean": 0.25797291134595873,
+                  "median": 0.2585771083831787,
+                  "min": 0.0,
+                  "p05": 0.23807164430618286,
+                  "p95": 0.2737315952777862,
+                  "std_population": 0.012306306662093
+                },
+                "rank_fraction": {
+                  "farthest": 0.9997,
+                  "nearest": 0.0001,
+                  "second_nearest": 0.0,
+                  "third_nearest": 0.0002
+                }
+              },
+              {
+                "center_index": 2,
+                "distance": {
+                  "max": 2.044140577316284,
+                  "mean": 1.2864705146431923,
+                  "median": 1.291212558746338,
+                  "min": 1.1454875469207764,
+                  "p05": 1.2458513736724854,
+                  "p95": 1.3023210644721985,
+                  "std_population": 0.021565396346732556
+                },
+                "distance_minus_nearest": {
+                  "max": 0.25938665866851807,
+                  "mean": 0.0002355197787284851,
+                  "median": 0.0,
+                  "min": 0.0,
+                  "p05": 0.0,
+                  "p95": 0.0,
+                  "std_population": 0.003338706359218389
+                },
+                "rank_fraction": {
+                  "farthest": 0.0,
+                  "nearest": 0.9846,
+                  "second_nearest": 0.0154,
+                  "third_nearest": 0.0
+                }
+              },
+              {
+                "center_index": 3,
+                "distance": {
+                  "max": 2.101726531982422,
+                  "mean": 1.2984594935417175,
+                  "median": 1.304080307483673,
+                  "min": 1.1394901275634766,
+                  "p05": 1.253060096502304,
+                  "p95": 1.3149623036384583,
+                  "std_population": 0.023139667208883934
+                },
+                "distance_minus_nearest": {
+                  "max": 0.31697261333465576,
+                  "mean": 0.012224498677253724,
+                  "median": 0.013220667839050293,
+                  "min": 0.0,
+                  "p05": 0.005377185344696046,
+                  "p95": 0.015397888422012328,
+                  "std_population": 0.004436199487712332
+                },
+                "rank_fraction": {
+                  "farthest": 0.0,
+                  "nearest": 0.0153,
+                  "second_nearest": 0.9846,
+                  "third_nearest": 0.0001
+                }
+              }
+            ],
+            "sample_count": 10000
+          },
+          "anchors": {
+            "nearest_center_counts": [
+              0,
+              1,
+              4920,
+              79
+            ],
+            "nearest_distance": {
+              "max": 1.7847539186477661,
+              "mean": 1.2863605637550355,
+              "median": 1.2907980680465698,
+              "min": 1.1394901275634766,
+              "p05": 1.2447821617126464,
+              "p95": 1.2991537928581238,
+              "std_population": 0.021481897227496313
+            },
+            "nearest_distance_by_winning_center": {
+              "1": {
+                "max": 1.7847539186477661,
+                "mean": 1.7847539186477661,
+                "median": 1.7847539186477661,
+                "min": 1.7847539186477661,
+                "p05": 1.7847539186477661,
+                "p95": 1.7847539186477661,
+                "std_population": 0.0
+              },
+              "2": {
+                "max": 1.3553473949432373,
+                "mean": 1.2864154640009733,
+                "median": 1.2909322381019592,
+                "min": 1.1454875469207764,
+                "p05": 1.2446020781993865,
+                "p95": 1.2991189062595367,
+                "std_population": 0.020177912062988714
+              },
+              "3": {
+                "max": 1.3726128339767456,
+                "mean": 1.2766326831865915,
+                "median": 1.2739064693450928,
+                "min": 1.1394901275634766,
+                "p05": 1.2558522343635559,
+                "p95": 1.3139024019241332,
+                "std_population": 0.024727387251234273
+              }
+            },
+            "nearest_second_margin": {
+              "max": 0.25938665866851807,
+              "mean": 0.012485001850128173,
+              "median": 0.013426721096038818,
+              "min": 3.814697265625e-06,
+              "p05": 0.0049167990684509276,
+              "p95": 0.015772175788879395,
+              "std_population": 0.004940831708370539
+            },
+            "per_center": [
+              {
+                "center_index": 0,
+                "distance": {
+                  "max": 2.186321973800659,
+                  "mean": 1.3708019655704498,
+                  "median": 1.3725252151489258,
+                  "min": 1.274267315864563,
+                  "p05": 1.349798321723938,
+                  "p95": 1.3848683178424834,
+                  "std_population": 0.017451996024794438
+                },
+                "distance_minus_nearest": {
+                  "max": 0.40156805515289307,
+                  "mean": 0.08444140181541443,
+                  "median": 0.079612135887146,
+                  "min": 0.05111265182495117,
+                  "p05": 0.07500279545783997,
+                  "p95": 0.10783198475837709,
+                  "std_population": 0.01235317231204594
+                },
+                "rank_fraction": {
+                  "farthest": 0.0002,
+                  "nearest": 0.0,
+                  "second_nearest": 0.0,
+                  "third_nearest": 0.9998
+                }
+              },
+              {
+                "center_index": 1,
+                "distance": {
+                  "max": 1.7847539186477661,
+                  "mean": 1.544187587761879,
+                  "median": 1.5512574911117554,
+                  "min": 1.4021979570388794,
+                  "p05": 1.4917253017425538,
+                  "p95": 1.5633185029029846,
+                  "std_population": 0.0259179113802996
+                },
+                "distance_minus_nearest": {
+                  "max": 0.42940616607666016,
+                  "mean": 0.25782702400684354,
+                  "median": 0.2610554099082947,
+                  "min": 0.0,
+                  "p05": 0.23449390530586242,
+                  "p95": 0.2754660725593567,
+                  "std_population": 0.014422842449695984
+                },
+                "rank_fraction": {
+                  "farthest": 0.9998,
+                  "nearest": 0.0002,
+                  "second_nearest": 0.0,
+                  "third_nearest": 0.0
+                }
+              },
+              {
+                "center_index": 2,
+                "distance": {
+                  "max": 2.044140577316284,
+                  "mean": 1.286642920064926,
+                  "median": 1.290908932685852,
+                  "min": 1.1454875469207764,
+                  "p05": 1.2448152899742126,
+                  "p95": 1.2992341995239258,
+                  "std_population": 0.022991506651913778
+                },
+                "distance_minus_nearest": {
+                  "max": 0.25938665866851807,
+                  "mean": 0.00028235630989074706,
+                  "median": 0.0,
+                  "min": 0.0,
+                  "p05": 0.0,
+                  "p95": 0.0,
+                  "std_population": 0.004335429234662023
+                },
+                "rank_fraction": {
+                  "farthest": 0.0,
+                  "nearest": 0.984,
+                  "second_nearest": 0.016,
+                  "third_nearest": 0.0
+                }
+              },
+              {
+                "center_index": 3,
+                "distance": {
+                  "max": 2.101726531982422,
+                  "mean": 1.2986266038179397,
+                  "median": 1.303917646408081,
+                  "min": 1.1394901275634766,
+                  "p05": 1.252577191591263,
+                  "p95": 1.3124881446361543,
+                  "std_population": 0.024724545166436296
+                },
+                "distance_minus_nearest": {
+                  "max": 0.31697261333465576,
+                  "mean": 0.012266040062904358,
+                  "median": 0.01341170072555542,
+                  "min": 0.0,
+                  "p05": 0.004331803321838379,
+                  "p95": 0.015236282348632814,
+                  "std_population": 0.005572253236322979
+                },
+                "rank_fraction": {
+                  "farthest": 0.0,
+                  "nearest": 0.0158,
+                  "second_nearest": 0.984,
+                  "third_nearest": 0.0002
+                }
+              }
+            ],
+            "sample_count": 5000
+          },
+          "unaligned": {
+            "nearest_center_counts": [
+              0,
+              0,
+              4926,
+              74
+            ],
+            "nearest_distance": {
+              "max": 1.346314787864685,
+              "mean": 1.286109425973892,
+              "median": 1.291270136833191,
+              "min": 1.1462129354476929,
+              "p05": 1.246527075767517,
+              "p95": 1.303441596031189,
+              "std_population": 0.02001537144990287
+            },
+            "nearest_distance_by_winning_center": {
+              "2": {
+                "max": 1.346314787864685,
+                "mean": 1.2862469858867678,
+                "median": 1.2913370728492737,
+                "min": 1.1462129354476929,
+                "p05": 1.246153563261032,
+                "p95": 1.303444266319275,
+                "std_population": 0.020084223613804623
+              },
+              "3": {
+                "max": 1.309268832206726,
+                "mean": 1.2769523971789591,
+                "median": 1.2760862708091736,
+                "min": 1.2372000217437744,
+                "p05": 1.2628545820713044,
+                "p95": 1.2958956956863403,
+                "std_population": 0.011476713762256483
+              }
+            },
+            "nearest_second_margin": {
+              "max": 0.03402304649353027,
+              "mean": 0.012371640539169311,
+              "median": 0.01286470890045166,
+              "min": 0.00021457672119140625,
+              "p05": 0.007279795408248902,
+              "p95": 0.01550273895263672,
+              "std_population": 0.002683732611313612
+            },
+            "per_center": [
+              {
+                "center_index": 0,
+                "distance": {
+                  "max": 1.4481021165847778,
+                  "mean": 1.370280834388733,
+                  "median": 1.3727548718452454,
+                  "min": 1.2772990465164185,
+                  "p05": 1.3458698451519013,
+                  "p95": 1.3814489483833312,
+                  "std_population": 0.013134685682764689
+                },
+                "distance_minus_nearest": {
+                  "max": 0.18561303615570068,
+                  "mean": 0.08417140841484069,
+                  "median": 0.08200418949127197,
+                  "min": 0.04932749271392822,
+                  "p05": 0.07533150911331177,
+                  "p95": 0.10189871191978456,
+                  "std_population": 0.008728098822370396
+                },
+                "rank_fraction": {
+                  "farthest": 0.0004,
+                  "nearest": 0.0,
+                  "second_nearest": 0.0,
+                  "third_nearest": 0.9996
+                }
+              },
+              {
+                "center_index": 1,
+                "distance": {
+                  "max": 1.6532880067825317,
+                  "mean": 1.544228224658966,
+                  "median": 1.5478264093399048,
+                  "min": 1.382759928703308,
+                  "p05": 1.510571962594986,
+                  "p95": 1.5627558469772338,
+                  "std_population": 0.01900955689297643
+                },
+                "distance_minus_nearest": {
+                  "max": 0.34401917457580566,
+                  "mean": 0.25811879868507387,
+                  "median": 0.2574549913406372,
+                  "min": 0.13307034969329834,
+                  "p05": 0.24601861238479614,
+                  "p95": 0.2726719915866852,
+                  "std_population": 0.009738039677613173
+                },
+                "rank_fraction": {
+                  "farthest": 0.9996,
+                  "nearest": 0.0,
+                  "second_nearest": 0.0,
+                  "third_nearest": 0.0004
+                }
+              },
+              {
+                "center_index": 2,
+                "distance": {
+                  "max": 1.346314787864685,
+                  "mean": 1.2862981092214585,
+                  "median": 1.2913125157356262,
+                  "min": 1.1462129354476929,
+                  "p05": 1.246527075767517,
+                  "p95": 1.3034660875797273,
+                  "std_population": 0.020036561925626112
+                },
+                "distance_minus_nearest": {
+                  "max": 0.03402304649353027,
+                  "mean": 0.00018868324756622315,
+                  "median": 0.0,
+                  "min": 0.0,
+                  "p05": 0.0,
+                  "p95": 0.0,
+                  "std_population": 0.0018691137836166806
+                },
+                "rank_fraction": {
+                  "farthest": 0.0,
+                  "nearest": 0.9852,
+                  "second_nearest": 0.0148,
+                  "third_nearest": 0.0
+                }
+              },
+              {
+                "center_index": 3,
+                "distance": {
+                  "max": 1.3731789588928223,
+                  "mean": 1.2982923832654953,
+                  "median": 1.3041731119155884,
+                  "min": 1.1495368480682373,
+                  "p05": 1.2545601367950439,
+                  "p95": 1.3165794730186462,
+                  "std_population": 0.021436637135983108
+                },
+                "distance_minus_nearest": {
+                  "max": 0.029634833335876465,
+                  "mean": 0.012182957291603088,
+                  "median": 0.012835144996643066,
+                  "min": 0.0,
+                  "p05": 0.006715357303619385,
+                  "p95": 0.015436911582946777,
+                  "std_population": 0.0028820607707685233
+                },
+                "rank_fraction": {
+                  "farthest": 0.0,
+                  "nearest": 0.0148,
+                  "second_nearest": 0.9852,
+                  "third_nearest": 0.0
+                }
+              }
+            ],
+            "sample_count": 5000
+          }
+        }
+      },
+      "inference_matching_diagnostics": [
+        {
+          "candidate_edge_count": 49959,
+          "column_marginal_residual": 2.0372681319713593e-10,
+          "converged": true,
+          "feasible": true,
+          "iterations": 10,
+          "pair": [
+            0,
+            1
+          ],
+          "reason": "realigned",
+          "reference_view": 1,
+          "row_marginal_residual": 3.519817255437374e-07,
+          "runtime_seconds": 0.09759400000621099
+        },
+        {
+          "candidate_edge_count": 49959,
+          "column_marginal_residual": 2.0372681319713593e-10,
+          "converged": true,
+          "feasible": true,
+          "iterations": 10,
+          "pair": [
+            1,
+            2
+          ],
+          "reason": "realigned",
+          "reference_view": 1,
+          "row_marginal_residual": 7.009512046352029e-07,
+          "runtime_seconds": 0.09171220001007896
+        },
+        {
+          "candidate_edge_count": 49959,
+          "column_marginal_residual": 2.1827872842550278e-10,
+          "converged": true,
+          "feasible": true,
+          "iterations": 10,
+          "pair": [
+            1,
+            3
+          ],
+          "reason": "realigned",
+          "reference_view": 1,
+          "row_marginal_residual": 7.007765816524625e-07,
+          "runtime_seconds": 0.087417100003222
+        }
+      ],
+      "recomputed_reference_view": 1,
+      "recomputed_transport_costs": [
+        1.8038005828857422,
+        1.7185330390930176,
+        2.112903118133545,
+        2.368010997772217
+      ],
+      "reproduction": {
+        "embeddings_allclose_at_1e_6": true,
+        "max_absolute_embedding_difference": 0.0,
+        "prediction_mismatches": 0,
+        "predictions_exact": true,
+        "predictions_saved_shape": [
+          10000
+        ],
+        "recomputed_fused_shape": [
+          10000,
+          8
+        ],
+        "saved_fused_shape": [
+          10000,
+          8
+        ]
+      }
+    },
+    "warmup": {
+      "checkpoint_path": "C:\\Users\\aksha\\OneDrive\\Documents\\Arman MVDOT\\mvdot-reproduction\\experiments\\cicids4_warmup_ablation_20261017T175601502805Z_d5f13626\\checkpoint.pt",
+      "checkpoint_role": "post_joint_epoch_final_checkpoint",
+      "geometry": {
+        "center_norms": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "center_pairwise_cosine_similarities": [
+          [
+            1.000000238418579,
+            0.024213116616010666,
+            -0.22145986557006836,
+            -0.35005176067352295
+          ],
+          [
+            0.024213116616010666,
+            1.0000001192092896,
+            -0.2906971573829651,
+            -0.06543431431055069
+          ],
+          [
+            -0.22145986557006836,
+            -0.2906971573829651,
+            1.0,
+            0.6118842959403992
+          ],
+          [
+            -0.35005176067352295,
+            -0.06543431431055069,
+            0.6118842959403992,
+            1.0
+          ]
+        ],
+        "center_pairwise_euclidean_distances": [
+          [
+            0.0,
+            1.3969874382019043,
+            1.5629842281341553,
+            1.6431992053985596
+          ],
+          [
+            1.3969874382019043,
+            0.0,
+            1.6066718101501465,
+            1.4597495794296265
+          ],
+          [
+            1.5629842281341553,
+            1.6066718101501465,
+            0.0,
+            0.8810399770736694
+          ],
+          [
+            1.6431992053985596,
+            1.4597495794296265,
+            0.8810399770736694,
+            0.0
+          ]
+        ],
+        "embedding": {
+          "mean_by_dimension": [
+            -0.08825203031301498,
+            0.29934561252593994,
+            -0.19258533418178558,
+            -0.3286190927028656,
+            -0.11550433188676834,
+            0.2362971156835556,
+            -0.13955962657928467,
+            0.30796223878860474
+          ],
+          "norm": {
+            "max": 1.5522756576538086,
+            "mean": 0.656234333139658,
+            "median": 0.6693593859672546,
+            "min": 0.4024306535720825,
+            "p05": 0.5549198478460312,
+            "p95": 0.6844604790210723,
+            "std_population": 0.04471043949961331
+          },
+          "shape": [
+            10000,
+            8
+          ],
+          "variance_by_dimension_population": [
+            0.0007073197630234063,
+            0.0002603481989353895,
+            0.0011878004297614098,
+            0.0012448643101379275,
+            0.0006621376378461719,
+            0.0008683816995471716,
+            0.0008308026590384543,
+            0.0009106101933866739
+          ]
+        },
+        "relative_to_center_centroid": {
+          "centroid": [
+            -0.06232340261340141,
+            -0.4106062650680542,
+            0.06217549368739128,
+            0.08124794065952301,
+            0.08022855222225189,
+            0.07302754372358322,
+            0.11609772592782974,
+            -0.07321028411388397
+          ],
+          "centroid_norm": 0.4621220529079437,
+          "distance_to_centroid": {
+            "max": 1.6460561752319336,
+            "mean": 1.0091749082267285,
+            "median": 1.01895272731781,
+            "min": 0.7765147089958191,
+            "p05": 0.928849595785141,
+            "p95": 1.0337672114372254,
+            "std_population": 0.03816691855992744
+          },
+          "offset_mean_by_dimension": [
+            -0.025928903371095657,
+            0.7099521160125732,
+            -0.25476065278053284,
+            -0.4098663032054901,
+            -0.19573244452476501,
+            0.1632690727710724,
+            -0.2556568682193756,
+            0.381172239780426
+          ],
+          "offset_variance_by_dimension_population": [
+            0.0007073197630234063,
+            0.0002603484026622027,
+            0.0011877994984388351,
+            0.0012448640773072839,
+            0.0006621375796385109,
+            0.0008683809428475797,
+            0.0008308016695082188,
+            0.0009106097277253866
+          ]
+        },
+        "splits": {
+          "all": {
+            "nearest_center_counts": [
+              0,
+              0,
+              227,
+              9773
+            ],
+            "nearest_distance": {
+              "max": 1.5089938640594482,
+              "mean": 1.208261571264267,
+              "median": 1.2147014737129211,
+              "min": 1.0071715116500854,
+              "p05": 1.1558924555778503,
+              "p95": 1.2353181064128875,
+              "std_population": 0.0283012681795463
+            },
+            "nearest_distance_by_winning_center": {
+              "2": {
+                "max": 1.4163926839828491,
+                "mean": 1.2558262096102542,
+                "median": 1.2554336786270142,
+                "min": 1.1102360486984253,
+                "p05": 1.2295346975326538,
+                "p95": 1.2890993356704712,
+                "std_population": 0.024914005517963363
+              },
+              "3": {
+                "max": 1.5089938640594482,
+                "mean": 1.2071567751009047,
+                "median": 1.2143137454986572,
+                "min": 1.0071715116500854,
+                "p05": 1.155293345451355,
+                "p95": 1.2310502767562865,
+                "std_population": 0.02741128936954531
+              }
+            },
+            "nearest_second_margin": {
+              "max": 0.22753143310546875,
+              "mean": 0.055354547035694125,
+              "median": 0.05798083543777466,
+              "min": 4.2319297790527344e-05,
+              "p05": 0.025665009021759035,
+              "p95": 0.074862140417099,
+              "std_population": 0.015581125936421868
+            },
+            "per_center": [
+              {
+                "center_index": 0,
+                "distance": {
+                  "max": 2.1701154708862305,
+                  "mean": 1.3526994668364525,
+                  "median": 1.3568134307861328,
+                  "min": 1.247788906097412,
+                  "p05": 1.3148321330547332,
+                  "p95": 1.3674965143203734,
+                  "std_population": 0.01919605105035474
+                },
+                "distance_minus_nearest": {
+                  "max": 0.6611216068267822,
+                  "mean": 0.1444378955721855,
+                  "median": 0.1411002278327942,
+                  "min": 0.0716102123260498,
+                  "p05": 0.1188546657562256,
+                  "p95": 0.17848361134529112,
+                  "std_population": 0.018934739295985832
+                },
+                "rank_fraction": {
+                  "farthest": 0.0004,
+                  "nearest": 0.0,
+                  "second_nearest": 0.0061,
+                  "third_nearest": 0.9935
+                }
+              },
+              {
+                "center_index": 1,
+                "distance": {
+                  "max": 1.7728601694107056,
+                  "mean": 1.5279507802844048,
+                  "median": 1.5384882092475891,
+                  "min": 1.2998278141021729,
+                  "p05": 1.440630215406418,
+                  "p95": 1.554986721277237,
+                  "std_population": 0.0381041748222607
+                },
+                "distance_minus_nearest": {
+                  "max": 0.44765281677246094,
+                  "mean": 0.3196892090201378,
+                  "median": 0.3272019028663635,
+                  "min": 0.2052987813949585,
+                  "p05": 0.280598396062851,
+                  "p95": 0.3358991265296936,
+                  "std_population": 0.020557614484288264
+                },
+                "rank_fraction": {
+                  "farthest": 0.9996,
+                  "nearest": 0.0,
+                  "second_nearest": 0.0001,
+                  "third_nearest": 0.0003
+                }
+              },
+              {
+                "center_index": 2,
+                "distance": {
+                  "max": 1.9954428672790527,
+                  "mean": 1.2623355239629745,
+                  "median": 1.2712742686271667,
+                  "min": 1.0861855745315552,
+                  "p05": 1.1969844281673432,
+                  "p95": 1.2826123237609863,
+                  "std_population": 0.03032575772916127
+                },
+                "distance_minus_nearest": {
+                  "max": 0.4864490032196045,
+                  "mean": 0.05407395269870758,
+                  "median": 0.05785554647445679,
+                  "min": 0.0,
+                  "p05": 0.020860171318054198,
+                  "p95": 0.07322250604629514,
+                  "std_population": 0.016963346137683157
+                },
+                "rank_fraction": {
+                  "farthest": 0.0,
+                  "nearest": 0.0227,
+                  "second_nearest": 0.9772,
+                  "third_nearest": 0.0001
+                }
+              },
+              {
+                "center_index": 3,
+                "distance": {
+                  "max": 1.721625566482544,
+                  "mean": 1.2097667628526687,
+                  "median": 1.2147048711776733,
+                  "min": 1.0071715116500854,
+                  "p05": 1.155971932411194,
+                  "p95": 1.236305171251297,
+                  "std_population": 0.03375958532209071
+                },
+                "distance_minus_nearest": {
+                  "max": 0.3052328824996948,
+                  "mean": 0.0015051915884017944,
+                  "median": 0.0,
+                  "min": 0.0,
+                  "p05": 0.0,
+                  "p95": 0.0,
+                  "std_population": 0.012862474828496891
+                },
+                "rank_fraction": {
+                  "farthest": 0.0,
+                  "nearest": 0.9773,
+                  "second_nearest": 0.0166,
+                  "third_nearest": 0.0061
+                }
+              }
+            ],
+            "sample_count": 10000
+          },
+          "anchors": {
+            "nearest_center_counts": [
+              0,
+              0,
+              140,
+              4860
+            ],
+            "nearest_distance": {
+              "max": 1.5089938640594482,
+              "mean": 1.2083710790157318,
+              "median": 1.2163082957267761,
+              "min": 1.0444949865341187,
+              "p05": 1.1569853127002716,
+              "p95": 1.2389058649539948,
+              "std_population": 0.028640977548976196
+            },
+            "nearest_distance_by_winning_center": {
+              "2": {
+                "max": 1.4163926839828491,
+                "mean": 1.2583899932248253,
+                "median": 1.2587023377418518,
+                "min": 1.1102360486984253,
+                "p05": 1.2327464520931244,
+                "p95": 1.289223551750183,
+                "std_population": 0.026933726254081115
+              },
+              "3": {
+                "max": 1.5089938640594482,
+                "mean": 1.2069302049438648,
+                "median": 1.215711772441864,
+                "min": 1.0444949865341187,
+                "p05": 1.1567137479782104,
+                "p95": 1.2297037482261657,
+                "std_population": 0.027365885488619637
+              }
+            },
+            "nearest_second_margin": {
+              "max": 0.22753143310546875,
+              "mean": 0.05585054593086242,
+              "median": 0.05826890468597412,
+              "min": 0.0001589059829711914,
+              "p05": 0.023372018337249757,
+              "p95": 0.07849802374839783,
+              "std_population": 0.01692562636163317
+            },
+            "per_center": [
+              {
+                "center_index": 0,
+                "distance": {
+                  "max": 2.1701154708862305,
+                  "mean": 1.3531537535429001,
+                  "median": 1.356789469718933,
+                  "min": 1.247788906097412,
+                  "p05": 1.32024747133255,
+                  "p95": 1.369922536611557,
+                  "std_population": 0.02065056370064149
+                },
+                "distance_minus_nearest": {
+                  "max": 0.6611216068267822,
+                  "mean": 0.14478267452716828,
+                  "median": 0.1396922469139099,
+                  "min": 0.07973337173461914,
+                  "p05": 0.11723192930221558,
+                  "p95": 0.18121680617332458,
+                  "std_population": 0.020890176848119144
+                },
+                "rank_fraction": {
+                  "farthest": 0.0002,
+                  "nearest": 0.0,
+                  "second_nearest": 0.0074,
+                  "third_nearest": 0.9924
+                }
+              },
+              {
+                "center_index": 1,
+                "distance": {
+                  "max": 1.7728601694107056,
+                  "mean": 1.5281434730291366,
+                  "median": 1.5414360165596008,
+                  "min": 1.2998278141021729,
+                  "p05": 1.4292066037654876,
+                  "p95": 1.5553323566913604,
+                  "std_population": 0.04159096474738181
+                },
+                "distance_minus_nearest": {
+                  "max": 0.44765281677246094,
+                  "mean": 0.31977239401340485,
+                  "median": 0.32841742038726807,
+                  "min": 0.2052987813949585,
+                  "p05": 0.2524161279201508,
+                  "p95": 0.33604968190193174,
+                  "std_population": 0.02513530824846455
+                },
+                "rank_fraction": {
+                  "farthest": 0.9998,
+                  "nearest": 0.0,
+                  "second_nearest": 0.0002,
+                  "third_nearest": 0.0
+                }
+              },
+              {
+                "center_index": 2,
+                "distance": {
+                  "max": 1.9954428672790527,
+                  "mean": 1.2627346896409988,
+                  "median": 1.2711302042007446,
+                  "min": 1.0861855745315552,
+                  "p05": 1.1971009910106658,
+                  "p95": 1.282109808921814,
+                  "std_population": 0.03122976998580906
+                },
+                "distance_minus_nearest": {
+                  "max": 0.4864490032196045,
+                  "mean": 0.054363610625267025,
+                  "median": 0.05819857120513916,
+                  "min": 0.0,
+                  "p05": 0.015058672428131104,
+                  "p95": 0.07591214179992677,
+                  "std_population": 0.01868540838807751
+                },
+                "rank_fraction": {
+                  "farthest": 0.0,
+                  "nearest": 0.028,
+                  "second_nearest": 0.9718,
+                  "third_nearest": 0.0002
+                }
+              },
+              {
+                "center_index": 3,
+                "distance": {
+                  "max": 1.721625566482544,
+                  "mean": 1.2101480870723724,
+                  "median": 1.2163082957267761,
+                  "min": 1.0444949865341187,
+                  "p05": 1.156987488269806,
+                  "p95": 1.240535593032837,
+                  "std_population": 0.03526130756788108
+                },
+                "distance_minus_nearest": {
+                  "max": 0.3052328824996948,
+                  "mean": 0.001777008056640625,
+                  "median": 0.0,
+                  "min": 0.0,
+                  "p05": 0.0,
+                  "p95": 0.0,
+                  "std_population": 0.01426564061592848
+                },
+                "rank_fraction": {
+                  "farthest": 0.0,
+                  "nearest": 0.972,
+                  "second_nearest": 0.0206,
+                  "third_nearest": 0.0074
+                }
+              }
+            ],
+            "sample_count": 5000
+          },
+          "unaligned": {
+            "nearest_center_counts": [
+              0,
+              0,
+              87,
+              4913
+            ],
+            "nearest_distance": {
+              "max": 1.3101316690444946,
+              "mean": 1.208152063512802,
+              "median": 1.213840901851654,
+              "min": 1.0071715116500854,
+              "p05": 1.1532705664634704,
+              "p95": 1.233869343996048,
+              "std_population": 0.027957002383749572
+            },
+            "nearest_distance_by_winning_center": {
+              "2": {
+                "max": 1.3101316690444946,
+                "mean": 1.2517005808051975,
+                "median": 1.250534176826477,
+                "min": 1.1401495933532715,
+                "p05": 1.227330756187439,
+                "p95": 1.2866214990615845,
+                "std_population": 0.020605776191055865
+              },
+              "3": {
+                "max": 1.2822339534759521,
+                "mean": 1.2073809010856826,
+                "median": 1.213651180267334,
+                "min": 1.0071715116500854,
+                "p05": 1.1529170274734497,
+                "p95": 1.231464719772339,
+                "std_population": 0.027454289982530487
+              }
+            },
+            "nearest_second_margin": {
+              "max": 0.2024322748184204,
+              "mean": 0.05485854814052582,
+              "median": 0.05721825361251831,
+              "min": 4.2319297790527344e-05,
+              "p05": 0.028145408630371092,
+              "p95": 0.0719255805015564,
+              "std_population": 0.014091632742576302
+            },
+            "per_center": [
+              {
+                "center_index": 0,
+                "distance": {
+                  "max": 1.4204765558242798,
+                  "mean": 1.3522451801300048,
+                  "median": 1.3568556308746338,
+                  "min": 1.247814416885376,
+                  "p05": 1.3125113904476167,
+                  "p95": 1.3657873749732972,
+                  "std_population": 0.01761017370380227
+                },
+                "distance_minus_nearest": {
+                  "max": 0.3710740804672241,
+                  "mean": 0.14409311661720275,
+                  "median": 0.1431797742843628,
+                  "min": 0.0716102123260498,
+                  "p05": 0.12003422975540161,
+                  "p95": 0.17001070976257324,
+                  "std_population": 0.01674549105319426
+                },
+                "rank_fraction": {
+                  "farthest": 0.0006,
+                  "nearest": 0.0,
+                  "second_nearest": 0.0048,
+                  "third_nearest": 0.9946
+                }
+              },
+              {
+                "center_index": 1,
+                "distance": {
+                  "max": 1.6255438327789307,
+                  "mean": 1.5277580875396728,
+                  "median": 1.5374588370323181,
+                  "min": 1.3079054355621338,
+                  "p05": 1.4564708530902863,
+                  "p95": 1.552208912372589,
+                  "std_population": 0.034263299143035116
+                },
+                "distance_minus_nearest": {
+                  "max": 0.36690711975097656,
+                  "mean": 0.3196060240268707,
+                  "median": 0.32392674684524536,
+                  "min": 0.23068809509277344,
+                  "p05": 0.29116743206977846,
+                  "p95": 0.33561804294586184,
+                  "std_population": 0.014609362283744542
+                },
+                "rank_fraction": {
+                  "farthest": 0.9994,
+                  "nearest": 0.0,
+                  "second_nearest": 0.0,
+                  "third_nearest": 0.0006
+                }
+              },
+              {
+                "center_index": 2,
+                "distance": {
+                  "max": 1.3196823596954346,
+                  "mean": 1.2619363582849503,
+                  "median": 1.2713921070098877,
+                  "min": 1.088058352470398,
+                  "p05": 1.1964058816432952,
+                  "p95": 1.2833120286464692,
+                  "std_population": 0.029388534564554307
+                },
+                "distance_minus_nearest": {
+                  "max": 0.2024322748184204,
+                  "mean": 0.053784294772148133,
+                  "median": 0.05697232484817505,
+                  "min": 0.0,
+                  "p05": 0.025006103515625,
+                  "p95": 0.07109330296516418,
+                  "std_population": 0.015039878134999143
+                },
+                "rank_fraction": {
+                  "farthest": 0.0,
+                  "nearest": 0.0174,
+                  "second_nearest": 0.9826,
+                  "third_nearest": 0.0
+                }
+              },
+              {
+                "center_index": 3,
+                "distance": {
+                  "max": 1.483337163925171,
+                  "mean": 1.209385438632965,
+                  "median": 1.2138513326644897,
+                  "min": 1.0071715116500854,
+                  "p05": 1.153549361228943,
+                  "p95": 1.234222149848938,
+                  "std_population": 0.03218335865818346
+                },
+                "distance_minus_nearest": {
+                  "max": 0.17921030521392822,
+                  "mean": 0.0012333751201629639,
+                  "median": 0.0,
+                  "min": 0.0,
+                  "p05": 0.0,
+                  "p95": 0.0,
+                  "std_population": 0.011279638596151574
+                },
+                "rank_fraction": {
+                  "farthest": 0.0,
+                  "nearest": 0.9826,
+                  "second_nearest": 0.0126,
+                  "third_nearest": 0.0048
+                }
+              }
+            ],
+            "sample_count": 5000
+          }
+        }
+      },
+      "inference_matching_diagnostics": [
+        {
+          "candidate_edge_count": 49959,
+          "column_marginal_residual": 2.9103830456733704e-10,
+          "converged": true,
+          "feasible": true,
+          "iterations": 10,
+          "pair": [
+            0,
+            1
+          ],
+          "reason": "realigned",
+          "reference_view": 1,
+          "row_marginal_residual": 3.4862023312598467e-07,
+          "runtime_seconds": 0.08156849999795668
+        },
+        {
+          "candidate_edge_count": 49959,
+          "column_marginal_residual": 5.675246939063072e-10,
+          "converged": true,
+          "feasible": true,
+          "iterations": 10,
+          "pair": [
+            1,
+            2
+          ],
+          "reason": "realigned",
+          "reference_view": 1,
+          "row_marginal_residual": 4.6321656554937363e-07,
+          "runtime_seconds": 0.08247040001151618
+        },
+        {
+          "candidate_edge_count": 49960,
+          "column_marginal_residual": 6.693881005048752e-10,
+          "converged": true,
+          "feasible": true,
+          "iterations": 10,
+          "pair": [
+            1,
+            3
+          ],
+          "reason": "realigned",
+          "reference_view": 1,
+          "row_marginal_residual": 4.939502105116844e-07,
+          "runtime_seconds": 0.08015370000794064
+        }
+      ],
+      "recomputed_reference_view": 1,
+      "recomputed_transport_costs": [
+        1.785038948059082,
+        1.61610746383667,
+        1.9919495582580566,
+        2.194349765777588
+      ],
+      "reproduction": {
+        "embeddings_allclose_at_1e_6": true,
+        "max_absolute_embedding_difference": 0.0,
+        "prediction_mismatches": 0,
+        "predictions_exact": true,
+        "predictions_saved_shape": [
+          10000
+        ],
+        "recomputed_fused_shape": [
+          10000,
+          8
+        ],
+        "saved_fused_shape": [
+          10000,
+          8
+        ]
+      }
+    }
+  }
+}

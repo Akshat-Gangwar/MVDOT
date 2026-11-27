@@ -1,0 +1,29 @@
+{
+  "name": "cicids2017_four_view_smoke",
+  "alignment_rate": 0.5,
+  "subset_size": 32,
+  "aligned_subset_count": 16,
+  "seed": 20261017,
+  "device": "cpu",
+  "model": {
+    "input_dims": [7, 16, 14, 23],
+    "num_clusters": 4,
+    "latent_dim": 8,
+    "hidden_dims": [16, 12]
+  },
+  "training": {
+    "epochs": 1,
+    "learning_rate": 0.0001,
+    "center_learning_rate": 0.0001,
+    "transport_epsilon": 0.2,
+    "transport_iterations": 100,
+    "matching_epsilon": 0.2,
+    "matching_iterations": 100,
+    "matching_neighbors": 3,
+    "matching_chunk_size": 16,
+    "matching_marginal_tolerance": 0.001,
+    "graph_weight": 0.0001,
+    "graph_neighbors": 3,
+    "mass_momentum": 0.8
+  }
+}

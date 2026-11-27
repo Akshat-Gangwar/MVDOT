@@ -1,0 +1,39 @@
+{
+  "epochs": [
+    {
+      "epoch": 1,
+      "objective": "sum of per-view mean-squared reconstruction errors",
+      "optimizer_updates": 19,
+      "reconstruction_loss": 3.177796401475605,
+      "rows_seen": 9728
+    },
+    {
+      "epoch": 2,
+      "objective": "sum of per-view mean-squared reconstruction errors",
+      "optimizer_updates": 19,
+      "reconstruction_loss": 3.185524576588681,
+      "rows_seen": 9728
+    },
+    {
+      "epoch": 3,
+      "objective": "sum of per-view mean-squared reconstruction errors",
+      "optimizer_updates": 19,
+      "reconstruction_loss": 3.1678112180609452,
+      "rows_seen": 9728
+    },
+    {
+      "epoch": 4,
+      "objective": "sum of per-view mean-squared reconstruction errors",
+      "optimizer_updates": 19,
+      "reconstruction_loss": 3.1569485915334603,
+      "rows_seen": 9728
+    },
+    {
+      "epoch": 5,
+      "objective": "sum of per-view mean-squared reconstruction errors",
+      "optimizer_updates": 19,
+      "reconstruction_loss": 3.1524580528861597,
+      "rows_seen": 9728
+    }
+  ]
+}

@@ -1,0 +1,643 @@
+{
+  "canonical_row_mappings_used": false,
+  "center_update_semantics": {
+    "applied_transport_center_gradient_l2_norm": 5.539690971374512,
+    "center_optimizer_membership": false,
+    "mass_buffer_has_gradient": false,
+    "mass_update_performed": false,
+    "matches_transport_term_center_gradient_norm": true,
+    "matching_center_autograd_gradient_is_applied": false,
+    "runner_applied_center_gradient_source": "fixed-plan transport objective only: autograd.grad(sum(plan.detach()*cost), centers)"
+  },
+  "checkpoint_matches_reference_bitwise": true,
+  "config": {
+    "aligned_subset_count": 5000,
+    "alignment_rate": 0.5,
+    "device": "cpu",
+    "model": {
+      "hidden_dims": [
+        16,
+        12
+      ],
+      "input_dims": [
+        7,
+        16,
+        14,
+        23
+      ],
+      "latent_dim": 8,
+      "num_clusters": 4
+    },
+    "name": "cicids2017_four_view_10000_one_epoch_smoke",
+    "seed": 20261017,
+    "subset_size": 10000,
+    "training": {
+      "center_learning_rate": 0.0001,
+      "epochs": 1,
+      "graph_neighbors": 3,
+      "graph_weight": 0.0001,
+      "learning_rate": 0.0001,
+      "mass_momentum": 0.8,
+      "matching_chunk_size": 512,
+      "matching_epsilon": 0.2,
+      "matching_iterations": 100,
+      "matching_marginal_tolerance": 0.001,
+      "matching_neighbors": 3,
+      "transport_epsilon": 0.2,
+      "transport_iterations": 100
+    }
+  },
+  "gradient_norms_by_term_and_parameter_group": {
+    "graph_raw": {
+      "shared_centers": {
+        "l2_norm": 0.0,
+        "parameter_count": 1,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 1,
+        "parameters_with_nonzero_gradient": 0,
+        "status": "mathematically_absent"
+      },
+      "shared_mapping": {
+        "l2_norm": 0.0,
+        "parameter_count": 2,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 2,
+        "parameters_with_nonzero_gradient": 0,
+        "status": "mathematically_absent"
+      },
+      "view_1_decoder": {
+        "l2_norm": 0.0,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 6,
+        "parameters_with_nonzero_gradient": 0,
+        "status": "mathematically_absent"
+      },
+      "view_1_encoder": {
+        "l2_norm": 8.037627093708835e-07,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 0,
+        "parameters_with_nonzero_gradient": 6,
+        "status": "nonzero"
+      },
+      "view_2_decoder": {
+        "l2_norm": 0.0,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 6,
+        "parameters_with_nonzero_gradient": 0,
+        "status": "mathematically_absent"
+      },
+      "view_2_encoder": {
+        "l2_norm": 3.808019243708331e-08,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 0,
+        "parameters_with_nonzero_gradient": 6,
+        "status": "nonzero"
+      },
+      "view_3_decoder": {
+        "l2_norm": 0.0,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 6,
+        "parameters_with_nonzero_gradient": 0,
+        "status": "mathematically_absent"
+      },
+      "view_3_encoder": {
+        "l2_norm": 7.085432586209024e-07,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 0,
+        "parameters_with_nonzero_gradient": 6,
+        "status": "nonzero"
+      },
+      "view_4_decoder": {
+        "l2_norm": 0.0,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 6,
+        "parameters_with_nonzero_gradient": 0,
+        "status": "mathematically_absent"
+      },
+      "view_4_encoder": {
+        "l2_norm": 3.249848083499527e-07,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 0,
+        "parameters_with_nonzero_gradient": 6,
+        "status": "nonzero"
+      }
+    },
+    "matching": {
+      "shared_centers": {
+        "l2_norm": 0.0005343192973028376,
+        "parameter_count": 1,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 0,
+        "parameters_with_nonzero_gradient": 1,
+        "status": "nonzero"
+      },
+      "shared_mapping": {
+        "l2_norm": 0.0009587831641297203,
+        "parameter_count": 2,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 0,
+        "parameters_with_nonzero_gradient": 2,
+        "status": "nonzero"
+      },
+      "view_1_decoder": {
+        "l2_norm": 0.0,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 6,
+        "parameters_with_nonzero_gradient": 0,
+        "status": "mathematically_absent"
+      },
+      "view_1_encoder": {
+        "l2_norm": 0.0005217849989762165,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 0,
+        "parameters_with_nonzero_gradient": 6,
+        "status": "nonzero"
+      },
+      "view_2_decoder": {
+        "l2_norm": 0.0,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 6,
+        "parameters_with_nonzero_gradient": 0,
+        "status": "mathematically_absent"
+      },
+      "view_2_encoder": {
+        "l2_norm": 0.0002960951435147972,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 0,
+        "parameters_with_nonzero_gradient": 6,
+        "status": "nonzero"
+      },
+      "view_3_decoder": {
+        "l2_norm": 0.0,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 6,
+        "parameters_with_nonzero_gradient": 0,
+        "status": "mathematically_absent"
+      },
+      "view_3_encoder": {
+        "l2_norm": 0.00040064258936806996,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 0,
+        "parameters_with_nonzero_gradient": 6,
+        "status": "nonzero"
+      },
+      "view_4_decoder": {
+        "l2_norm": 0.0,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 6,
+        "parameters_with_nonzero_gradient": 0,
+        "status": "mathematically_absent"
+      },
+      "view_4_encoder": {
+        "l2_norm": 0.00024688862050254964,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 0,
+        "parameters_with_nonzero_gradient": 6,
+        "status": "nonzero"
+      }
+    },
+    "reconstruction": {
+      "shared_centers": {
+        "l2_norm": 0.0,
+        "parameter_count": 1,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 1,
+        "parameters_with_nonzero_gradient": 0,
+        "status": "mathematically_absent"
+      },
+      "shared_mapping": {
+        "l2_norm": 0.0,
+        "parameter_count": 2,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 2,
+        "parameters_with_nonzero_gradient": 0,
+        "status": "mathematically_absent"
+      },
+      "view_1_decoder": {
+        "l2_norm": 0.14635488576351943,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 0,
+        "parameters_with_nonzero_gradient": 6,
+        "status": "nonzero"
+      },
+      "view_1_encoder": {
+        "l2_norm": 0.027366366604971375,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 0,
+        "parameters_with_nonzero_gradient": 6,
+        "status": "nonzero"
+      },
+      "view_2_decoder": {
+        "l2_norm": 0.12422482209763108,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 0,
+        "parameters_with_nonzero_gradient": 6,
+        "status": "nonzero"
+      },
+      "view_2_encoder": {
+        "l2_norm": 0.04102187815515036,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 0,
+        "parameters_with_nonzero_gradient": 6,
+        "status": "nonzero"
+      },
+      "view_3_decoder": {
+        "l2_norm": 0.11356247367564265,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 0,
+        "parameters_with_nonzero_gradient": 6,
+        "status": "nonzero"
+      },
+      "view_3_encoder": {
+        "l2_norm": 0.02897567738843525,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 0,
+        "parameters_with_nonzero_gradient": 6,
+        "status": "nonzero"
+      },
+      "view_4_decoder": {
+        "l2_norm": 0.11563912828247905,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 0,
+        "parameters_with_nonzero_gradient": 6,
+        "status": "nonzero"
+      },
+      "view_4_encoder": {
+        "l2_norm": 0.010773026238733493,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 0,
+        "parameters_with_nonzero_gradient": 6,
+        "status": "nonzero"
+      }
+    },
+    "total_objective": {
+      "shared_centers": {
+        "l2_norm": 5.539768857765438,
+        "parameter_count": 1,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 0,
+        "parameters_with_nonzero_gradient": 1,
+        "status": "nonzero"
+      },
+      "shared_mapping": {
+        "l2_norm": 9.04824564063292,
+        "parameter_count": 2,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 0,
+        "parameters_with_nonzero_gradient": 2,
+        "status": "nonzero"
+      },
+      "view_1_decoder": {
+        "l2_norm": 0.14635488576351943,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 0,
+        "parameters_with_nonzero_gradient": 6,
+        "status": "nonzero"
+      },
+      "view_1_encoder": {
+        "l2_norm": 1.7802191816275978,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 0,
+        "parameters_with_nonzero_gradient": 6,
+        "status": "nonzero"
+      },
+      "view_2_decoder": {
+        "l2_norm": 0.12422482209763108,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 0,
+        "parameters_with_nonzero_gradient": 6,
+        "status": "nonzero"
+      },
+      "view_2_encoder": {
+        "l2_norm": 1.4403914289273025,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 0,
+        "parameters_with_nonzero_gradient": 6,
+        "status": "nonzero"
+      },
+      "view_3_decoder": {
+        "l2_norm": 0.11356247367564265,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 0,
+        "parameters_with_nonzero_gradient": 6,
+        "status": "nonzero"
+      },
+      "view_3_encoder": {
+        "l2_norm": 2.3706936730273562,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 0,
+        "parameters_with_nonzero_gradient": 6,
+        "status": "nonzero"
+      },
+      "view_4_decoder": {
+        "l2_norm": 0.11563912828247905,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 0,
+        "parameters_with_nonzero_gradient": 6,
+        "status": "nonzero"
+      },
+      "view_4_encoder": {
+        "l2_norm": 2.5195626769897133,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 0,
+        "parameters_with_nonzero_gradient": 6,
+        "status": "nonzero"
+      }
+    },
+    "transport": {
+      "shared_centers": {
+        "l2_norm": 5.53969096586224,
+        "parameter_count": 1,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 0,
+        "parameters_with_nonzero_gradient": 1,
+        "status": "nonzero"
+      },
+      "shared_mapping": {
+        "l2_norm": 9.048152585732895,
+        "parameter_count": 2,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 0,
+        "parameters_with_nonzero_gradient": 2,
+        "status": "nonzero"
+      },
+      "view_1_decoder": {
+        "l2_norm": 0.0,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 6,
+        "parameters_with_nonzero_gradient": 0,
+        "status": "mathematically_absent"
+      },
+      "view_1_encoder": {
+        "l2_norm": 1.786110152409103,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 0,
+        "parameters_with_nonzero_gradient": 6,
+        "status": "nonzero"
+      },
+      "view_2_decoder": {
+        "l2_norm": 0.0,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 6,
+        "parameters_with_nonzero_gradient": 0,
+        "status": "mathematically_absent"
+      },
+      "view_2_encoder": {
+        "l2_norm": 1.4307914572212421,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 0,
+        "parameters_with_nonzero_gradient": 6,
+        "status": "nonzero"
+      },
+      "view_3_decoder": {
+        "l2_norm": 0.0,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 6,
+        "parameters_with_nonzero_gradient": 0,
+        "status": "mathematically_absent"
+      },
+      "view_3_encoder": {
+        "l2_norm": 2.360704968490194,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 0,
+        "parameters_with_nonzero_gradient": 6,
+        "status": "nonzero"
+      },
+      "view_4_decoder": {
+        "l2_norm": 0.0,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 6,
+        "parameters_with_nonzero_gradient": 0,
+        "status": "mathematically_absent"
+      },
+      "view_4_encoder": {
+        "l2_norm": 2.5183358648339014,
+        "parameter_count": 6,
+        "parameters_with_exact_zero_gradient": 0,
+        "parameters_with_none_gradient": 0,
+        "parameters_with_nonzero_gradient": 6,
+        "status": "nonzero"
+      }
+    }
+  },
+  "labels_loaded": false,
+  "matching_pair_diagnostics": [
+    {
+      "candidate_edge_count": 49959,
+      "column_marginal_residual": 2.0372681319713593e-10,
+      "converged": true,
+      "direct_edge_fraction": 0.600312256049961,
+      "eligible": true,
+      "fallback_edge_count": 19992,
+      "feasible": true,
+      "iterations": 10,
+      "loss_contribution": 0.14522485435009003,
+      "normalized_pair_weight": 0.20946429968924954,
+      "pair": [
+        0,
+        1
+      ],
+      "pair_coefficient": 0.15627820619846064,
+      "reason": "matched",
+      "row_marginal_residual": 3.519817255437374e-07,
+      "runtime_seconds": 0.10070450000057463,
+      "same_component_fraction": 1.0,
+      "unaligned_sample_count": 5000
+    },
+    {
+      "candidate_edge_count": 49959,
+      "column_marginal_residual": 4.3655745685100555e-10,
+      "converged": true,
+      "direct_edge_fraction": 0.600312256049961,
+      "eligible": true,
+      "fallback_edge_count": 19992,
+      "feasible": true,
+      "iterations": 10,
+      "loss_contribution": 0.11815246939659119,
+      "normalized_pair_weight": 0.17036810179605275,
+      "pair": [
+        0,
+        2
+      ],
+      "pair_coefficient": 0.12710911301650485,
+      "reason": "matched",
+      "row_marginal_residual": 4.6193599700927734e-07,
+      "runtime_seconds": 0.10042080000857823,
+      "same_component_fraction": 1.0,
+      "unaligned_sample_count": 5000
+    },
+    {
+      "candidate_edge_count": 49959,
+      "column_marginal_residual": 2.3283064365386963e-10,
+      "converged": true,
+      "direct_edge_fraction": 0.600312256049961,
+      "eligible": true,
+      "fallback_edge_count": 19992,
+      "feasible": true,
+      "iterations": 10,
+      "loss_contribution": 0.1054108664393425,
+      "normalized_pair_weight": 0.15201420061320436,
+      "pair": [
+        0,
+        3
+      ],
+      "pair_coefficient": 0.11341553965887478,
+      "reason": "matched",
+      "row_marginal_residual": 3.713939804583788e-07,
+      "runtime_seconds": 0.10869070001353975,
+      "same_component_fraction": 1.0,
+      "unaligned_sample_count": 5000
+    },
+    {
+      "candidate_edge_count": 49959,
+      "column_marginal_residual": 2.0372681319713593e-10,
+      "converged": true,
+      "direct_edge_fraction": 0.600312256049961,
+      "eligible": true,
+      "fallback_edge_count": 19992,
+      "feasible": true,
+      "iterations": 10,
+      "loss_contribution": 0.12394918501377106,
+      "normalized_pair_weight": 0.17882117214214246,
+      "pair": [
+        1,
+        2
+      ],
+      "pair_coefficient": 0.13341582338441058,
+      "reason": "matched",
+      "row_marginal_residual": 7.009512046352029e-07,
+      "runtime_seconds": 0.10288639999635052,
+      "same_component_fraction": 1.0,
+      "unaligned_sample_count": 5000
+    },
+    {
+      "candidate_edge_count": 49959,
+      "column_marginal_residual": 2.1827872842550278e-10,
+      "converged": true,
+      "direct_edge_fraction": 0.600312256049961,
+      "eligible": true,
+      "fallback_edge_count": 19992,
+      "feasible": true,
+      "iterations": 10,
+      "loss_contribution": 0.11059075593948364,
+      "normalized_pair_weight": 0.1595566144679192,
+      "pair": [
+        1,
+        3
+      ],
+      "pair_coefficient": 0.11904282272987986,
+      "reason": "matched",
+      "row_marginal_residual": 7.007765816524625e-07,
+      "runtime_seconds": 0.09489079999912065,
+      "same_component_fraction": 1.0,
+      "unaligned_sample_count": 5000
+    },
+    {
+      "candidate_edge_count": 49959,
+      "column_marginal_residual": 2.1827872842550278e-10,
+      "converged": true,
+      "direct_edge_fraction": 0.600312256049961,
+      "eligible": true,
+      "fallback_edge_count": 19992,
+      "feasible": true,
+      "iterations": 10,
+      "loss_contribution": 0.08993497490882874,
+      "normalized_pair_weight": 0.12977561129143164,
+      "pair": [
+        2,
+        3
+      ],
+      "pair_coefficient": 0.09682365811750082,
+      "reason": "matched",
+      "row_marginal_residual": 2.616870915517211e-07,
+      "runtime_seconds": 0.09732010000152513,
+      "same_component_fraction": 1.0,
+      "unaligned_sample_count": 5000
+    }
+  ],
+  "method_limitations": [
+    "torch.autograd.grad reports mathematical derivatives without populating .grad or stepping an optimizer.",
+    "OT plans, matching support/plans, graph topology/weights, and reliability coefficients remain detached as in the active runner.",
+    "The total-objective center gradient is diagnostic only; the runner applies a separate transport-only center derivative.",
+    "Gradient norms depend on loss scale and parameterization and do not alone measure optimization importance."
+  ],
+  "model_unchanged": {
+    "all_parameter_grad_fields_remain_none": true,
+    "all_parameters_and_buffers_bitwise_equal": true
+  },
+  "raw_losses": {
+    "graph_raw": 7.865151729902209e-08,
+    "graph_weighted": 7.86515123862852e-12,
+    "matching": 0.693263053894043,
+    "reconstruction": 3.184264898300171,
+    "total": 11.880776405334473,
+    "transport": 8.00324821472168
+  },
+  "reference_smoke_checkpoint": "C:\\Users\\aksha\\OneDrive\\Documents\\Arman MVDOT\\mvdot-reproduction\\experiments\\cicids4_10000_smoke_20261017T164655559Z_32385169\\checkpoint.pt",
+  "sample_selection": {
+    "alignment_rate": 0.5,
+    "anchors": 5000,
+    "feature_shapes": [
+      [
+        10000,
+        7
+      ],
+      [
+        10000,
+        16
+      ],
+      [
+        10000,
+        14
+      ],
+      [
+        10000,
+        23
+      ]
+    ],
+    "selected_rows": 10000,
+    "unaligned": 5000
+  },
+  "source_checkpoint": "C:\\Users\\aksha\\OneDrive\\Documents\\Arman MVDOT\\mvdot-reproduction\\experiments\\cicids4_diagnostic_20261017T172134246824Z_8199a763\\checkpoint.pt",
+  "total_equals_ordered_component_sum": true,
+  "total_float32_ordered_component_sum": 11.880776405334473
+}

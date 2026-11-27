@@ -1,0 +1,48 @@
+{
+  "cicids_root": "C:\\Users\\aksha\\OneDrive\\Documents\\CICIDS",
+  "config": {
+    "aligned_subset_count": 5000,
+    "alignment_rate": 0.5,
+    "device": "cpu",
+    "model": {
+      "hidden_dims": [
+        16,
+        12
+      ],
+      "input_dims": [
+        7,
+        16,
+        14,
+        23
+      ],
+      "latent_dim": 8,
+      "num_clusters": 4
+    },
+    "name": "cicids2017_four_view_10000_one_epoch_smoke",
+    "seed": 20261017,
+    "subset_size": 10000,
+    "training": {
+      "center_learning_rate": 0.0001,
+      "epochs": 1,
+      "graph_neighbors": 3,
+      "graph_weight": 0.0001,
+      "learning_rate": 0.0001,
+      "mass_momentum": 0.8,
+      "matching_chunk_size": 512,
+      "matching_epsilon": 0.2,
+      "matching_iterations": 100,
+      "matching_marginal_tolerance": 0.001,
+      "matching_neighbors": 3,
+      "transport_epsilon": 0.2,
+      "transport_iterations": 100
+    }
+  },
+  "config_path": "C:\\Users\\aksha\\OneDrive\\Documents\\Arman MVDOT\\mvdot-reproduction\\configs\\cicids2017_10000_smoke.json",
+  "created_utc": "2026-10-17T16:47:19.517331+00:00",
+  "labels_or_hidden_mappings_used": false,
+  "paper_fidelity_note": "Smoke wiring check only; pairwise plans and star inference are documented four-view approximations, not exact paper equivalence.",
+  "selected_row_positions_saved": false,
+  "selected_rows": 10000,
+  "source_alignment_rate": 0.5,
+  "subset_selection": "first configured counts by common anchor mask, then sorted positions"
+}
