@@ -82,7 +82,19 @@ This package is an implementation of the method described in the supplied 18-pag
       - `full`: paired init, 10 restarts, `geometry` fallback.
     - **Shared settings:** identity `F_m`, paired priors, `plan` bandwidth, batch 256, 200 warm-up and 100 joint epochs, `--no-checkpoint`.
     - **Coverage:** CUB and Caltech-5V at rates 1.0, 0.5 and 0.0.
-    - **Output:** per-run metrics and logs in `experiments/diagnostics/final_20261104/`. Results go here once the sweep completes.
+    - **Output:** per-run metrics and logs in `experiments/diagnostics/final_20261104/`.
+    - **CUB results (2026-11-27).** Run with `bash scripts/run_final_ablation.sh cub`. All 45 runs completed, in about 15 minutes with 15 runs in parallel. ACC / NMI / ARI, mean ± std over seeds 5-9, each run the mean of its last 10 of 100 epochs:
+
+      | Rate | Paper | base | restarts | full |
+      |---|---|---|---|---|
+      | 1.0 | 87.33 / 79.87 / 74.89 | 65.0±10.5 / 65.8±8.3 / 49.9±12.0 | 73.9±3.5 / 72.8±3.5 / 60.7±5.0 | **82.2±4.0** / 78.0±2.8 / 69.9±4.3 |
+      | 0.5 | 77.67 / 73.08 / 62.35 | 50.9±13.4 / 52.0±11.8 / 34.0±16.4 | 58.1±6.4 / 58.3±5.4 / 42.9±6.3 | **79.6±4.9** / 74.1±4.2 / 65.4±5.8 |
+      | 0.0 | 67.00 / 62.51 / 49.14 | 50.6±18.0 / 49.5±17.1 / 31.3±22.2 | 57.0±0.5 / 57.1±1.5 / 40.9±1.3 | **73.3±4.2** / 69.3±3.2 / 58.1±4.4 |
+
+      - **The development-seed estimate held.** On these untouched seeds, `full` gives 82.2 / 79.6 / 73.3 ACC, against 82.9 / 79.5 / 72.0 on the development seeds 42 and 1-4. The 4-5 point optimism warned about earlier did not show up.
+      - **Each step helps at every rate.** Restarts add 7-9 ACC points over `base` and cut its seed spread (std 10-18 down to 0.5-6). The paired init adds a further 8-22 points.
+      - **The matching works at rate 0.5 only.** With `full`, same-label matching mass is 50.7% at rate 0.5, against 10% chance. At rate 0.0 it is 9.8%, so the rate-0.0 gain still comes from preserving view 0's clusters (view-0-only ACC 74.1), as in item 25.
+      - Caltech-5V was not rerun on fresh seeds: it would take about 6 hours. Its results remain the seed-42 runs in item 23.
 
 ## Checks performed for this bundle
 

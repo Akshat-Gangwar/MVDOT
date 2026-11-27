@@ -9,10 +9,14 @@
 # 200 warm-up and 100 joint epochs, and writes metrics + log only (--no-checkpoint).
 # Finished runs are skipped, so the script can simply be rerun after an interruption.
 #
-# usage: bash scripts/run_final_ablation.sh            (from the repository root)
+# usage: bash scripts/run_final_ablation.sh [all|cub|caltech5v]   (from the repository root)
+#        CUB alone took about 15 minutes on a 16-core laptop CPU with CUB_JOBS=15;
+#        Caltech-5V adds roughly 6 hours.
 # env:   PYTHON (default .venv/Scripts/python.exe or .venv/bin/python)
 #        CUB_JOBS=4 CUB_THREADS=1 CALTECH_JOBS=6 CALTECH_THREADS=2
 set -u
+DATASETS="${1:-all}"
+case "$DATASETS" in all|cub|caltech5v) ;; *) echo "usage: $0 [all|cub|caltech5v]"; exit 2;; esac
 cd "$(dirname "$0")/.." || exit 1
 ROOT="$(pwd)"
 if [ -z "${PYTHON:-}" ]; then
@@ -56,10 +60,14 @@ jobs_for() {
   done; done; done
 }
 
-echo "start $(date)"
-( export OMP_NUM_THREADS="${CALTECH_THREADS:-2}" MKL_NUM_THREADS="${CALTECH_THREADS:-2}"
-  jobs_for caltech5v full base | xargs -P "${CALTECH_JOBS:-6}" -L 1 bash -c 'run_one "$@"' _ ) &
-( export OMP_NUM_THREADS="${CUB_THREADS:-1}" MKL_NUM_THREADS="${CUB_THREADS:-1}"
-  jobs_for cub full base restarts | xargs -P "${CUB_JOBS:-4}" -L 1 bash -c 'run_one "$@"' _ ) &
+echo "start $(date) ($DATASETS)"
+if [ "$DATASETS" != cub ]; then
+  ( export OMP_NUM_THREADS="${CALTECH_THREADS:-2}" MKL_NUM_THREADS="${CALTECH_THREADS:-2}"
+    jobs_for caltech5v full base | xargs -P "${CALTECH_JOBS:-6}" -L 1 bash -c 'run_one "$@"' _ ) &
+fi
+if [ "$DATASETS" != caltech5v ]; then
+  ( export OMP_NUM_THREADS="${CUB_THREADS:-1}" MKL_NUM_THREADS="${CUB_THREADS:-1}"
+    jobs_for cub full base restarts | xargs -P "${CUB_JOBS:-4}" -L 1 bash -c 'run_one "$@"' _ ) &
+fi
 wait
 echo "finished $(date): $(ls "$OUT"/cub/metrics_*.csv 2>/dev/null | wc -l)/45 CUB, $(ls "$OUT"/caltech5v/metrics_*.csv 2>/dev/null | wc -l)/30 Caltech-5V, $(ls "$OUT"/*/FAILED_* 2>/dev/null | wc -l) failed"

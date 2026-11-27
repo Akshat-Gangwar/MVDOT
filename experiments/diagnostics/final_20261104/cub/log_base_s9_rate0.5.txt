@@ -1,0 +1,407 @@
+Device: cpu
+Samples: 600
+Aligned rate: 0.50
+Warm-up epochs: 200
+Joint-training epochs: 100
+Experiment directory: C:\Users\aksha\OneDrive\Documents\Arman MVDOT\mvdot-reproduction\outputs\final_ablation_runs\cub_base_s9_rate0.5
+Warm-up 1/200 | reconstruction_loss=0.312284
+Warm-up 2/200 | reconstruction_loss=0.299269
+Warm-up 3/200 | reconstruction_loss=0.271827
+Warm-up 4/200 | reconstruction_loss=0.196726
+Warm-up 5/200 | reconstruction_loss=0.145919
+Warm-up 6/200 | reconstruction_loss=0.103120
+Warm-up 7/200 | reconstruction_loss=0.081065
+Warm-up 8/200 | reconstruction_loss=0.078541
+Warm-up 9/200 | reconstruction_loss=0.062606
+Warm-up 10/200 | reconstruction_loss=0.065058
+Warm-up 11/200 | reconstruction_loss=0.058890
+Warm-up 12/200 | reconstruction_loss=0.054415
+Warm-up 13/200 | reconstruction_loss=0.057445
+Warm-up 14/200 | reconstruction_loss=0.053200
+Warm-up 15/200 | reconstruction_loss=0.053938
+Warm-up 16/200 | reconstruction_loss=0.053972
+Warm-up 17/200 | reconstruction_loss=0.050989
+Warm-up 18/200 | reconstruction_loss=0.051797
+Warm-up 19/200 | reconstruction_loss=0.050585
+Warm-up 20/200 | reconstruction_loss=0.050353
+Warm-up 21/200 | reconstruction_loss=0.050649
+Warm-up 22/200 | reconstruction_loss=0.049746
+Warm-up 23/200 | reconstruction_loss=0.049910
+Warm-up 24/200 | reconstruction_loss=0.049147
+Warm-up 25/200 | reconstruction_loss=0.049437
+Warm-up 26/200 | reconstruction_loss=0.049284
+Warm-up 27/200 | reconstruction_loss=0.048583
+Warm-up 28/200 | reconstruction_loss=0.049204
+Warm-up 29/200 | reconstruction_loss=0.048998
+Warm-up 30/200 | reconstruction_loss=0.048159
+Warm-up 31/200 | reconstruction_loss=0.048831
+Warm-up 32/200 | reconstruction_loss=0.048873
+Warm-up 33/200 | reconstruction_loss=0.048693
+Warm-up 34/200 | reconstruction_loss=0.047878
+Warm-up 35/200 | reconstruction_loss=0.048120
+Warm-up 36/200 | reconstruction_loss=0.047567
+Warm-up 37/200 | reconstruction_loss=0.047569
+Warm-up 38/200 | reconstruction_loss=0.047103
+Warm-up 39/200 | reconstruction_loss=0.047183
+Warm-up 40/200 | reconstruction_loss=0.046127
+Warm-up 41/200 | reconstruction_loss=0.046912
+Warm-up 42/200 | reconstruction_loss=0.046074
+Warm-up 43/200 | reconstruction_loss=0.045891
+Warm-up 44/200 | reconstruction_loss=0.045892
+Warm-up 45/200 | reconstruction_loss=0.045780
+Warm-up 46/200 | reconstruction_loss=0.046041
+Warm-up 47/200 | reconstruction_loss=0.045831
+Warm-up 48/200 | reconstruction_loss=0.045294
+Warm-up 49/200 | reconstruction_loss=0.045248
+Warm-up 50/200 | reconstruction_loss=0.044780
+Warm-up 51/200 | reconstruction_loss=0.045456
+Warm-up 52/200 | reconstruction_loss=0.044684
+Warm-up 53/200 | reconstruction_loss=0.045183
+Warm-up 54/200 | reconstruction_loss=0.044903
+Warm-up 55/200 | reconstruction_loss=0.045002
+Warm-up 56/200 | reconstruction_loss=0.044423
+Warm-up 57/200 | reconstruction_loss=0.044230
+Warm-up 58/200 | reconstruction_loss=0.044110
+Warm-up 59/200 | reconstruction_loss=0.043778
+Warm-up 60/200 | reconstruction_loss=0.044380
+Warm-up 61/200 | reconstruction_loss=0.043326
+Warm-up 62/200 | reconstruction_loss=0.043550
+Warm-up 63/200 | reconstruction_loss=0.043254
+Warm-up 64/200 | reconstruction_loss=0.043498
+Warm-up 65/200 | reconstruction_loss=0.043155
+Warm-up 66/200 | reconstruction_loss=0.043112
+Warm-up 67/200 | reconstruction_loss=0.043145
+Warm-up 68/200 | reconstruction_loss=0.042755
+Warm-up 69/200 | reconstruction_loss=0.042507
+Warm-up 70/200 | reconstruction_loss=0.042277
+Warm-up 71/200 | reconstruction_loss=0.042249
+Warm-up 72/200 | reconstruction_loss=0.042405
+Warm-up 73/200 | reconstruction_loss=0.041808
+Warm-up 74/200 | reconstruction_loss=0.042368
+Warm-up 75/200 | reconstruction_loss=0.041689
+Warm-up 76/200 | reconstruction_loss=0.041678
+Warm-up 77/200 | reconstruction_loss=0.041761
+Warm-up 78/200 | reconstruction_loss=0.042208
+Warm-up 79/200 | reconstruction_loss=0.041359
+Warm-up 80/200 | reconstruction_loss=0.041644
+Warm-up 81/200 | reconstruction_loss=0.041393
+Warm-up 82/200 | reconstruction_loss=0.041251
+Warm-up 83/200 | reconstruction_loss=0.041127
+Warm-up 84/200 | reconstruction_loss=0.040737
+Warm-up 85/200 | reconstruction_loss=0.041089
+Warm-up 86/200 | reconstruction_loss=0.041038
+Warm-up 87/200 | reconstruction_loss=0.040853
+Warm-up 88/200 | reconstruction_loss=0.041117
+Warm-up 89/200 | reconstruction_loss=0.040889
+Warm-up 90/200 | reconstruction_loss=0.040836
+Warm-up 91/200 | reconstruction_loss=0.040416
+Warm-up 92/200 | reconstruction_loss=0.041040
+Warm-up 93/200 | reconstruction_loss=0.040658
+Warm-up 94/200 | reconstruction_loss=0.040105
+Warm-up 95/200 | reconstruction_loss=0.040670
+Warm-up 96/200 | reconstruction_loss=0.039890
+Warm-up 97/200 | reconstruction_loss=0.039952
+Warm-up 98/200 | reconstruction_loss=0.039950
+Warm-up 99/200 | reconstruction_loss=0.039942
+Warm-up 100/200 | reconstruction_loss=0.040368
+Warm-up 101/200 | reconstruction_loss=0.039915
+Warm-up 102/200 | reconstruction_loss=0.040709
+Warm-up 103/200 | reconstruction_loss=0.039474
+Warm-up 104/200 | reconstruction_loss=0.039631
+Warm-up 105/200 | reconstruction_loss=0.039304
+Warm-up 106/200 | reconstruction_loss=0.039579
+Warm-up 107/200 | reconstruction_loss=0.039400
+Warm-up 108/200 | reconstruction_loss=0.039748
+Warm-up 109/200 | reconstruction_loss=0.039689
+Warm-up 110/200 | reconstruction_loss=0.039059
+Warm-up 111/200 | reconstruction_loss=0.038532
+Warm-up 112/200 | reconstruction_loss=0.038319
+Warm-up 113/200 | reconstruction_loss=0.037814
+Warm-up 114/200 | reconstruction_loss=0.037795
+Warm-up 115/200 | reconstruction_loss=0.037506
+Warm-up 116/200 | reconstruction_loss=0.036916
+Warm-up 117/200 | reconstruction_loss=0.035626
+Warm-up 118/200 | reconstruction_loss=0.035020
+Warm-up 119/200 | reconstruction_loss=0.034742
+Warm-up 120/200 | reconstruction_loss=0.034093
+Warm-up 121/200 | reconstruction_loss=0.033352
+Warm-up 122/200 | reconstruction_loss=0.032947
+Warm-up 123/200 | reconstruction_loss=0.032514
+Warm-up 124/200 | reconstruction_loss=0.032053
+Warm-up 125/200 | reconstruction_loss=0.031881
+Warm-up 126/200 | reconstruction_loss=0.031170
+Warm-up 127/200 | reconstruction_loss=0.030824
+Warm-up 128/200 | reconstruction_loss=0.030467
+Warm-up 129/200 | reconstruction_loss=0.029138
+Warm-up 130/200 | reconstruction_loss=0.028360
+Warm-up 131/200 | reconstruction_loss=0.028104
+Warm-up 132/200 | reconstruction_loss=0.027744
+Warm-up 133/200 | reconstruction_loss=0.027313
+Warm-up 134/200 | reconstruction_loss=0.026940
+Warm-up 135/200 | reconstruction_loss=0.026219
+Warm-up 136/200 | reconstruction_loss=0.026210
+Warm-up 137/200 | reconstruction_loss=0.026342
+Warm-up 138/200 | reconstruction_loss=0.026547
+Warm-up 139/200 | reconstruction_loss=0.026330
+Warm-up 140/200 | reconstruction_loss=0.025996
+Warm-up 141/200 | reconstruction_loss=0.025840
+Warm-up 142/200 | reconstruction_loss=0.025286
+Warm-up 143/200 | reconstruction_loss=0.025276
+Warm-up 144/200 | reconstruction_loss=0.025685
+Warm-up 145/200 | reconstruction_loss=0.025257
+Warm-up 146/200 | reconstruction_loss=0.025645
+Warm-up 147/200 | reconstruction_loss=0.025220
+Warm-up 148/200 | reconstruction_loss=0.025046
+Warm-up 149/200 | reconstruction_loss=0.024763
+Warm-up 150/200 | reconstruction_loss=0.024652
+Warm-up 151/200 | reconstruction_loss=0.024628
+Warm-up 152/200 | reconstruction_loss=0.024447
+Warm-up 153/200 | reconstruction_loss=0.024386
+Warm-up 154/200 | reconstruction_loss=0.024231
+Warm-up 155/200 | reconstruction_loss=0.023819
+Warm-up 156/200 | reconstruction_loss=0.023505
+Warm-up 157/200 | reconstruction_loss=0.023814
+Warm-up 158/200 | reconstruction_loss=0.023417
+Warm-up 159/200 | reconstruction_loss=0.023099
+Warm-up 160/200 | reconstruction_loss=0.023058
+Warm-up 161/200 | reconstruction_loss=0.023143
+Warm-up 162/200 | reconstruction_loss=0.022947
+Warm-up 163/200 | reconstruction_loss=0.022215
+Warm-up 164/200 | reconstruction_loss=0.022547
+Warm-up 165/200 | reconstruction_loss=0.021957
+Warm-up 166/200 | reconstruction_loss=0.021953
+Warm-up 167/200 | reconstruction_loss=0.021656
+Warm-up 168/200 | reconstruction_loss=0.021467
+Warm-up 169/200 | reconstruction_loss=0.021265
+Warm-up 170/200 | reconstruction_loss=0.021021
+Warm-up 171/200 | reconstruction_loss=0.020542
+Warm-up 172/200 | reconstruction_loss=0.020194
+Warm-up 173/200 | reconstruction_loss=0.019928
+Warm-up 174/200 | reconstruction_loss=0.019901
+Warm-up 175/200 | reconstruction_loss=0.019476
+Warm-up 176/200 | reconstruction_loss=0.019190
+Warm-up 177/200 | reconstruction_loss=0.019136
+Warm-up 178/200 | reconstruction_loss=0.018895
+Warm-up 179/200 | reconstruction_loss=0.019213
+Warm-up 180/200 | reconstruction_loss=0.019374
+Warm-up 181/200 | reconstruction_loss=0.018722
+Warm-up 182/200 | reconstruction_loss=0.018617
+Warm-up 183/200 | reconstruction_loss=0.018747
+Warm-up 184/200 | reconstruction_loss=0.018454
+Warm-up 185/200 | reconstruction_loss=0.018425
+Warm-up 186/200 | reconstruction_loss=0.018231
+Warm-up 187/200 | reconstruction_loss=0.018270
+Warm-up 188/200 | reconstruction_loss=0.017974
+Warm-up 189/200 | reconstruction_loss=0.017795
+Warm-up 190/200 | reconstruction_loss=0.017771
+Warm-up 191/200 | reconstruction_loss=0.017530
+Warm-up 192/200 | reconstruction_loss=0.017508
+Warm-up 193/200 | reconstruction_loss=0.017489
+Warm-up 194/200 | reconstruction_loss=0.017576
+Warm-up 195/200 | reconstruction_loss=0.017251
+Warm-up 196/200 | reconstruction_loss=0.017136
+Warm-up 197/200 | reconstruction_loss=0.016950
+Warm-up 198/200 | reconstruction_loss=0.017116
+Warm-up 199/200 | reconstruction_loss=0.017081
+Warm-up 200/200 | reconstruction_loss=0.016997
+Epoch 1/100 global matching refreshed | posterior_entropy=2.2933 edges=7016.0 marginal_err=(2.56e-09,4.66e-09)
+Epoch 1/100 | loss=58.4879 Lrec=0.0328 Lmm=57.5715 Lsm=0.8835 center_grad=3.466e+00 | ACC=0.4833 NMI=0.4690 ARI=0.3240 ref=1 ACC_ref0=0.2883 ACC_ref1=0.4833 H(q)=2.2938 same_label_mass=0.1100 pair_agree=0.0000 global_match_edges=7016.0 marginal_err=(3.03e-09,2.33e-09)
+Epoch 2/100 global matching refreshed | posterior_entropy=2.2938 edges=7016.0 marginal_err=(3.03e-09,2.33e-09)
+Epoch 2/100 | loss=18.1517 Lrec=0.0534 Lmm=17.5054 Lsm=0.5929 center_grad=1.519e+00 | ACC=0.4850 NMI=0.4870 ARI=0.3290 ref=1 ACC_ref0=0.2850 ACC_ref1=0.4850 H(q)=2.2958 same_label_mass=0.1095 pair_agree=0.0200 global_match_edges=7017.0 marginal_err=(2.79e-09,2.33e-09)
+Epoch 3/100 global matching refreshed | posterior_entropy=2.2958 edges=7017.0 marginal_err=(2.79e-09,2.33e-09)
+Epoch 3/100 | loss=8.3302 Lrec=0.0518 Lmm=7.8665 Lsm=0.4118 center_grad=1.040e+00 | ACC=0.5000 NMI=0.4947 ARI=0.3387 ref=1 ACC_ref0=0.3000 ACC_ref1=0.5000 H(q)=2.2980 same_label_mass=0.1093 pair_agree=0.0733 global_match_edges=7015.0 marginal_err=(2.79e-09,2.56e-09)
+Epoch 4/100 global matching refreshed | posterior_entropy=2.2980 edges=7015.0 marginal_err=(2.79e-09,2.56e-09)
+Epoch 4/100 | loss=4.8791 Lrec=0.0442 Lmm=4.3136 Lsm=0.5214 center_grad=9.813e-01 | ACC=0.4933 NMI=0.4962 ARI=0.3380 ref=1 ACC_ref0=0.2883 ACC_ref1=0.4933 H(q)=2.2996 same_label_mass=0.1105 pair_agree=0.0600 global_match_edges=7016.0 marginal_err=(2.56e-09,2.79e-09)
+Epoch 5/100 global matching refreshed | posterior_entropy=2.2996 edges=7016.0 marginal_err=(2.56e-09,2.79e-09)
+Epoch 5/100 | loss=3.6080 Lrec=0.0406 Lmm=2.7928 Lsm=0.7745 center_grad=1.009e+00 | ACC=0.4983 NMI=0.4743 ARI=0.3270 ref=1 ACC_ref0=0.2717 ACC_ref1=0.4983 H(q)=2.3004 same_label_mass=0.1119 pair_agree=0.0433 global_match_edges=7013.0 marginal_err=(2.79e-09,3.03e-09)
+Epoch 6/100 global matching refreshed | posterior_entropy=2.3004 edges=7013.0 marginal_err=(2.79e-09,3.03e-09)
+Epoch 6/100 | loss=3.1712 Lrec=0.0473 Lmm=2.1504 Lsm=0.9735 center_grad=1.034e+00 | ACC=0.4750 NMI=0.4581 ARI=0.2959 ref=1 ACC_ref0=0.2550 ACC_ref1=0.4750 H(q)=2.3006 same_label_mass=0.1080 pair_agree=0.0333 global_match_edges=7016.0 marginal_err=(2.79e-09,2.56e-09)
+Epoch 7/100 global matching refreshed | posterior_entropy=2.3006 edges=7016.0 marginal_err=(2.79e-09,2.56e-09)
+Epoch 7/100 | loss=2.9242 Lrec=0.0524 Lmm=1.7978 Lsm=1.0740 center_grad=1.034e+00 | ACC=0.4467 NMI=0.4471 ARI=0.2673 ref=1 ACC_ref0=0.2450 ACC_ref1=0.4467 H(q)=2.3008 same_label_mass=0.1081 pair_agree=0.0233 global_match_edges=7014.0 marginal_err=(3.26e-09,3.03e-09)
+Epoch 8/100 global matching refreshed | posterior_entropy=2.3008 edges=7014.0 marginal_err=(3.26e-09,3.03e-09)
+Epoch 8/100 | loss=2.7190 Lrec=0.0508 Lmm=1.5519 Lsm=1.1163 center_grad=1.009e+00 | ACC=0.4150 NMI=0.4270 ARI=0.2180 ref=1 ACC_ref0=0.2233 ACC_ref1=0.4150 H(q)=2.3010 same_label_mass=0.1111 pair_agree=0.0400 global_match_edges=7015.0 marginal_err=(2.79e-09,2.79e-09)
+Epoch 9/100 global matching refreshed | posterior_entropy=2.3010 edges=7015.0 marginal_err=(2.79e-09,2.79e-09)
+Epoch 9/100 | loss=2.5158 Lrec=0.0493 Lmm=1.3334 Lsm=1.1331 center_grad=9.591e-01 | ACC=0.3550 NMI=0.3712 ARI=0.1413 ref=1 ACC_ref0=0.2167 ACC_ref1=0.3550 H(q)=2.3014 same_label_mass=0.1122 pair_agree=0.1433 global_match_edges=7013.0 marginal_err=(2.56e-09,2.56e-09)
+Epoch 10/100 global matching refreshed | posterior_entropy=2.3014 edges=7013.0 marginal_err=(2.56e-09,2.56e-09)
+Epoch 10/100 | loss=2.3115 Lrec=0.0487 Lmm=1.1242 Lsm=1.1387 center_grad=8.903e-01 | ACC=0.2667 NMI=0.2444 ARI=0.0301 ref=1 ACC_ref0=0.1833 ACC_ref1=0.2667 H(q)=2.3013 same_label_mass=0.1110 pair_agree=0.3233 global_match_edges=7016.0 marginal_err=(3.49e-09,2.79e-09)
+Epoch 11/100 global matching refreshed | posterior_entropy=2.3013 edges=7016.0 marginal_err=(3.49e-09,2.79e-09)
+Epoch 11/100 | loss=2.1312 Lrec=0.0488 Lmm=0.9426 Lsm=1.1398 center_grad=8.164e-01 | ACC=0.2100 NMI=0.1842 ARI=0.0274 ref=1 ACC_ref0=0.1550 ACC_ref1=0.2100 H(q)=2.2999 same_label_mass=0.1086 pair_agree=0.5233 global_match_edges=7020.0 marginal_err=(3.03e-09,3.03e-09)
+Epoch 12/100 global matching refreshed | posterior_entropy=2.2999 edges=7020.0 marginal_err=(3.03e-09,3.03e-09)
+Epoch 12/100 | loss=2.0184 Lrec=0.0492 Lmm=0.8268 Lsm=1.1424 center_grad=7.643e-01 | ACC=0.2233 NMI=0.2566 ARI=0.1010 ref=1 ACC_ref0=0.1750 ACC_ref1=0.2233 H(q)=2.2982 same_label_mass=0.1105 pair_agree=0.4200 global_match_edges=7013.0 marginal_err=(3.03e-09,2.56e-09)
+Epoch 13/100 global matching refreshed | posterior_entropy=2.2982 edges=7013.0 marginal_err=(3.03e-09,2.56e-09)
+Epoch 13/100 | loss=1.9750 Lrec=0.0473 Lmm=0.7804 Lsm=1.1474 center_grad=7.486e-01 | ACC=0.2183 NMI=0.2353 ARI=0.0924 ref=1 ACC_ref0=0.1583 ACC_ref1=0.2183 H(q)=2.2978 same_label_mass=0.1109 pair_agree=0.3667 global_match_edges=7014.0 marginal_err=(2.79e-09,3.26e-09)
+Epoch 14/100 global matching refreshed | posterior_entropy=2.2978 edges=7014.0 marginal_err=(2.79e-09,3.26e-09)
+Epoch 14/100 | loss=1.9431 Lrec=0.0492 Lmm=0.7467 Lsm=1.1472 center_grad=7.392e-01 | ACC=0.2083 NMI=0.2096 ARI=0.0544 ref=1 ACC_ref0=0.1517 ACC_ref1=0.2083 H(q)=2.2970 same_label_mass=0.1093 pair_agree=0.4833 global_match_edges=7022.0 marginal_err=(2.79e-09,2.56e-09)
+Epoch 15/100 global matching refreshed | posterior_entropy=2.2970 edges=7022.0 marginal_err=(2.79e-09,2.56e-09)
+Epoch 15/100 | loss=1.9079 Lrec=0.0550 Lmm=0.7074 Lsm=1.1455 center_grad=7.206e-01 | ACC=0.2150 NMI=0.2179 ARI=0.0546 ref=1 ACC_ref0=0.1533 ACC_ref1=0.2150 H(q)=2.2932 same_label_mass=0.1109 pair_agree=0.4633 global_match_edges=7018.0 marginal_err=(3.26e-09,2.33e-09)
+Epoch 16/100 global matching refreshed | posterior_entropy=2.2932 edges=7018.0 marginal_err=(3.26e-09,2.33e-09)
+Epoch 16/100 | loss=1.8735 Lrec=0.0562 Lmm=0.6727 Lsm=1.1445 center_grad=7.020e-01 | ACC=0.2383 NMI=0.2602 ARI=0.0881 ref=1 ACC_ref0=0.1667 ACC_ref1=0.2383 H(q)=2.2867 same_label_mass=0.1104 pair_agree=0.4600 global_match_edges=7011.0 marginal_err=(2.79e-09,2.79e-09)
+Epoch 17/100 global matching refreshed | posterior_entropy=2.2867 edges=7011.0 marginal_err=(2.79e-09,2.79e-09)
+Epoch 17/100 | loss=1.8379 Lrec=0.0519 Lmm=0.6455 Lsm=1.1404 center_grad=6.888e-01 | ACC=0.2450 NMI=0.2801 ARI=0.1144 ref=1 ACC_ref0=0.1783 ACC_ref1=0.2450 H(q)=2.2771 same_label_mass=0.1075 pair_agree=0.4300 global_match_edges=7013.0 marginal_err=(2.79e-09,2.79e-09)
+Epoch 18/100 global matching refreshed | posterior_entropy=2.2771 edges=7013.0 marginal_err=(2.79e-09,2.79e-09)
+Epoch 18/100 | loss=1.8032 Lrec=0.0507 Lmm=0.6212 Lsm=1.1313 center_grad=6.744e-01 | ACC=0.2500 NMI=0.2858 ARI=0.1185 ref=1 ACC_ref0=0.1817 ACC_ref1=0.2500 H(q)=2.2625 same_label_mass=0.1090 pair_agree=0.4067 global_match_edges=7011.0 marginal_err=(3.73e-09,3.03e-09)
+Epoch 19/100 global matching refreshed | posterior_entropy=2.2625 edges=7011.0 marginal_err=(3.73e-09,3.03e-09)
+Epoch 19/100 | loss=1.7681 Lrec=0.0537 Lmm=0.5960 Lsm=1.1184 center_grad=6.533e-01 | ACC=0.2483 NMI=0.2747 ARI=0.1077 ref=1 ACC_ref0=0.1783 ACC_ref1=0.2483 H(q)=2.2415 same_label_mass=0.1037 pair_agree=0.3833 global_match_edges=7012.0 marginal_err=(3.03e-09,2.33e-09)
+Epoch 20/100 global matching refreshed | posterior_entropy=2.2415 edges=7012.0 marginal_err=(3.03e-09,2.33e-09)
+Epoch 20/100 | loss=1.7304 Lrec=0.0527 Lmm=0.5746 Lsm=1.1031 center_grad=6.319e-01 | ACC=0.2550 NMI=0.2784 ARI=0.1065 ref=1 ACC_ref0=0.1733 ACC_ref1=0.2550 H(q)=2.2157 same_label_mass=0.1015 pair_agree=0.3967 global_match_edges=7014.0 marginal_err=(2.79e-09,2.56e-09)
+Epoch 21/100 global matching refreshed | posterior_entropy=2.2157 edges=7014.0 marginal_err=(2.79e-09,2.56e-09)
+Epoch 21/100 | loss=1.7011 Lrec=0.0526 Lmm=0.5560 Lsm=1.0925 center_grad=6.067e-01 | ACC=0.2717 NMI=0.2898 ARI=0.1078 ref=1 ACC_ref0=0.1817 ACC_ref1=0.2717 H(q)=2.2009 same_label_mass=0.1022 pair_agree=0.3967 global_match_edges=7011.0 marginal_err=(2.56e-09,3.03e-09)
+Epoch 22/100 global matching refreshed | posterior_entropy=2.2009 edges=7011.0 marginal_err=(2.56e-09,3.03e-09)
+Epoch 22/100 | loss=1.6748 Lrec=0.0522 Lmm=0.5418 Lsm=1.0807 center_grad=5.872e-01 | ACC=0.2800 NMI=0.2834 ARI=0.1089 ref=1 ACC_ref0=0.1800 ACC_ref1=0.2800 H(q)=2.1891 same_label_mass=0.1002 pair_agree=0.4067 global_match_edges=7007.0 marginal_err=(3.03e-09,3.26e-09)
+Epoch 23/100 global matching refreshed | posterior_entropy=2.1891 edges=7007.0 marginal_err=(3.03e-09,3.26e-09)
+Epoch 23/100 | loss=1.6549 Lrec=0.0508 Lmm=0.5300 Lsm=1.0741 center_grad=5.690e-01 | ACC=0.2767 NMI=0.2989 ARI=0.1169 ref=1 ACC_ref0=0.1933 ACC_ref1=0.2767 H(q)=2.1732 same_label_mass=0.1071 pair_agree=0.4000 global_match_edges=7015.0 marginal_err=(3.73e-09,2.33e-09)
+Epoch 24/100 global matching refreshed | posterior_entropy=2.1732 edges=7015.0 marginal_err=(3.73e-09,2.33e-09)
+Epoch 24/100 | loss=1.6248 Lrec=0.0478 Lmm=0.5122 Lsm=1.0648 center_grad=5.527e-01 | ACC=0.2950 NMI=0.3063 ARI=0.1204 ref=1 ACC_ref0=0.1933 ACC_ref1=0.2950 H(q)=2.1690 same_label_mass=0.1044 pair_agree=0.4000 global_match_edges=7017.0 marginal_err=(2.79e-09,2.56e-09)
+Epoch 25/100 global matching refreshed | posterior_entropy=2.1690 edges=7017.0 marginal_err=(2.79e-09,2.56e-09)
+Epoch 25/100 | loss=1.5981 Lrec=0.0446 Lmm=0.4997 Lsm=1.0537 center_grad=5.461e-01 | ACC=0.3133 NMI=0.3106 ARI=0.1265 ref=1 ACC_ref0=0.1967 ACC_ref1=0.3133 H(q)=2.1664 same_label_mass=0.1051 pair_agree=0.4033 global_match_edges=7020.0 marginal_err=(2.56e-09,2.10e-09)
+Epoch 26/100 global matching refreshed | posterior_entropy=2.1664 edges=7020.0 marginal_err=(2.56e-09,2.10e-09)
+Epoch 26/100 | loss=1.5794 Lrec=0.0432 Lmm=0.4920 Lsm=1.0441 center_grad=5.399e-01 | ACC=0.3233 NMI=0.3119 ARI=0.1209 ref=1 ACC_ref0=0.2067 ACC_ref1=0.3233 H(q)=2.1602 same_label_mass=0.1017 pair_agree=0.3800 global_match_edges=7019.0 marginal_err=(2.56e-09,3.49e-09)
+Epoch 27/100 global matching refreshed | posterior_entropy=2.1602 edges=7019.0 marginal_err=(2.56e-09,3.49e-09)
+Epoch 27/100 | loss=1.5663 Lrec=0.0420 Lmm=0.4838 Lsm=1.0405 center_grad=5.433e-01 | ACC=0.3283 NMI=0.3171 ARI=0.1188 ref=1 ACC_ref0=0.2100 ACC_ref1=0.3283 H(q)=2.1498 same_label_mass=0.1056 pair_agree=0.3667 global_match_edges=7014.0 marginal_err=(2.79e-09,2.79e-09)
+Epoch 28/100 global matching refreshed | posterior_entropy=2.1498 edges=7014.0 marginal_err=(2.79e-09,2.79e-09)
+Epoch 28/100 | loss=1.5444 Lrec=0.0415 Lmm=0.4577 Lsm=1.0453 center_grad=5.214e-01 | ACC=0.3383 NMI=0.3261 ARI=0.1244 ref=1 ACC_ref0=0.2233 ACC_ref1=0.3383 H(q)=2.1381 same_label_mass=0.1060 pair_agree=0.3967 global_match_edges=6995.0 marginal_err=(3.03e-09,2.79e-09)
+Epoch 29/100 global matching refreshed | posterior_entropy=2.1381 edges=6995.0 marginal_err=(3.03e-09,2.79e-09)
+Epoch 29/100 | loss=1.5308 Lrec=0.0417 Lmm=0.4387 Lsm=1.0505 center_grad=5.054e-01 | ACC=0.3283 NMI=0.3292 ARI=0.1319 ref=1 ACC_ref0=0.2267 ACC_ref1=0.3283 H(q)=2.1273 same_label_mass=0.1073 pair_agree=0.4367 global_match_edges=6936.0 marginal_err=(3.03e-09,3.03e-09)
+Epoch 30/100 global matching refreshed | posterior_entropy=2.1273 edges=6936.0 marginal_err=(3.03e-09,3.03e-09)
+Epoch 30/100 | loss=1.5300 Lrec=0.0411 Lmm=0.4284 Lsm=1.0606 center_grad=5.002e-01 | ACC=0.3300 NMI=0.3371 ARI=0.1518 ref=1 ACC_ref0=0.2283 ACC_ref1=0.3300 H(q)=2.1105 same_label_mass=0.1034 pair_agree=0.4767 global_match_edges=6916.0 marginal_err=(2.56e-09,3.03e-09)
+Epoch 31/100 global matching refreshed | posterior_entropy=2.1105 edges=6916.0 marginal_err=(2.56e-09,3.03e-09)
+Epoch 31/100 | loss=1.5142 Lrec=0.0408 Lmm=0.4093 Lsm=1.0641 center_grad=4.782e-01 | ACC=0.3300 NMI=0.3374 ARI=0.1518 ref=1 ACC_ref0=0.2333 ACC_ref1=0.3300 H(q)=2.0909 same_label_mass=0.1062 pair_agree=0.4667 global_match_edges=6916.0 marginal_err=(2.79e-09,2.56e-09)
+Epoch 32/100 global matching refreshed | posterior_entropy=2.0909 edges=6916.0 marginal_err=(2.79e-09,2.56e-09)
+Epoch 32/100 | loss=1.5043 Lrec=0.0405 Lmm=0.3919 Lsm=1.0718 center_grad=4.702e-01 | ACC=0.3333 NMI=0.3335 ARI=0.1487 ref=1 ACC_ref0=0.2350 ACC_ref1=0.3333 H(q)=2.0695 same_label_mass=0.1017 pair_agree=0.4467 global_match_edges=6917.0 marginal_err=(2.79e-09,2.79e-09)
+Epoch 33/100 global matching refreshed | posterior_entropy=2.0695 edges=6917.0 marginal_err=(2.79e-09,2.79e-09)
+Epoch 33/100 | loss=1.4981 Lrec=0.0397 Lmm=0.3763 Lsm=1.0821 center_grad=4.576e-01 | ACC=0.3400 NMI=0.3416 ARI=0.1537 ref=1 ACC_ref0=0.2433 ACC_ref1=0.3400 H(q)=2.0488 same_label_mass=0.0988 pair_agree=0.4033 global_match_edges=6919.0 marginal_err=(2.56e-09,2.33e-09)
+Epoch 34/100 global matching refreshed | posterior_entropy=2.0488 edges=6919.0 marginal_err=(2.56e-09,2.33e-09)
+Epoch 34/100 | loss=1.4962 Lrec=0.0397 Lmm=0.3685 Lsm=1.0880 center_grad=4.518e-01 | ACC=0.3383 NMI=0.3397 ARI=0.1530 ref=1 ACC_ref0=0.2417 ACC_ref1=0.3383 H(q)=2.0288 same_label_mass=0.0990 pair_agree=0.4033 global_match_edges=6918.0 marginal_err=(3.03e-09,2.79e-09)
+Epoch 35/100 global matching refreshed | posterior_entropy=2.0288 edges=6918.0 marginal_err=(3.03e-09,2.79e-09)
+Epoch 35/100 | loss=1.4873 Lrec=0.0393 Lmm=0.3571 Lsm=1.0910 center_grad=4.443e-01 | ACC=0.3317 NMI=0.3352 ARI=0.1527 ref=1 ACC_ref0=0.2317 ACC_ref1=0.3317 H(q)=2.0137 same_label_mass=0.0944 pair_agree=0.4067 global_match_edges=6920.0 marginal_err=(2.56e-09,2.33e-09)
+Epoch 36/100 global matching refreshed | posterior_entropy=2.0137 edges=6920.0 marginal_err=(2.56e-09,2.33e-09)
+Epoch 36/100 | loss=1.5053 Lrec=0.0388 Lmm=0.3651 Lsm=1.1014 center_grad=4.463e-01 | ACC=0.3267 NMI=0.3329 ARI=0.1477 ref=1 ACC_ref0=0.2300 ACC_ref1=0.3267 H(q)=2.0082 same_label_mass=0.0966 pair_agree=0.3900 global_match_edges=6913.0 marginal_err=(2.56e-09,2.33e-09)
+Epoch 37/100 global matching refreshed | posterior_entropy=2.0082 edges=6913.0 marginal_err=(2.56e-09,2.33e-09)
+Epoch 37/100 | loss=1.4906 Lrec=0.0389 Lmm=0.3386 Lsm=1.1131 center_grad=4.303e-01 | ACC=0.3267 NMI=0.3261 ARI=0.1489 ref=1 ACC_ref0=0.2317 ACC_ref1=0.3267 H(q)=1.9998 same_label_mass=0.1067 pair_agree=0.3667 global_match_edges=6911.0 marginal_err=(2.79e-09,2.56e-09)
+Epoch 38/100 global matching refreshed | posterior_entropy=1.9998 edges=6911.0 marginal_err=(2.79e-09,2.56e-09)
+Epoch 38/100 | loss=1.4897 Lrec=0.0387 Lmm=0.3352 Lsm=1.1158 center_grad=4.309e-01 | ACC=0.3233 NMI=0.3257 ARI=0.1455 ref=1 ACC_ref0=0.2367 ACC_ref1=0.3233 H(q)=1.9905 same_label_mass=0.1067 pair_agree=0.3633 global_match_edges=6907.0 marginal_err=(3.03e-09,3.03e-09)
+Epoch 39/100 global matching refreshed | posterior_entropy=1.9905 edges=6907.0 marginal_err=(3.03e-09,3.03e-09)
+Epoch 39/100 | loss=1.4897 Lrec=0.0390 Lmm=0.3312 Lsm=1.1195 center_grad=4.272e-01 | ACC=0.3283 NMI=0.3321 ARI=0.1466 ref=1 ACC_ref0=0.2417 ACC_ref1=0.3283 H(q)=1.9876 same_label_mass=0.1015 pair_agree=0.3767 global_match_edges=6911.0 marginal_err=(3.03e-09,2.33e-09)
+Epoch 40/100 global matching refreshed | posterior_entropy=1.9876 edges=6911.0 marginal_err=(3.03e-09,2.33e-09)
+Epoch 40/100 | loss=1.4614 Lrec=0.0381 Lmm=0.3219 Lsm=1.1014 center_grad=4.268e-01 | ACC=0.3250 NMI=0.3343 ARI=0.1491 ref=1 ACC_ref0=0.2400 ACC_ref1=0.3250 H(q)=1.9803 same_label_mass=0.1043 pair_agree=0.3600 global_match_edges=6908.0 marginal_err=(3.49e-09,2.33e-09)
+Epoch 41/100 global matching refreshed | posterior_entropy=1.9803 edges=6908.0 marginal_err=(3.49e-09,2.33e-09)
+Epoch 41/100 | loss=1.4616 Lrec=0.0382 Lmm=0.3192 Lsm=1.1042 center_grad=4.186e-01 | ACC=0.3367 NMI=0.3382 ARI=0.1492 ref=1 ACC_ref0=0.2467 ACC_ref1=0.3367 H(q)=1.9729 same_label_mass=0.1095 pair_agree=0.3367 global_match_edges=6908.0 marginal_err=(2.79e-09,2.79e-09)
+Epoch 42/100 global matching refreshed | posterior_entropy=1.9729 edges=6908.0 marginal_err=(2.79e-09,2.79e-09)
+Epoch 42/100 | loss=1.4529 Lrec=0.0376 Lmm=0.3142 Lsm=1.1012 center_grad=4.145e-01 | ACC=0.3383 NMI=0.3495 ARI=0.1574 ref=1 ACC_ref0=0.2467 ACC_ref1=0.3383 H(q)=1.9701 same_label_mass=0.1074 pair_agree=0.3433 global_match_edges=6909.0 marginal_err=(3.49e-09,2.56e-09)
+Epoch 43/100 global matching refreshed | posterior_entropy=1.9701 edges=6909.0 marginal_err=(3.49e-09,2.56e-09)
+Epoch 43/100 | loss=1.4350 Lrec=0.0371 Lmm=0.3107 Lsm=1.0872 center_grad=4.168e-01 | ACC=0.3367 NMI=0.3533 ARI=0.1554 ref=1 ACC_ref0=0.2533 ACC_ref1=0.3367 H(q)=1.9649 same_label_mass=0.1133 pair_agree=0.3467 global_match_edges=6905.0 marginal_err=(3.26e-09,2.56e-09)
+Epoch 44/100 global matching refreshed | posterior_entropy=1.9649 edges=6905.0 marginal_err=(3.26e-09,2.56e-09)
+Epoch 44/100 | loss=1.4335 Lrec=0.0374 Lmm=0.3072 Lsm=1.0888 center_grad=4.155e-01 | ACC=0.3317 NMI=0.3490 ARI=0.1571 ref=1 ACC_ref0=0.2450 ACC_ref1=0.3317 H(q)=1.9541 same_label_mass=0.1130 pair_agree=0.3167 global_match_edges=6907.0 marginal_err=(3.26e-09,2.33e-09)
+Epoch 45/100 global matching refreshed | posterior_entropy=1.9541 edges=6907.0 marginal_err=(3.26e-09,2.33e-09)
+Epoch 45/100 | loss=1.4271 Lrec=0.0367 Lmm=0.2966 Lsm=1.0937 center_grad=4.001e-01 | ACC=0.3267 NMI=0.3510 ARI=0.1556 ref=1 ACC_ref0=0.2433 ACC_ref1=0.3267 H(q)=1.9461 same_label_mass=0.1110 pair_agree=0.3233 global_match_edges=6915.0 marginal_err=(3.03e-09,2.79e-09)
+Epoch 46/100 global matching refreshed | posterior_entropy=1.9461 edges=6915.0 marginal_err=(3.03e-09,2.79e-09)
+Epoch 46/100 | loss=1.4139 Lrec=0.0365 Lmm=0.2923 Lsm=1.0851 center_grad=3.956e-01 | ACC=0.3317 NMI=0.3593 ARI=0.1557 ref=1 ACC_ref0=0.2500 ACC_ref1=0.3317 H(q)=1.9457 same_label_mass=0.1153 pair_agree=0.3233 global_match_edges=6916.0 marginal_err=(2.79e-09,2.33e-09)
+Epoch 47/100 global matching refreshed | posterior_entropy=1.9457 edges=6916.0 marginal_err=(2.79e-09,2.33e-09)
+Epoch 47/100 | loss=1.4082 Lrec=0.0361 Lmm=0.2923 Lsm=1.0798 center_grad=4.010e-01 | ACC=0.3317 NMI=0.3718 ARI=0.1657 ref=1 ACC_ref0=0.2533 ACC_ref1=0.3317 H(q)=1.9395 same_label_mass=0.1145 pair_agree=0.3133 global_match_edges=6915.0 marginal_err=(3.03e-09,2.56e-09)
+Epoch 48/100 global matching refreshed | posterior_entropy=1.9395 edges=6915.0 marginal_err=(3.03e-09,2.56e-09)
+Epoch 48/100 | loss=1.4026 Lrec=0.0355 Lmm=0.2930 Lsm=1.0741 center_grad=4.006e-01 | ACC=0.3367 NMI=0.3614 ARI=0.1609 ref=1 ACC_ref0=0.2567 ACC_ref1=0.3367 H(q)=1.9384 same_label_mass=0.1149 pair_agree=0.3067 global_match_edges=6908.0 marginal_err=(2.56e-09,2.33e-09)
+Epoch 49/100 global matching refreshed | posterior_entropy=1.9384 edges=6908.0 marginal_err=(2.56e-09,2.33e-09)
+Epoch 49/100 | loss=1.3927 Lrec=0.0356 Lmm=0.2886 Lsm=1.0685 center_grad=3.919e-01 | ACC=0.3467 NMI=0.3643 ARI=0.1674 ref=1 ACC_ref0=0.2667 ACC_ref1=0.3467 H(q)=1.9280 same_label_mass=0.1126 pair_agree=0.2867 global_match_edges=6913.0 marginal_err=(3.49e-09,2.33e-09)
+Epoch 50/100 global matching refreshed | posterior_entropy=1.9280 edges=6913.0 marginal_err=(3.49e-09,2.33e-09)
+Epoch 50/100 | loss=1.3768 Lrec=0.0354 Lmm=0.2743 Lsm=1.0672 center_grad=3.792e-01 | ACC=0.3583 NMI=0.3985 ARI=0.1857 ref=1 ACC_ref0=0.2733 ACC_ref1=0.3583 H(q)=1.9123 same_label_mass=0.1255 pair_agree=0.3000 global_match_edges=6913.0 marginal_err=(2.56e-09,2.33e-09)
+Epoch 51/100 global matching refreshed | posterior_entropy=1.9123 edges=6913.0 marginal_err=(2.56e-09,2.33e-09)
+Epoch 51/100 | loss=1.3820 Lrec=0.0351 Lmm=0.2819 Lsm=1.0650 center_grad=3.828e-01 | ACC=0.3367 NMI=0.3806 ARI=0.1738 ref=1 ACC_ref0=0.2717 ACC_ref1=0.3367 H(q)=1.9131 same_label_mass=0.1232 pair_agree=0.3133 global_match_edges=6912.0 marginal_err=(3.73e-09,2.79e-09)
+Epoch 52/100 global matching refreshed | posterior_entropy=1.9131 edges=6912.0 marginal_err=(3.73e-09,2.79e-09)
+Epoch 52/100 | loss=1.3741 Lrec=0.0344 Lmm=0.2802 Lsm=1.0595 center_grad=3.872e-01 | ACC=0.3517 NMI=0.3867 ARI=0.1792 ref=1 ACC_ref0=0.2733 ACC_ref1=0.3517 H(q)=1.9092 same_label_mass=0.1207 pair_agree=0.2867 global_match_edges=6895.0 marginal_err=(3.49e-09,2.56e-09)
+Epoch 53/100 global matching refreshed | posterior_entropy=1.9092 edges=6895.0 marginal_err=(3.49e-09,2.56e-09)
+Epoch 53/100 | loss=1.3453 Lrec=0.0343 Lmm=0.2697 Lsm=1.0413 center_grad=3.830e-01 | ACC=0.3583 NMI=0.3952 ARI=0.1851 ref=1 ACC_ref0=0.2850 ACC_ref1=0.3583 H(q)=1.8996 same_label_mass=0.1205 pair_agree=0.2700 global_match_edges=6902.0 marginal_err=(2.79e-09,2.33e-09)
+Epoch 54/100 global matching refreshed | posterior_entropy=1.8996 edges=6902.0 marginal_err=(2.79e-09,2.33e-09)
+Epoch 54/100 | loss=1.3538 Lrec=0.0342 Lmm=0.2631 Lsm=1.0565 center_grad=3.739e-01 | ACC=0.3600 NMI=0.3986 ARI=0.1881 ref=1 ACC_ref0=0.2900 ACC_ref1=0.3600 H(q)=1.8930 same_label_mass=0.1190 pair_agree=0.2800 global_match_edges=6890.0 marginal_err=(2.56e-09,2.33e-09)
+Epoch 55/100 global matching refreshed | posterior_entropy=1.8930 edges=6890.0 marginal_err=(2.56e-09,2.33e-09)
+Epoch 55/100 | loss=1.3192 Lrec=0.0337 Lmm=0.2534 Lsm=1.0321 center_grad=3.645e-01 | ACC=0.3567 NMI=0.3963 ARI=0.1847 ref=1 ACC_ref0=0.2983 ACC_ref1=0.3567 H(q)=1.8859 same_label_mass=0.1105 pair_agree=0.3167 global_match_edges=6875.0 marginal_err=(3.26e-09,2.33e-09)
+Epoch 56/100 global matching refreshed | posterior_entropy=1.8859 edges=6875.0 marginal_err=(3.26e-09,2.33e-09)
+Epoch 56/100 | loss=1.3113 Lrec=0.0337 Lmm=0.2527 Lsm=1.0249 center_grad=3.582e-01 | ACC=0.3700 NMI=0.4035 ARI=0.1896 ref=1 ACC_ref0=0.3133 ACC_ref1=0.3700 H(q)=1.8917 same_label_mass=0.1166 pair_agree=0.3000 global_match_edges=6862.0 marginal_err=(3.03e-09,2.33e-09)
+Epoch 57/100 global matching refreshed | posterior_entropy=1.8917 edges=6862.0 marginal_err=(3.03e-09,2.33e-09)
+Epoch 57/100 | loss=1.3233 Lrec=0.0331 Lmm=0.2515 Lsm=1.0387 center_grad=3.603e-01 | ACC=0.3650 NMI=0.4023 ARI=0.1867 ref=1 ACC_ref0=0.3183 ACC_ref1=0.3650 H(q)=1.9106 same_label_mass=0.1211 pair_agree=0.2867 global_match_edges=6845.0 marginal_err=(3.03e-09,2.56e-09)
+Epoch 58/100 global matching refreshed | posterior_entropy=1.9106 edges=6845.0 marginal_err=(3.03e-09,2.56e-09)
+Epoch 58/100 | loss=1.3550 Lrec=0.0330 Lmm=0.2771 Lsm=1.0448 center_grad=3.825e-01 | ACC=0.3750 NMI=0.4270 ARI=0.2054 ref=1 ACC_ref0=0.3133 ACC_ref1=0.3750 H(q)=1.8997 same_label_mass=0.1226 pair_agree=0.2900 global_match_edges=6837.0 marginal_err=(3.26e-09,2.10e-09)
+Epoch 59/100 global matching refreshed | posterior_entropy=1.8997 edges=6837.0 marginal_err=(3.26e-09,2.10e-09)
+Epoch 59/100 | loss=1.3079 Lrec=0.0325 Lmm=0.2516 Lsm=1.0237 center_grad=3.632e-01 | ACC=0.3783 NMI=0.4246 ARI=0.2087 ref=1 ACC_ref0=0.3017 ACC_ref1=0.3783 H(q)=1.8811 same_label_mass=0.1171 pair_agree=0.2933 global_match_edges=6817.0 marginal_err=(3.73e-09,2.56e-09)
+Epoch 60/100 global matching refreshed | posterior_entropy=1.8811 edges=6817.0 marginal_err=(3.73e-09,2.56e-09)
+Epoch 60/100 | loss=1.2889 Lrec=0.0317 Lmm=0.2582 Lsm=0.9990 center_grad=3.573e-01 | ACC=0.3900 NMI=0.4155 ARI=0.2028 ref=1 ACC_ref0=0.3217 ACC_ref1=0.3900 H(q)=1.8820 same_label_mass=0.1215 pair_agree=0.3133 global_match_edges=6826.0 marginal_err=(2.79e-09,2.79e-09)
+Epoch 61/100 global matching refreshed | posterior_entropy=1.8820 edges=6826.0 marginal_err=(2.79e-09,2.79e-09)
+Epoch 61/100 | loss=1.2712 Lrec=0.0313 Lmm=0.2445 Lsm=0.9954 center_grad=3.388e-01 | ACC=0.3950 NMI=0.4201 ARI=0.2072 ref=1 ACC_ref0=0.3150 ACC_ref1=0.3950 H(q)=1.8759 same_label_mass=0.1248 pair_agree=0.3033 global_match_edges=6816.0 marginal_err=(3.03e-09,2.33e-09)
+Epoch 62/100 global matching refreshed | posterior_entropy=1.8759 edges=6816.0 marginal_err=(3.03e-09,2.33e-09)
+Epoch 62/100 | loss=1.2615 Lrec=0.0311 Lmm=0.2373 Lsm=0.9931 center_grad=3.309e-01 | ACC=0.3933 NMI=0.4299 ARI=0.2179 ref=1 ACC_ref0=0.3250 ACC_ref1=0.3933 H(q)=1.8626 same_label_mass=0.1240 pair_agree=0.2967 global_match_edges=6797.0 marginal_err=(2.56e-09,2.56e-09)
+Epoch 63/100 global matching refreshed | posterior_entropy=1.8626 edges=6797.0 marginal_err=(2.56e-09,2.56e-09)
+Epoch 63/100 | loss=1.2618 Lrec=0.0309 Lmm=0.2371 Lsm=0.9938 center_grad=3.352e-01 | ACC=0.3900 NMI=0.4400 ARI=0.2240 ref=1 ACC_ref0=0.3167 ACC_ref1=0.3900 H(q)=1.8574 same_label_mass=0.1285 pair_agree=0.2833 global_match_edges=6786.0 marginal_err=(4.19e-09,2.56e-09)
+Epoch 64/100 global matching refreshed | posterior_entropy=1.8574 edges=6786.0 marginal_err=(4.19e-09,2.56e-09)
+Epoch 64/100 | loss=1.2439 Lrec=0.0305 Lmm=0.2231 Lsm=0.9904 center_grad=3.216e-01 | ACC=0.3867 NMI=0.4184 ARI=0.1999 ref=1 ACC_ref0=0.3367 ACC_ref1=0.3867 H(q)=1.8756 same_label_mass=0.1271 pair_agree=0.3233 global_match_edges=6793.0 marginal_err=(2.79e-09,2.33e-09)
+Epoch 65/100 global matching refreshed | posterior_entropy=1.8756 edges=6793.0 marginal_err=(2.79e-09,2.33e-09)
+Epoch 65/100 | loss=1.2588 Lrec=0.0303 Lmm=0.2330 Lsm=0.9955 center_grad=3.306e-01 | ACC=0.3850 NMI=0.4057 ARI=0.1921 ref=1 ACC_ref0=0.3367 ACC_ref1=0.3850 H(q)=1.8684 same_label_mass=0.1271 pair_agree=0.3300 global_match_edges=6794.0 marginal_err=(2.56e-09,2.33e-09)
+Epoch 66/100 global matching refreshed | posterior_entropy=1.8684 edges=6794.0 marginal_err=(2.56e-09,2.33e-09)
+Epoch 66/100 | loss=1.2433 Lrec=0.0300 Lmm=0.2295 Lsm=0.9839 center_grad=3.273e-01 | ACC=0.4017 NMI=0.4418 ARI=0.2269 ref=1 ACC_ref0=0.3383 ACC_ref1=0.4017 H(q)=1.8379 same_label_mass=0.1233 pair_agree=0.3033 global_match_edges=6805.0 marginal_err=(2.79e-09,2.56e-09)
+Epoch 67/100 global matching refreshed | posterior_entropy=1.8379 edges=6805.0 marginal_err=(2.79e-09,2.56e-09)
+Epoch 67/100 | loss=1.2620 Lrec=0.0298 Lmm=0.2404 Lsm=0.9918 center_grad=3.212e-01 | ACC=0.3950 NMI=0.4581 ARI=0.2362 ref=1 ACC_ref0=0.3350 ACC_ref1=0.3950 H(q)=1.8237 same_label_mass=0.1223 pair_agree=0.2933 global_match_edges=6808.0 marginal_err=(3.03e-09,2.33e-09)
+Epoch 68/100 global matching refreshed | posterior_entropy=1.8237 edges=6808.0 marginal_err=(3.03e-09,2.33e-09)
+Epoch 68/100 | loss=1.2360 Lrec=0.0292 Lmm=0.2110 Lsm=0.9958 center_grad=3.044e-01 | ACC=0.4000 NMI=0.4484 ARI=0.2282 ref=1 ACC_ref0=0.3267 ACC_ref1=0.4000 H(q)=1.8319 same_label_mass=0.1280 pair_agree=0.2700 global_match_edges=6809.0 marginal_err=(2.79e-09,2.33e-09)
+Epoch 69/100 global matching refreshed | posterior_entropy=1.8319 edges=6809.0 marginal_err=(2.79e-09,2.33e-09)
+Epoch 69/100 | loss=1.2237 Lrec=0.0292 Lmm=0.2132 Lsm=0.9813 center_grad=3.036e-01 | ACC=0.3850 NMI=0.4084 ARI=0.1891 ref=1 ACC_ref0=0.3517 ACC_ref1=0.3850 H(q)=1.8399 same_label_mass=0.1213 pair_agree=0.2867 global_match_edges=6807.0 marginal_err=(2.33e-09,2.33e-09)
+Epoch 70/100 global matching refreshed | posterior_entropy=1.8399 edges=6807.0 marginal_err=(2.33e-09,2.33e-09)
+Epoch 70/100 | loss=1.2413 Lrec=0.0290 Lmm=0.2231 Lsm=0.9892 center_grad=3.109e-01 | ACC=0.3850 NMI=0.4270 ARI=0.2048 ref=1 ACC_ref0=0.3600 ACC_ref1=0.3850 H(q)=1.8321 same_label_mass=0.1286 pair_agree=0.3133 global_match_edges=6816.0 marginal_err=(2.56e-09,2.56e-09)
+Epoch 71/100 global matching refreshed | posterior_entropy=1.8321 edges=6816.0 marginal_err=(2.56e-09,2.56e-09)
+Epoch 71/100 | loss=1.2114 Lrec=0.0292 Lmm=0.2093 Lsm=0.9729 center_grad=3.037e-01 | ACC=0.4133 NMI=0.4400 ARI=0.2230 ref=1 ACC_ref0=0.3600 ACC_ref1=0.4133 H(q)=1.8089 same_label_mass=0.1254 pair_agree=0.2733 global_match_edges=6806.0 marginal_err=(3.03e-09,2.79e-09)
+Epoch 72/100 global matching refreshed | posterior_entropy=1.8089 edges=6806.0 marginal_err=(3.03e-09,2.79e-09)
+Epoch 72/100 | loss=1.2347 Lrec=0.0288 Lmm=0.2214 Lsm=0.9845 center_grad=3.088e-01 | ACC=0.3850 NMI=0.4274 ARI=0.2046 ref=1 ACC_ref0=0.3450 ACC_ref1=0.3850 H(q)=1.8151 same_label_mass=0.1331 pair_agree=0.2667 global_match_edges=6815.0 marginal_err=(2.10e-09,2.33e-09)
+Epoch 73/100 global matching refreshed | posterior_entropy=1.8151 edges=6815.0 marginal_err=(2.10e-09,2.33e-09)
+Epoch 73/100 | loss=1.1927 Lrec=0.0290 Lmm=0.2027 Lsm=0.9609 center_grad=2.936e-01 | ACC=0.3833 NMI=0.4156 ARI=0.1959 ref=1 ACC_ref0=0.3450 ACC_ref1=0.3833 H(q)=1.8102 same_label_mass=0.1202 pair_agree=0.2967 global_match_edges=6811.0 marginal_err=(2.56e-09,2.33e-09)
+Epoch 74/100 global matching refreshed | posterior_entropy=1.8102 edges=6811.0 marginal_err=(2.56e-09,2.33e-09)
+Epoch 74/100 | loss=1.1839 Lrec=0.0289 Lmm=0.2062 Lsm=0.9489 center_grad=2.888e-01 | ACC=0.4100 NMI=0.4336 ARI=0.2161 ref=1 ACC_ref0=0.3300 ACC_ref1=0.4100 H(q)=1.7960 same_label_mass=0.1273 pair_agree=0.2767 global_match_edges=6814.0 marginal_err=(3.49e-09,2.79e-09)
+Epoch 75/100 global matching refreshed | posterior_entropy=1.7960 edges=6814.0 marginal_err=(3.49e-09,2.79e-09)
+Epoch 75/100 | loss=1.2510 Lrec=0.0287 Lmm=0.2522 Lsm=0.9701 center_grad=3.146e-01 | ACC=0.3783 NMI=0.4312 ARI=0.2044 ref=1 ACC_ref0=0.3400 ACC_ref1=0.3783 H(q)=1.8109 same_label_mass=0.1276 pair_agree=0.2700 global_match_edges=6809.0 marginal_err=(2.79e-09,2.79e-09)
+Epoch 76/100 global matching refreshed | posterior_entropy=1.8109 edges=6809.0 marginal_err=(2.79e-09,2.79e-09)
+Epoch 76/100 | loss=1.2038 Lrec=0.0286 Lmm=0.2195 Lsm=0.9557 center_grad=3.079e-01 | ACC=0.3767 NMI=0.4217 ARI=0.1953 ref=1 ACC_ref0=0.3517 ACC_ref1=0.3767 H(q)=1.8631 same_label_mass=0.1434 pair_agree=0.2600 global_match_edges=6818.0 marginal_err=(2.33e-09,2.79e-09)
+Epoch 77/100 global matching refreshed | posterior_entropy=1.8631 edges=6818.0 marginal_err=(2.33e-09,2.79e-09)
+Epoch 77/100 | loss=1.2392 Lrec=0.0284 Lmm=0.2334 Lsm=0.9775 center_grad=3.237e-01 | ACC=0.3950 NMI=0.4193 ARI=0.2047 ref=1 ACC_ref0=0.3400 ACC_ref1=0.3950 H(q)=1.8165 same_label_mass=0.1296 pair_agree=0.2833 global_match_edges=6808.0 marginal_err=(2.56e-09,2.56e-09)
+Epoch 78/100 global matching refreshed | posterior_entropy=1.8165 edges=6808.0 marginal_err=(2.56e-09,2.56e-09)
+Epoch 78/100 | loss=1.1814 Lrec=0.0285 Lmm=0.2112 Lsm=0.9417 center_grad=2.876e-01 | ACC=0.4083 NMI=0.4212 ARI=0.2032 ref=1 ACC_ref0=0.3383 ACC_ref1=0.4083 H(q)=1.7982 same_label_mass=0.1318 pair_agree=0.2433 global_match_edges=6810.0 marginal_err=(3.03e-09,2.56e-09)
+Epoch 79/100 global matching refreshed | posterior_entropy=1.7982 edges=6810.0 marginal_err=(3.03e-09,2.56e-09)
+Epoch 79/100 | loss=1.1597 Lrec=0.0281 Lmm=0.2019 Lsm=0.9297 center_grad=2.779e-01 | ACC=0.3833 NMI=0.3980 ARI=0.1673 ref=1 ACC_ref0=0.3450 ACC_ref1=0.3833 H(q)=1.8258 same_label_mass=0.1343 pair_agree=0.2767 global_match_edges=6817.0 marginal_err=(3.03e-09,2.79e-09)
+Epoch 80/100 global matching refreshed | posterior_entropy=1.8258 edges=6817.0 marginal_err=(3.03e-09,2.79e-09)
+Epoch 80/100 | loss=1.2377 Lrec=0.0287 Lmm=0.2413 Lsm=0.9678 center_grad=3.094e-01 | ACC=0.4000 NMI=0.4189 ARI=0.1997 ref=1 ACC_ref0=0.3533 ACC_ref1=0.4000 H(q)=1.8057 same_label_mass=0.1295 pair_agree=0.2933 global_match_edges=6818.0 marginal_err=(2.79e-09,2.56e-09)
+Epoch 81/100 global matching refreshed | posterior_entropy=1.8057 edges=6818.0 marginal_err=(2.79e-09,2.56e-09)
+Epoch 81/100 | loss=1.2115 Lrec=0.0284 Lmm=0.2298 Lsm=0.9533 center_grad=3.067e-01 | ACC=0.4117 NMI=0.4351 ARI=0.2148 ref=1 ACC_ref0=0.3600 ACC_ref1=0.4117 H(q)=1.7899 same_label_mass=0.1361 pair_agree=0.2133 global_match_edges=6807.0 marginal_err=(2.79e-09,3.03e-09)
+Epoch 82/100 global matching refreshed | posterior_entropy=1.7899 edges=6807.0 marginal_err=(2.79e-09,3.03e-09)
+Epoch 82/100 | loss=1.2248 Lrec=0.0285 Lmm=0.2363 Lsm=0.9600 center_grad=2.978e-01 | ACC=0.3950 NMI=0.4210 ARI=0.2017 ref=1 ACC_ref0=0.3433 ACC_ref1=0.3950 H(q)=1.7776 same_label_mass=0.1266 pair_agree=0.2067 global_match_edges=6807.0 marginal_err=(3.49e-09,2.56e-09)
+Epoch 83/100 global matching refreshed | posterior_entropy=1.7776 edges=6807.0 marginal_err=(3.49e-09,2.56e-09)
+Epoch 83/100 | loss=1.1770 Lrec=0.0284 Lmm=0.2007 Lsm=0.9479 center_grad=2.783e-01 | ACC=0.3833 NMI=0.4040 ARI=0.1717 ref=1 ACC_ref0=0.3600 ACC_ref1=0.3833 H(q)=1.8191 same_label_mass=0.1291 pair_agree=0.2833 global_match_edges=6807.0 marginal_err=(2.33e-09,2.33e-09)
+Epoch 84/100 global matching refreshed | posterior_entropy=1.8191 edges=6807.0 marginal_err=(2.33e-09,2.33e-09)
+Epoch 84/100 | loss=1.2202 Lrec=0.0291 Lmm=0.2266 Lsm=0.9645 center_grad=3.035e-01 | ACC=0.4050 NMI=0.4225 ARI=0.1999 ref=1 ACC_ref0=0.3517 ACC_ref1=0.4050 H(q)=1.8026 same_label_mass=0.1379 pair_agree=0.2633 global_match_edges=6813.0 marginal_err=(2.79e-09,2.56e-09)
+Epoch 85/100 global matching refreshed | posterior_entropy=1.8026 edges=6813.0 marginal_err=(2.79e-09,2.56e-09)
+Epoch 85/100 | loss=1.1383 Lrec=0.0282 Lmm=0.2020 Lsm=0.9081 center_grad=2.785e-01 | ACC=0.4133 NMI=0.4275 ARI=0.2106 ref=1 ACC_ref0=0.3700 ACC_ref1=0.4133 H(q)=1.7699 same_label_mass=0.1417 pair_agree=0.2067 global_match_edges=6813.0 marginal_err=(2.56e-09,2.33e-09)
+Epoch 86/100 global matching refreshed | posterior_entropy=1.7699 edges=6813.0 marginal_err=(2.56e-09,2.33e-09)
+Epoch 86/100 | loss=1.1733 Lrec=0.0289 Lmm=0.2009 Lsm=0.9435 center_grad=2.851e-01 | ACC=0.3983 NMI=0.4199 ARI=0.1972 ref=1 ACC_ref0=0.3683 ACC_ref1=0.3983 H(q)=1.7901 same_label_mass=0.1308 pair_agree=0.2067 global_match_edges=6814.0 marginal_err=(2.10e-09,2.33e-09)
+Epoch 87/100 global matching refreshed | posterior_entropy=1.7901 edges=6814.0 marginal_err=(2.10e-09,2.33e-09)
+Epoch 87/100 | loss=1.1670 Lrec=0.0279 Lmm=0.1954 Lsm=0.9437 center_grad=2.790e-01 | ACC=0.4233 NMI=0.4359 ARI=0.2115 ref=1 ACC_ref0=0.3817 ACC_ref1=0.4233 H(q)=1.7949 same_label_mass=0.1342 pair_agree=0.2500 global_match_edges=6814.0 marginal_err=(2.33e-09,2.56e-09)
+Epoch 88/100 global matching refreshed | posterior_entropy=1.7949 edges=6814.0 marginal_err=(2.33e-09,2.56e-09)
+Epoch 88/100 | loss=1.1395 Lrec=0.0283 Lmm=0.2047 Lsm=0.9066 center_grad=2.797e-01 | ACC=0.3883 NMI=0.4172 ARI=0.2017 ref=1 ACC_ref0=0.3683 ACC_ref1=0.3883 H(q)=1.7548 same_label_mass=0.1359 pair_agree=0.2300 global_match_edges=6813.0 marginal_err=(2.56e-09,2.33e-09)
+Epoch 89/100 global matching refreshed | posterior_entropy=1.7548 edges=6813.0 marginal_err=(2.56e-09,2.33e-09)
+Epoch 89/100 | loss=1.1539 Lrec=0.0277 Lmm=0.2054 Lsm=0.9207 center_grad=2.746e-01 | ACC=0.3950 NMI=0.4198 ARI=0.2093 ref=1 ACC_ref0=0.3650 ACC_ref1=0.3950 H(q)=1.7331 same_label_mass=0.1386 pair_agree=0.2033 global_match_edges=6808.0 marginal_err=(2.79e-09,3.03e-09)
+Epoch 90/100 global matching refreshed | posterior_entropy=1.7331 edges=6808.0 marginal_err=(2.79e-09,3.03e-09)
+Epoch 90/100 | loss=1.1583 Lrec=0.0279 Lmm=0.1877 Lsm=0.9426 center_grad=2.584e-01 | ACC=0.4083 NMI=0.4246 ARI=0.2083 ref=1 ACC_ref0=0.3633 ACC_ref1=0.4083 H(q)=1.7532 same_label_mass=0.1402 pair_agree=0.2167 global_match_edges=6799.0 marginal_err=(2.56e-09,3.03e-09)
+Epoch 91/100 global matching refreshed | posterior_entropy=1.7532 edges=6799.0 marginal_err=(2.56e-09,3.03e-09)
+Epoch 91/100 | loss=1.1752 Lrec=0.0274 Lmm=0.2172 Lsm=0.9306 center_grad=2.809e-01 | ACC=0.3967 NMI=0.4188 ARI=0.2062 ref=1 ACC_ref0=0.3750 ACC_ref1=0.3967 H(q)=1.7866 same_label_mass=0.1375 pair_agree=0.2367 global_match_edges=6807.0 marginal_err=(2.33e-09,2.33e-09)
+Epoch 92/100 global matching refreshed | posterior_entropy=1.7866 edges=6807.0 marginal_err=(2.33e-09,2.33e-09)
+Epoch 92/100 | loss=1.1481 Lrec=0.0280 Lmm=0.2071 Lsm=0.9130 center_grad=2.823e-01 | ACC=0.3950 NMI=0.4108 ARI=0.2022 ref=1 ACC_ref0=0.3650 ACC_ref1=0.3950 H(q)=1.7653 same_label_mass=0.1418 pair_agree=0.2333 global_match_edges=6802.0 marginal_err=(2.79e-09,2.56e-09)
+Epoch 93/100 global matching refreshed | posterior_entropy=1.7653 edges=6802.0 marginal_err=(2.79e-09,2.56e-09)
+Epoch 93/100 | loss=1.1454 Lrec=0.0276 Lmm=0.2078 Lsm=0.9101 center_grad=2.755e-01 | ACC=0.3983 NMI=0.4263 ARI=0.2201 ref=1 ACC_ref0=0.3550 ACC_ref1=0.3983 H(q)=1.7349 same_label_mass=0.1426 pair_agree=0.2233 global_match_edges=6808.0 marginal_err=(3.26e-09,2.56e-09)
+Epoch 94/100 global matching refreshed | posterior_entropy=1.7349 edges=6808.0 marginal_err=(3.26e-09,2.56e-09)
+Epoch 94/100 | loss=1.1997 Lrec=0.0276 Lmm=0.2276 Lsm=0.9444 center_grad=2.820e-01 | ACC=0.4100 NMI=0.4275 ARI=0.2198 ref=1 ACC_ref0=0.3500 ACC_ref1=0.4100 H(q)=1.7367 same_label_mass=0.1382 pair_agree=0.2600 global_match_edges=6789.0 marginal_err=(3.03e-09,2.33e-09)
+Epoch 95/100 global matching refreshed | posterior_entropy=1.7367 edges=6789.0 marginal_err=(3.03e-09,2.33e-09)
+Epoch 95/100 | loss=1.1258 Lrec=0.0272 Lmm=0.1778 Lsm=0.9209 center_grad=2.431e-01 | ACC=0.3717 NMI=0.4047 ARI=0.1902 ref=1 ACC_ref0=0.3600 ACC_ref1=0.3717 H(q)=1.7787 same_label_mass=0.1409 pair_agree=0.2867 global_match_edges=6800.0 marginal_err=(2.33e-09,2.33e-09)
+Epoch 96/100 global matching refreshed | posterior_entropy=1.7787 edges=6800.0 marginal_err=(2.33e-09,2.33e-09)
+Epoch 96/100 | loss=1.1245 Lrec=0.0277 Lmm=0.1915 Lsm=0.9053 center_grad=2.648e-01 | ACC=0.3900 NMI=0.4205 ARI=0.2046 ref=1 ACC_ref0=0.3700 ACC_ref1=0.3900 H(q)=1.7691 same_label_mass=0.1515 pair_agree=0.2833 global_match_edges=6804.0 marginal_err=(2.33e-09,3.03e-09)
+Epoch 97/100 global matching refreshed | posterior_entropy=1.7691 edges=6804.0 marginal_err=(2.33e-09,3.03e-09)
+Epoch 97/100 | loss=1.1449 Lrec=0.0273 Lmm=0.2070 Lsm=0.9106 center_grad=2.768e-01 | ACC=0.4017 NMI=0.4226 ARI=0.2225 ref=1 ACC_ref0=0.3533 ACC_ref1=0.4017 H(q)=1.7243 same_label_mass=0.1508 pair_agree=0.2733 global_match_edges=6803.0 marginal_err=(3.03e-09,2.79e-09)
+Epoch 98/100 global matching refreshed | posterior_entropy=1.7243 edges=6803.0 marginal_err=(3.03e-09,2.79e-09)
+Epoch 98/100 | loss=1.1398 Lrec=0.0271 Lmm=0.2004 Lsm=0.9122 center_grad=2.599e-01 | ACC=0.4067 NMI=0.4344 ARI=0.2269 ref=1 ACC_ref0=0.3567 ACC_ref1=0.4067 H(q)=1.7115 same_label_mass=0.1510 pair_agree=0.2800 global_match_edges=6793.0 marginal_err=(2.79e-09,3.03e-09)
+Epoch 99/100 global matching refreshed | posterior_entropy=1.7115 edges=6793.0 marginal_err=(2.79e-09,3.03e-09)
+Epoch 99/100 | loss=1.1227 Lrec=0.0273 Lmm=0.1943 Lsm=0.9010 center_grad=2.495e-01 | ACC=0.3867 NMI=0.4118 ARI=0.2074 ref=1 ACC_ref0=0.3550 ACC_ref1=0.3867 H(q)=1.7091 same_label_mass=0.1404 pair_agree=0.2600 global_match_edges=6799.0 marginal_err=(2.79e-09,2.33e-09)
+Epoch 100/100 global matching refreshed | posterior_entropy=1.7091 edges=6799.0 marginal_err=(2.79e-09,2.33e-09)
+Epoch 100/100 | loss=1.1330 Lrec=0.0275 Lmm=0.1847 Lsm=0.9209 center_grad=2.446e-01 | ACC=0.3883 NMI=0.4117 ARI=0.2102 ref=1 ACC_ref0=0.3533 ACC_ref1=0.3883 H(q)=1.7262 same_label_mass=0.1359 pair_agree=0.2967 global_match_edges=6800.0 marginal_err=(3.03e-09,3.03e-09)
+Metrics saved: outputs\final_ablation_runs\cub_base_s9_rate0.5\metrics.csv
