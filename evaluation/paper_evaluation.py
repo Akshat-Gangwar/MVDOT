@@ -6,6 +6,7 @@ from scipy.sparse.csgraph import connected_components
 from sklearn.metrics import adjusted_rand_score, normalized_mutual_info_score
 from torch.utils.data import DataLoader
 
+from models.paper_mvdot import mean_posterior_entropy, posterior_bandwidth
 from ot.paper_sinkhorn import sinkhorn, sparse_sinkhorn
 
 
@@ -205,93 +206,161 @@ def evaluate_paper_model(
     matching_epsilon=0.1,
     sinkhorn_iterations=200,
     workers=0,
+    bandwidth="mean",
+    bandwidth_scale=1.0,
 ):
-    """Evaluate using full-dataset transport and globally supported sparse matching."""
+    """Evaluate using full-dataset transport and globally supported sparse matching.
+
+    Headline metrics use the paper's minimum-transport-cost reference view;
+    acc_ref{v}/nmi_ref{v}/ari_ref{v} report every reference choice.
+    """
     loader = DataLoader(dataset, batch_size=batch_size, shuffle=False, num_workers=workers, drop_last=False)
-    common_batches = [[] for _ in range(model.num_views)]
-    labels1, labels2, aligned_masks = [], [], []
+    num_views = model.num_views
+    common_batches = [[] for _ in range(num_views)]
+    label_batches = [[] for _ in range(num_views)]
+    aligned_masks = []
     model.eval()
     with torch.no_grad():
         for batch in loader:
-            v1, v2, y1, y2, aligned_mask, _ = batch
-            views = [v1.to(device=device, dtype=torch.float32), v2.to(device=device, dtype=torch.float32)]
+            batch_views, batch_labels, aligned_mask, _ = batch
+            views = [view.to(device=device, dtype=torch.float32) for view in batch_views]
             _, _, common = model.encode_views(views)
             for view_index, h in enumerate(common):
                 common_batches[view_index].append(h.detach())
-            labels1.append(y1.numpy())
-            labels2.append(y2.numpy())
+                label_batches[view_index].append(batch_labels[view_index].numpy())
             aligned_masks.append(aligned_mask.numpy())
 
         common = [torch.cat(parts, dim=0) for parts in common_batches]
+        y_views = [np.concatenate(parts) for parts in label_batches]
         costs = model.transport_costs(common)
-        posteriors, affinities, _ = model.posteriors(common, costs)
         n_total = common[0].shape[0]
         source_mass = torch.full((n_total,), 1.0 / n_total, dtype=common[0].dtype, device=device)
         plans = [
             sinkhorn(cost, source_mass, model.masses, epsilon=epsilon, iterations=sinkhorn_iterations)
             for cost in costs
         ]
+        sigma2 = posterior_bandwidth(costs, plans, mode=bandwidth, scale=bandwidth_scale)
+        posteriors, affinities, _ = model.posteriors(common, costs, sigma2=sigma2)
         mean_transport_cost = [(plan * cost).sum().item() for plan, cost in zip(plans, costs)]
         reference = int(np.argmin(mean_transport_cost))
         inverse = (torch.as_tensor(mean_transport_cost, dtype=common[0].dtype, device=device) + 1e-8).reciprocal()
         weights = inverse / inverse.sum().clamp_min(1e-12)
 
         aligned = torch.as_tensor(np.concatenate(aligned_masks), dtype=torch.bool, device=device)
-        y_views = [np.concatenate(labels1), np.concatenate(labels2)]
-        fused = torch.zeros_like(common[reference])
         aligned_indices = torch.nonzero(aligned, as_tuple=False).flatten()
-        if aligned_indices.numel():
-            for view_index in range(model.num_views):
-                fused[aligned_indices] += weights[view_index] * common[view_index][aligned_indices]
-
         unaligned_indices = torch.nonzero(~aligned, as_tuple=False).flatten()
-        matching_info = {
-            "matching_edges": 0,
-            "matching_row_marginal_error": 0.0,
-            "matching_col_marginal_error": 0.0,
-            "matching_direct_edge_fraction": 0.0,
-            "matching_same_component_fraction": 0.0,
-        }
+        unaligned_np = unaligned_indices.cpu().numpy()
+
+        # One sparse matching per view pair over the unaligned rows.
+        matchings = {}
+        matching_infos = []
         if unaligned_indices.numel():
-            q0 = posteriors[0].index_select(0, unaligned_indices)
-            q1 = posteriors[1].index_select(0, unaligned_indices)
-            g0 = affinities[0].index_select(0, unaligned_indices)
-            g1 = affinities[1].index_select(0, unaligned_indices)
-            rows, cols, row_weights, col_weights, matching_info = global_sparse_matching(
-                q0,
-                q1,
-                g0,
-                g1,
-                graph_neighbors=graph_neighbors,
-                matching_epsilon=matching_epsilon,
-                sinkhorn_iterations=sinkhorn_iterations,
+            for m in range(num_views):
+                for n in range(m + 1, num_views):
+                    rows, cols, row_weights, col_weights, info = global_sparse_matching(
+                        posteriors[m].index_select(0, unaligned_indices),
+                        posteriors[n].index_select(0, unaligned_indices),
+                        affinities[m].index_select(0, unaligned_indices),
+                        affinities[n].index_select(0, unaligned_indices),
+                        graph_neighbors=graph_neighbors,
+                        matching_epsilon=matching_epsilon,
+                        sinkhorn_iterations=sinkhorn_iterations,
+                    )
+                    matchings[(m, n)] = (rows, cols, row_weights, col_weights)
+                    matching_infos.append(info)
+        matching_info = {
+            key: float(np.mean([info[key] for info in matching_infos])) if matching_infos else 0.0
+            for key in (
+                "matching_edges",
+                "matching_row_marginal_error",
+                "matching_col_marginal_error",
+                "matching_direct_edge_fraction",
+                "matching_same_component_fraction",
             )
-            if reference == 0:
-                realigned_other = torch.zeros_like(common[1][unaligned_indices])
-                realigned_other.index_add_(
-                    0, rows, row_weights.unsqueeze(1) * common[1][unaligned_indices[cols]]
-                )
-                fused[unaligned_indices] = (
-                    weights[0] * common[0][unaligned_indices] + weights[1] * realigned_other
-                )
+        }
+
+        def realigned_to(ref, other):
+            """Algorithm 1: realign view `other`'s unaligned rows to view `ref`."""
+            pool = common[other][unaligned_indices]
+            realigned = torch.zeros_like(pool)
+            if ref < other:
+                rows, cols, row_weights, _ = matchings[(ref, other)]
+                realigned.index_add_(0, rows, row_weights.unsqueeze(1) * pool[cols])
             else:
-                realigned_other = torch.zeros_like(common[0][unaligned_indices])
-                realigned_other.index_add_(
-                    0, cols, col_weights.unsqueeze(1) * common[0][unaligned_indices[rows]]
-                )
-                fused[unaligned_indices] = (
-                    weights[0] * realigned_other + weights[1] * common[1][unaligned_indices]
-                )
+                rows, cols, _, col_weights = matchings[(other, ref)]
+                realigned.index_add_(0, cols, col_weights.unsqueeze(1) * pool[rows])
+            return realigned
 
-        predictions = torch.cdist(fused, model.centers).argmin(dim=1).cpu().numpy()
+        # The matching is solved once; fusion and scoring are repeated with
+        # each view as reference so a near-tie in transport cost cannot make
+        # epoch-to-epoch metrics jump between two unrelated levels.
+        per_reference = []
+        for ref in range(num_views):
+            fused = torch.zeros_like(common[ref])
+            if aligned_indices.numel():
+                for view_index in range(num_views):
+                    fused[aligned_indices] += weights[view_index] * common[view_index][aligned_indices]
+            if matchings:
+                unaligned_fused = weights[ref] * common[ref][unaligned_indices]
+                for other in range(num_views):
+                    if other != ref:
+                        unaligned_fused = unaligned_fused + weights[other] * realigned_to(ref, other)
+                fused[unaligned_indices] = unaligned_fused
+            predictions = torch.cdist(fused, model.centers).argmin(dim=1).cpu().numpy()
+            labels = y_views[ref]
+            per_reference.append({
+                "acc": clustering_accuracy(labels, predictions),
+                "nmi": normalized_mutual_info_score(labels, predictions),
+                "ari": adjusted_rand_score(labels, predictions),
+            })
+        posterior_entropy = mean_posterior_entropy(posteriors)
 
-    labels = y_views[reference]
-    return {
-        "acc": clustering_accuracy(labels, predictions),
-        "nmi": normalized_mutual_info_score(labels, predictions),
-        "ari": adjusted_rand_score(labels, predictions),
+        # Label-only diagnostics: never fed back into training. Pairwise
+        # quantities are averaged over all view pairs.
+        diagnostics = {}
+        single_view = [torch.cdist(h, model.centers).argmin(dim=1).cpu().numpy() for h in common]
+        for view_index, predictions in enumerate(single_view):
+            diagnostics[f"acc_view{view_index}_only"] = clustering_accuracy(y_views[view_index], predictions)
+        if matchings:
+            masses = []
+            for (m, n), (rows, cols, row_weights, _) in matchings.items():
+                left_labels = y_views[m][unaligned_np][rows.cpu().numpy()]
+                right_labels = y_views[n][unaligned_np][cols.cpu().numpy()]
+                same = torch.as_tensor(left_labels == right_labels, dtype=row_weights.dtype, device=device)
+                masses.append(((row_weights * same).sum() / unaligned_indices.numel()).item())
+            diagnostics["matching_same_label_mass"] = float(np.mean(masses))
+        view_pairs = [(m, n) for m in range(num_views) for n in range(m + 1, num_views)]
+        if aligned_indices.numel():
+            aligned_np = aligned_indices.cpu().numpy()
+            diagnostics["aligned_pair_cluster_agreement"] = float(np.mean([
+                (single_view[m][aligned_np] == single_view[n][aligned_np]).mean() for m, n in view_pairs
+            ]))
+        view_indices = getattr(dataset, "view_indices", None)
+        if view_indices is not None and unaligned_np.size:
+            # Row j of view v holds sample view_indices[v][j]; find each sample's row per view.
+            rows_of = []
+            for indices in view_indices:
+                row_of = np.empty(n_total, dtype=np.int64)
+                row_of[indices.numpy()] = np.arange(n_total)
+                rows_of.append(row_of)
+            agreements = []
+            for m, n in view_pairs:
+                samples = view_indices[m].numpy()[unaligned_np]
+                agreements.append(
+                    (single_view[m][unaligned_np] == single_view[n][rows_of[n][samples]]).mean()
+                )
+            diagnostics["true_pair_cluster_agreement"] = float(np.mean(agreements))
+
+    result = {
+        **per_reference[reference],
         "reference_view": reference,
         "mean_transport_cost": mean_transport_cost,
-        "samples": len(labels),
+        "samples": n_total,
+        "posterior_entropy": posterior_entropy,
         **matching_info,
+        **diagnostics,
     }
+    for ref, metrics in enumerate(per_reference):
+        for key, value in metrics.items():
+            result[f"{key}_ref{ref}"] = value
+    return result

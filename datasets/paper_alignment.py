@@ -5,6 +5,14 @@ from torch.utils.data import Dataset
 
 
 class PaperAlignedRateDataset(Dataset):
+    """Multi-view dataset with the first ``round(N * aligned_rate)`` rows aligned.
+
+    View 0 keeps its row order. Every other view gets its own derangement of the
+    unaligned rows, so no unaligned row of any view is paired with its true
+    counterpart in any other view. Items are ``(views, labels, aligned, index)``
+    where ``views`` and ``labels`` are per-view lists.
+    """
+
     def __init__(self, path="datasets/noisymnist.pt", aligned_rate=0.0, seed=42):
         self.path = Path(path)
         if not self.path.exists():
@@ -17,38 +25,60 @@ class PaperAlignedRateDataset(Dataset):
         except TypeError:
             data = torch.load(self.path, map_location="cpu")
 
-        if isinstance(data, dict):
-            self.view1 = self._get_tensor(data, ("view1", "view_1", "x1", "view1_data"))
-            self.view2 = self._get_tensor(data, ("view2", "view_2", "x2", "view2_data"))
-            self.labels = self._get_tensor(data, ("labels", "label", "y", "targets"))
+        if isinstance(data, dict) and "views" in data:
+            views = list(data["views"])
+            labels = self._get_tensor(data, ("labels", "label", "y", "targets"))
+        elif isinstance(data, dict):
+            views = [
+                self._get_tensor(data, ("view1", "view_1", "x1", "view1_data")),
+                self._get_tensor(data, ("view2", "view_2", "x2", "view2_data")),
+            ]
+            labels = self._get_tensor(data, ("labels", "label", "y", "targets"))
         elif isinstance(data, (tuple, list)) and len(data) >= 3:
-            self.view1, self.view2, self.labels = data[:3]
+            views, labels = list(data[:2]), data[2]
         else:
-            raise ValueError("Expected a dictionary or tuple containing view1, view2 and labels")
+            raise ValueError("Expected a dictionary with views (or view1/view2) and labels")
+        if len(views) < 2:
+            raise ValueError("At least two views are required")
 
-        self.view1 = self._flatten(self.view1).float().contiguous()
-        self.view2 = self._flatten(self.view2).float().contiguous()
-        self.labels = self.labels.long().reshape(-1).contiguous()
-        if self.view1.shape != self.view2.shape:
-            raise ValueError("The two views must have equal sample count and feature dimension")
-        if self.view1.shape[0] != self.labels.shape[0]:
-            raise ValueError("Sample count does not match labels")
-        if not torch.isfinite(self.view1).all() or not torch.isfinite(self.view2).all():
-            raise ValueError("Dataset contains non-finite values")
-        if self.view1.max() > 1.0 or self.view2.max() > 1.0:
-            self.view1 = self.view1 / 255.0
-            self.view2 = self.view2 / 255.0
+        self.views = [self._flatten(view).float().contiguous() for view in views]
+        self.labels = labels.long().reshape(-1).contiguous()
+        for view in self.views:
+            if view.shape[0] != self.labels.shape[0]:
+                raise ValueError("Every view must have one row per label")
+            if not torch.isfinite(view).all():
+                raise ValueError("Dataset contains non-finite values")
+        if any(view.max() > 1.0 for view in self.views):
+            self.views = [view / 255.0 for view in self.views]
 
+        self.num_views = len(self.views)
         self.aligned_count = int(round(len(self.labels) * aligned_rate))
         self.aligned_rate = aligned_rate
-        self.view2_indices = torch.arange(len(self.labels), dtype=torch.long)
         generator = torch.Generator().manual_seed(seed)
         remaining = torch.arange(self.aligned_count, len(self.labels), dtype=torch.long)
-        if remaining.numel() > 1:
-            permutation = torch.randperm(remaining.numel(), generator=generator)
-            while torch.any(permutation == torch.arange(remaining.numel())):
+        # view_indices[v][i] is the sample stored in row i of view v.
+        self.view_indices = [torch.arange(len(self.labels), dtype=torch.long)]
+        for _ in range(1, self.num_views):
+            indices = torch.arange(len(self.labels), dtype=torch.long)
+            if remaining.numel() > 1:
                 permutation = torch.randperm(remaining.numel(), generator=generator)
-            self.view2_indices[remaining] = remaining[permutation]
+                while torch.any(permutation == torch.arange(remaining.numel())):
+                    permutation = torch.randperm(remaining.numel(), generator=generator)
+                indices[remaining] = remaining[permutation]
+            self.view_indices.append(indices)
+
+    # Two-view names kept for existing callers.
+    @property
+    def view1(self):
+        return self.views[0]
+
+    @property
+    def view2(self):
+        return self.views[1]
+
+    @property
+    def view2_indices(self):
+        return self.view_indices[1]
 
     @staticmethod
     def _get_tensor(data, candidates):
@@ -72,12 +102,10 @@ class PaperAlignedRateDataset(Dataset):
         return self.labels.shape[0]
 
     def __getitem__(self, index):
-        view2_index = int(self.view2_indices[index])
+        rows = [int(indices[index]) for indices in self.view_indices]
         return (
-            self.view1[index],
-            self.view2[view2_index],
-            self.labels[index],
-            self.labels[view2_index],
+            [view[row] for view, row in zip(self.views, rows)],
+            [self.labels[row] for row in rows],
             index < self.aligned_count,
             index,
         )

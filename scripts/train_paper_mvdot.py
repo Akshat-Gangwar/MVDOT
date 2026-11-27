@@ -14,8 +14,8 @@ from torch.utils.data import DataLoader
 
 from datasets.paper_alignment import PaperAlignedRateDataset
 from evaluation.paper_evaluation import evaluate_paper_model
-from models.paper_mvdot import PaperMvDOT
-from training.paper_training import build_global_matching_state, build_joint_optimizer, initialize_barycenter, train_joint_epoch, warmup_autoencoders
+from models.paper_mvdot import POSTERIOR_BANDWIDTHS, PaperMvDOT
+from training.paper_training import CENTER_INITS, UNPAIRED_INITS, build_global_matching_state, build_joint_optimizer, initialize_barycenter, train_joint_epoch, warmup_autoencoders
 
 
 def parse_args():
@@ -34,12 +34,37 @@ def parse_args():
     parser.add_argument("--graph-neighbors", type=int, default=10)
     parser.add_argument("--matching-epsilon", type=float, default=0.1)
     parser.add_argument("--momentum", type=float, default=0.98)
+    parser.add_argument("--posterior-bandwidth", choices=POSTERIOR_BANDWIDTHS, default="mean")
+    parser.add_argument("--bandwidth-scale", type=float, default=1.0,
+                        help="multiply sigma^2; <1 sharpens the anchor posteriors")
+    parser.add_argument("--mapping-init", choices=("identity", "default"), default="identity")
+    parser.add_argument("--view-norm", choices=("on", "off"), default="off",
+                        help="deviation: standardize each view's Z (BatchNorm, no affine) before F_m")
+    parser.add_argument("--sphere-common", choices=("on", "off"), default="off",
+                        help="deviation: L2-normalize H onto the unit sphere of the centers")
+    parser.add_argument("--unpaired-init", choices=UNPAIRED_INITS, default="geometry",
+                        help="paired center init without aligned pairs: geometry, silhouette (best view only) or stacked Eq. (28)")
+    parser.add_argument("--kmeans-restarts", type=int, default=1,
+                        help=">1: k-means++ seeding with restarts, keep the tightest clustering")
+    parser.add_argument("--center-init", choices=CENTER_INITS, default="stacked",
+                        help="stacked = Eq. (28) on all views; reference = spherical k-means on the tightest view")
+    parser.add_argument("--paired-prior", choices=("on", "off"), default="on",
+                        help="include known aligned pairs in L_sm as identity matches")
+    parser.add_argument("--rec-weight", type=float, default=1.0,
+                        help="multiplier on L_rec in Eq. (38); its scale depends on feature preprocessing")
+    parser.add_argument("--paired-weight", type=float, default=1.0,
+                        help="multiplier on the paired-prior L_sm term (1.0 = paper weight)")
+    parser.add_argument("--unaligned-matching", choices=("on", "off"), default="on",
+                        help="ablation: 'off' drops the L_sm term over matched unaligned samples")
     parser.add_argument("--sinkhorn-iterations", type=int, default=200)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--workers", type=int, default=0)
     parser.add_argument("--device", type=str, default="auto")
     parser.add_argument("--max-train-batches", type=int, default=0)
     parser.add_argument("--max-init-samples", type=int, default=0)
+    parser.add_argument("--checkpoint-every", type=int, default=0,
+                        help="also save every N epochs; the final epoch is always saved (each is ~60-90 MB)")
+    parser.add_argument("--no-checkpoint", action="store_true", help="save metrics only, no model checkpoints")
     parser.add_argument("--skip-evaluation", action="store_true")
     return parser.parse_args()
 
@@ -87,10 +112,13 @@ def main():
     eval_batch_size = args.batch_size
 
     model = PaperMvDOT(
-        input_dims=[train_dataset.view1.shape[1], train_dataset.view2.shape[1]],
+        input_dims=[view.shape[1] for view in train_dataset.views],
         num_clusters=int(torch.unique(train_dataset.labels).numel()),
         latent_dim=args.latent_dim,
         hidden_dims=tuple(args.hidden_dims),
+        mapping_init=args.mapping_init,
+        view_norm=args.view_norm == "on",
+        sphere_common=args.sphere_common == "on",
     ).to(device)
 
     print(f"Device: {device}")
@@ -109,14 +137,20 @@ def main():
         )
         warmup_autoencoders(model, train_loader, warmup_optimizer, device, args.warmup_epochs, max_batches=args.max_train_batches)
 
-    initialize_barycenter(model, train_dataset, args.batch_size, device, seed=args.seed, workers=args.workers, max_init_samples=args.max_init_samples)
+    initialize_barycenter(model, train_dataset, args.batch_size, device, seed=args.seed, workers=args.workers, max_init_samples=args.max_init_samples, center_init=args.center_init, kmeans_restarts=args.kmeans_restarts, unpaired_init=args.unpaired_init)
     joint_optimizer = build_joint_optimizer(model, args.learning_rate)
     csv_path = args.experiment_dir / "metrics.csv"
     fields = [
         "epoch", "total_loss", "reconstruction_loss", "manifold_matching_loss",
         "transport_loss", "graph_loss", "sample_matching_loss", "mass_update_delta",
         "center_gradient_norm", "center_step_norm",
+        "train_posterior_entropy",
         "acc", "nmi", "ari", "reference_view", "mean_transport_cost",
+        *[f"{metric}_ref{v}" for v in range(train_dataset.num_views) for metric in ("acc", "nmi", "ari")],
+        "posterior_entropy",
+        *[f"acc_view{v}_only" for v in range(train_dataset.num_views)],
+        "matching_same_label_mass", "true_pair_cluster_agreement",
+        "aligned_pair_cluster_agreement",
         "matching_edges", "matching_row_marginal_error", "matching_col_marginal_error",
         "matching_direct_edge_fraction", "matching_same_component_fraction"
     ]
@@ -135,9 +169,12 @@ def main():
                 matching_epsilon=args.matching_epsilon,
                 sinkhorn_iterations=args.sinkhorn_iterations,
                 workers=args.workers,
+                bandwidth=args.posterior_bandwidth,
+                bandwidth_scale=args.bandwidth_scale,
             )
             print(
                 f"Epoch {epoch}/{args.epochs} global matching refreshed | "
+                f"posterior_entropy={matching_state['posterior_entropy']:.4f} "
                 f"edges={matching_state['matching_edges']} "
                 f"marginal_err=({matching_state['matching_row_marginal_error']:.2e},"
                 f"{matching_state['matching_col_marginal_error']:.2e})"
@@ -156,8 +193,12 @@ def main():
                 max_batches=args.max_train_batches,
                 center_learning_rate=args.learning_rate,
                 global_matching_state=matching_state,
+                paired_prior=args.paired_prior == "on",
+                unaligned_matching=args.unaligned_matching == "on",
+                paired_weight=args.paired_weight,
+                rec_weight=args.rec_weight,
             )
-            row = {"epoch": epoch, **train_metrics}
+            row = {"epoch": epoch, **train_metrics, "train_posterior_entropy": matching_state["posterior_entropy"]}
             if not args.skip_evaluation:
                 evaluation = evaluate_paper_model(
                     model,
@@ -169,7 +210,16 @@ def main():
                     matching_epsilon=args.matching_epsilon,
                     sinkhorn_iterations=args.sinkhorn_iterations,
                     workers=args.workers,
+                    bandwidth=args.posterior_bandwidth,
+                    bandwidth_scale=args.bandwidth_scale,
                 )
+                row.update({key: evaluation[key] for key in fields if "_ref" in key})
+                row["posterior_entropy"] = evaluation["posterior_entropy"]
+                diagnostic_keys = [key for key in fields if key.endswith("_only")] + [
+                    "matching_same_label_mass", "true_pair_cluster_agreement", "aligned_pair_cluster_agreement"
+                ]
+                for key in diagnostic_keys:
+                    row[key] = evaluation.get(key, "")
                 row.update({
                     "acc": evaluation["acc"],
                     "nmi": evaluation["nmi"],
@@ -188,6 +238,12 @@ def main():
                     f"Lsm={row['sample_matching_loss']:.4f} "
                     f"center_grad={row['center_gradient_norm']:.3e} | "
                     f"ACC={row['acc']:.4f} NMI={row['nmi']:.4f} ARI={row['ari']:.4f} "
+                    f"ref={row['reference_view']} "
+                    + " ".join(f"ACC_ref{v}={row[f'acc_ref{v}']:.4f}" for v in range(train_dataset.num_views))
+                    + " "
+                    f"H(q)={row['posterior_entropy']:.4f} "
+                    f"same_label_mass={evaluation.get('matching_same_label_mass', float('nan')):.4f} "
+                    f"pair_agree={evaluation.get('true_pair_cluster_agreement', float('nan')):.4f} "
                     f"global_match_edges={row['matching_edges']} "
                     f"marginal_err=({row['matching_row_marginal_error']:.2e},"
                     f"{row['matching_col_marginal_error']:.2e})"
@@ -201,6 +257,9 @@ def main():
                 )
             writer.writerow({key: row.get(key, "") for key in fields})
             file.flush()
+            periodic = args.checkpoint_every and epoch % args.checkpoint_every == 0
+            if args.no_checkpoint or (epoch != args.epochs and not periodic):
+                continue
             checkpoint_path = checkpoint_dir / f"paper_mvdot_epoch_{epoch}.pt"
             torch.save({
                 "epoch": epoch,

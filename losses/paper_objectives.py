@@ -95,9 +95,8 @@ def semantic_topology_cost(affinity_m, affinity_n, posterior_m, posterior_n, gra
 def unpaired_matching_loss(posteriors, affinities, costs, plans, aligned_mask=None, graph_neighbors=10, matching_epsilon=0.1, sinkhorn_iterations=60, log_epsilon=1e-8):
     """Paper-style sample-matching loss over the unaligned subset only.
 
-    Equation (35) sums over unpaired samples. Known aligned pairs are not given
-    an additional direct matching loss here; adding one would be an extra
-    objective not specified by Eq. (35) or Eq. (38).
+    Equation (35) sums over unpaired samples. Known aligned pairs are handled
+    separately by paired_prior_matching_loss when total_loss(paired_prior=True).
     """
     num_views = len(posteriors)
     if num_views < 2:
@@ -153,26 +152,38 @@ def global_unpaired_matching_loss(posteriors, global_matching_state, sample_indi
     posteriors on each side in alternating directions, while the opposite-side
     cache and P remain fixed for the epoch. This is a memory-feasible stochastic
     approximation to Eq. (35); it avoids solving a new independent P per batch.
+    Eq. (36) sums the pair losses over every view pair with weight 2 W_m W_n.
     """
-    if len(posteriors) != 2:
-        raise ValueError("global matching is implemented for the two-view dataset")
-    device = posteriors[0].device
-    dtype = posteriors[0].dtype
     lookup = global_matching_state["unaligned_lookup"]
     batch_ids = sample_indices.detach().cpu().numpy().astype(np.int64, copy=False)
     offsets = lookup[batch_ids]
     local_offsets = [(local_pos, int(offset)) for local_pos, offset in enumerate(offsets) if offset >= 0]
-    if not local_offsets or global_matching_state["rows"].numel() == 0:
-        return posteriors[0].new_zeros(()), [], []
+    pairs = global_matching_state.get("pairs") or [{"views": (0, 1), **global_matching_state}]
+    view_weights = global_matching_state["view_weights"]
+    total = posteriors[0].new_zeros(())
+    if not local_offsets:
+        return total, [], []
+    for pair in pairs:
+        m, n = pair["views"]
+        reliability = 2.0 * view_weights[m] * view_weights[n]
+        total = total + reliability * _pair_global_matching_loss(
+            posteriors[m], posteriors[n], pair, local_offsets, batch_size
+        )
+    return total, [], []
 
-    row_ptr = global_matching_state["row_ptr"]
-    col_ptr = global_matching_state["col_ptr"]
-    col_order = global_matching_state["col_order"]
-    rows = global_matching_state["rows"]
-    cols = global_matching_state["cols"]
-    row_weights = global_matching_state["row_weights"]
-    col_weights = global_matching_state["col_weights"]
-    cached_left, cached_right = global_matching_state["global_posteriors"]
+
+def _pair_global_matching_loss(posterior_m, posterior_n, pair, local_offsets, batch_size):
+    if pair["rows"].numel() == 0:
+        return posterior_m.new_zeros(())
+    device = posterior_m.device
+    row_ptr = pair["row_ptr"]
+    col_ptr = pair["col_ptr"]
+    col_order = pair["col_order"]
+    rows = pair["rows"]
+    cols = pair["cols"]
+    row_weights = pair["row_weights"]
+    col_weights = pair["col_weights"]
+    cached_left, cached_right = pair["global_posteriors"]
 
     row_edge_ids = []
     row_local_ids = []
@@ -192,25 +203,44 @@ def global_unpaired_matching_loss(posteriors, global_matching_state, sample_indi
 
     valid_count = len(local_offsets)
     fraction = valid_count / max(int(batch_size), 1)
-    view_weights = global_matching_state["view_weights"]
-    reliability = 2.0 * view_weights[0] * view_weights[1]
 
-    row_loss = posteriors[0].new_zeros(())
+    row_loss = posterior_m.new_zeros(())
     if row_edge_ids:
         edge_ids = torch.as_tensor(row_edge_ids, dtype=torch.long, device=device)
         local_ids = torch.as_tensor(row_local_ids, dtype=torch.long, device=device)
-        overlap = (posteriors[0][local_ids] * cached_right[cols[edge_ids]]).sum(dim=1)
+        overlap = (posterior_m[local_ids] * cached_right[cols[edge_ids]]).sum(dim=1)
         row_loss = -(row_weights[edge_ids] * overlap.clamp_min(1e-8).log()).sum() / valid_count
 
-    col_loss = posteriors[0].new_zeros(())
+    col_loss = posterior_m.new_zeros(())
     if col_edge_ids:
         edge_ids = torch.as_tensor(col_edge_ids, dtype=torch.long, device=device)
         local_ids = torch.as_tensor(col_local_ids, dtype=torch.long, device=device)
-        overlap = (cached_left[rows[edge_ids]] * posteriors[1][local_ids]).sum(dim=1)
+        overlap = (cached_left[rows[edge_ids]] * posterior_n[local_ids]).sum(dim=1)
         col_loss = -(col_weights[edge_ids] * overlap.clamp_min(1e-8).log()).sum() / valid_count
 
-    loss = reliability * 0.5 * (row_loss + col_loss) * fraction
-    return loss, [], []
+    return 0.5 * (row_loss + col_loss) * fraction
+
+def paired_prior_matching_loss(posteriors, aligned_mask, view_weights, log_epsilon=1e-8):
+    """Eq. (35) term for known aligned pairs, treated as identity matches.
+
+    Eq. (35) as printed sums over unpaired samples only, but Sec. 5.4.1 and
+    Table 4 (removing L_sm changes results at aligned rate 1.0) show L_sm uses
+    the paired priors when they exist. Each aligned pair contributes the same
+    negative log cluster overlap as a matched pair, scaled by its batch share.
+    """
+    if aligned_mask is None or len(posteriors) < 2:
+        return posteriors[0].new_zeros(())
+    aligned = aligned_mask.to(device=posteriors[0].device, dtype=torch.bool)
+    if not aligned.any():
+        return posteriors[0].new_zeros(())
+    total = posteriors[0].new_zeros(())
+    for m in range(len(posteriors)):
+        for n in range(m + 1, len(posteriors)):
+            overlap = (posteriors[m][aligned] * posteriors[n][aligned]).sum(dim=1)
+            pair_loss = -overlap.clamp_min(log_epsilon).log().sum() / aligned.numel()
+            total = total + 2.0 * view_weights[m] * view_weights[n] * pair_loss
+    return total
+
 
 def total_loss(
     views,
@@ -223,12 +253,19 @@ def total_loss(
     sinkhorn_iterations=60,
     global_matching_state=None,
     sample_indices=None,
+    paired_prior=False,
+    unaligned_matching=True,
+    paired_weight=1.0,
+    rec_weight=1.0,
 ):
     rec = reconstruction_loss(views, outputs["reconstructions"])
     manifold, transport, graph = discrete_transport_loss(
         outputs["costs"], plans, outputs["latents"], graph_weight=graph_weight, graph_neighbors=graph_neighbors
     )
-    if global_matching_state is not None:
+    if not unaligned_matching:
+        # Ablation: drop the Eq. (35) term over matched unaligned samples.
+        matching, matching_matrices, matching_costs = rec.new_zeros(()), [], []
+    elif global_matching_state is not None:
         if sample_indices is None:
             raise ValueError("sample_indices are required with a global matching state")
         matching, matching_matrices, matching_costs = global_unpaired_matching_loss(
@@ -245,7 +282,17 @@ def total_loss(
             matching_epsilon=matching_epsilon,
             sinkhorn_iterations=sinkhorn_iterations,
         )
-    combined = rec + manifold + matching
+    if paired_prior:
+        if global_matching_state is not None:
+            view_weights = global_matching_state["view_weights"]
+        else:
+            distances = torch.stack([(plan * cost).sum().detach() for plan, cost in zip(plans, outputs["costs"])])
+            view_weights = (distances + 1e-8).reciprocal()
+            view_weights = view_weights / view_weights.sum().clamp_min(1e-12)
+        matching = matching + paired_weight * paired_prior_matching_loss(
+            outputs["posteriors"], aligned_mask, view_weights
+        )
+    combined = rec_weight * rec + manifold + matching
     metrics = {
         "total_loss": combined,
         "reconstruction_loss": rec,

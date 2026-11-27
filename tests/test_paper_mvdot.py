@@ -7,10 +7,10 @@ import torch
 
 from datasets.paper_alignment import PaperAlignedRateDataset
 from evaluation.paper_evaluation import evaluate_paper_model, _global_sparse_matching
-from losses.paper_objectives import graph_laplacian_loss, total_loss
-from models.paper_mvdot import PaperMvDOT
+from losses.paper_objectives import graph_laplacian_loss, paired_prior_matching_loss, total_loss
+from models.paper_mvdot import PaperMvDOT, mean_posterior_entropy, posterior_bandwidth
 from ot.paper_sinkhorn import sinkhorn, sparse_sinkhorn
-from training.paper_training import build_global_matching_state, build_joint_optimizer, train_joint_epoch, transport_center_gradient
+from training.paper_training import build_global_matching_state, build_joint_optimizer, initialize_paired_centers, train_joint_epoch, transport_center_gradient
 
 
 class PaperMvDOTTests(unittest.TestCase):
@@ -144,6 +144,72 @@ class PaperMvDOTTests(unittest.TestCase):
             self.assertLess(result["matching_row_marginal_error"], 1e-4)
             self.assertLess(result["matching_col_marginal_error"], 1e-4)
             self.assertTrue(np.isfinite(result["acc"]))
+            reference = result["reference_view"]
+            for ref in (0, 1):
+                for key in ("acc", "nmi", "ari"):
+                    self.assertTrue(np.isfinite(result[f"{key}_ref{ref}"]))
+            self.assertEqual(result["acc"], result[f"acc_ref{reference}"])
+            self.assertLessEqual(result["posterior_entropy"], np.log(4) + 1e-6)
+
+    def test_plan_bandwidth_is_tighter_than_mean_bandwidth(self):
+        # Two well-separated blobs: the plan-weighted cost of the mass actually
+        # sent to each center is far smaller than the all-sample mean cost.
+        torch.manual_seed(3)
+        centers = torch.tensor([[1.0, 0.0], [-1.0, 0.0]])
+        h = torch.cat([centers[0] + 0.05 * torch.randn(20, 2), centers[1] + 0.05 * torch.randn(20, 2)])
+        cost = torch.cdist(h, centers).square()
+        mass = torch.full((40,), 1.0 / 40)
+        plan = sinkhorn(cost, mass, torch.tensor([0.5, 0.5]), epsilon=0.05, iterations=200)
+        sigma_mean = posterior_bandwidth([cost], mode="mean")
+        sigma_plan = posterior_bandwidth([cost], [plan], mode="plan")
+        self.assertTrue(torch.all(sigma_plan < sigma_mean))
+
+        def posterior(sigma2):
+            affinity = torch.exp(-cost / (2.0 * sigma2.unsqueeze(0)))
+            return affinity / affinity.sum(dim=1, keepdim=True)
+
+        self.assertLess(mean_posterior_entropy([posterior(sigma_plan)]), mean_posterior_entropy([posterior(sigma_mean)]))
+        with self.assertRaises(ValueError):
+            posterior_bandwidth([cost], mode="plan")
+
+    def test_identity_mapping_init_keeps_latent_centers_valid_for_common_space(self):
+        model = PaperMvDOT(input_dims=[6, 4], num_clusters=3, latent_dim=5, hidden_dims=(8, 8, 8), mapping_init="identity")
+        views = [torch.randn(7, 6), torch.randn(7, 4)]
+        latents, _, common = model.encode_views(views)
+        for latent, h in zip(latents, common):
+            self.assertTrue(torch.allclose(latent, h))
+        with self.assertRaises(ValueError):
+            PaperMvDOT(input_dims=[6, 4], mapping_init="orthogonal")
+
+    def test_paired_prior_loss_rewards_agreeing_aligned_pairs(self):
+        weights = torch.tensor([0.5, 0.5])
+        aligned = torch.tensor([True, True, False])
+        agree = torch.tensor([[0.9, 0.1], [0.1, 0.9], [0.5, 0.5]])
+        disagree = torch.tensor([[0.1, 0.9], [0.9, 0.1], [0.5, 0.5]])
+        low = paired_prior_matching_loss([agree, agree], aligned, weights)
+        high = paired_prior_matching_loss([agree, disagree], aligned, weights)
+        self.assertLess(low.item(), high.item())
+        none = paired_prior_matching_loss([agree, disagree], torch.zeros(3, dtype=torch.bool), weights)
+        self.assertEqual(none.item(), 0.0)
+
+    def test_paired_center_init_gives_each_center_one_class_in_both_views(self):
+        # Two views in orthogonal subspaces with their own cluster directions;
+        # view 1's cluster order is permuted relative to view 0.
+        torch.manual_seed(5)
+        k, per = 3, 20
+        labels = torch.arange(k).repeat_interleave(per)
+        view0_dirs = torch.eye(6)[:k] * 5.0
+        view1_dirs = torch.eye(6)[3:3 + k][[2, 0, 1]] * 5.0
+        z0 = view0_dirs[labels] + 0.05 * torch.randn(k * per, 6)
+        z1 = view1_dirs[labels] + 0.05 * torch.randn(k * per, 6)
+        model = PaperMvDOT([6, 6], num_clusters=k, latent_dim=6, hidden_dims=(8, 8, 8), mapping_init="identity")
+        aligned = torch.zeros(k * per, dtype=torch.bool)
+        aligned[::4] = True
+        initialize_paired_centers(model, [z0, z1], aligned, seed=0, restarts=3)
+        assign0 = torch.cdist(z0, model.centers).argmin(dim=1)
+        assign1 = torch.cdist(z1, model.centers).argmin(dim=1)
+        self.assertTrue(torch.equal(assign0, assign1))
+        self.assertEqual(torch.unique(assign0).numel(), k)
 
     def test_joint_training_uses_full_unaligned_pool_matching_state(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -176,6 +242,87 @@ class PaperMvDOTTests(unittest.TestCase):
             self.assertTrue(np.isfinite(metrics["total_loss"]))
             self.assertGreater(metrics["sample_matching_loss"], 0.0)
             self.assertTrue(torch.allclose(model.centers.norm(dim=1), torch.ones(3), atol=1e-4))
+
+    def test_multi_view_dataset_unaligns_each_view_independently(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "views.pt"
+            views = [torch.rand(20, d) for d in (6, 7, 8)]
+            torch.save({"views": views, "labels": torch.arange(20) % 4}, path)
+            dataset = PaperAlignedRateDataset(path, aligned_rate=0.5, seed=3)
+            self.assertEqual(dataset.num_views, 3)
+            self.assertTrue(torch.equal(dataset.view_indices[0], torch.arange(20)))
+            for indices in dataset.view_indices[1:]:
+                self.assertEqual(sorted(indices.tolist()), list(range(20)))
+                self.assertTrue(torch.equal(indices[:10], torch.arange(10)))
+                self.assertTrue(torch.all(indices[10:] != torch.arange(10, 20)))
+            self.assertFalse(torch.equal(dataset.view_indices[1], dataset.view_indices[2]))
+            item_views, item_labels, aligned, index = dataset[15]
+            self.assertEqual([v.shape[0] for v in item_views], [6, 7, 8])
+            self.assertTrue(torch.equal(item_views[2], views[2][dataset.view_indices[2][15]]))
+            self.assertEqual(int(item_labels[1]), int(dataset.labels[dataset.view_indices[1][15]]))
+            self.assertFalse(aligned)
+
+    def test_three_view_training_and_evaluation_cover_every_view_pair(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "three.pt"
+            torch.manual_seed(11)
+            torch.save({"views": [torch.rand(24, d) for d in (10, 12, 9)], "labels": torch.arange(24) % 3}, path)
+            dataset = PaperAlignedRateDataset(path, aligned_rate=0.25, seed=5)
+            model = PaperMvDOT([10, 12, 9], num_clusters=3, latent_dim=5, hidden_dims=(10, 8, 6), mapping_init="identity")
+            state = build_global_matching_state(
+                model, dataset, batch_size=8, device=torch.device("cpu"),
+                epsilon=0.2, graph_neighbors=3, matching_epsilon=0.2, sinkhorn_iterations=250,
+            )
+            self.assertEqual([pair["views"] for pair in state["pairs"]], [(0, 1), (0, 2), (1, 2)])
+            self.assertTrue(all(pair["rows"].numel() > 0 for pair in state["pairs"]))
+            loader = torch.utils.data.DataLoader(dataset, batch_size=8, shuffle=True, drop_last=True)
+            metrics = train_joint_epoch(
+                model, loader, build_joint_optimizer(model, learning_rate=1e-3), torch.device("cpu"),
+                epsilon=0.2, graph_neighbors=3, sinkhorn_iterations=40, global_matching_state=state,
+                max_batches=2, paired_prior=True,
+            )
+            self.assertTrue(np.isfinite(metrics["total_loss"]))
+            self.assertGreater(metrics["sample_matching_loss"], 0.0)
+            result = evaluate_paper_model(
+                model, dataset, batch_size=8, device=torch.device("cpu"), epsilon=0.2,
+                graph_neighbors=3, matching_epsilon=0.2, sinkhorn_iterations=100,
+            )
+            for key in ("acc_ref0", "acc_ref1", "acc_ref2", "acc_view2_only",
+                        "matching_same_label_mass", "true_pair_cluster_agreement"):
+                self.assertIn(key, result)
+            self.assertEqual(result["samples"], 24)
+
+    def test_paired_center_init_aligns_clusters_across_three_views(self):
+        torch.manual_seed(8)
+        k, per, dim = 3, 20, 9
+        labels = torch.arange(k).repeat_interleave(per)
+        orders = ([0, 1, 2], [1, 2, 0], [2, 0, 1])
+        latents = [
+            (torch.eye(dim)[3 * v:3 * v + k][order] * 5.0)[labels] + 0.05 * torch.randn(k * per, dim)
+            for v, order in enumerate(orders)
+        ]
+        model = PaperMvDOT([dim] * 3, num_clusters=k, latent_dim=dim, hidden_dims=(8, 8, 8), mapping_init="identity")
+        aligned = torch.zeros(k * per, dtype=torch.bool)
+        aligned[::3] = True
+        initialize_paired_centers(model, latents, aligned, seed=0, restarts=3)
+        assignments = [torch.cdist(z, model.centers).argmin(dim=1) for z in latents]
+        self.assertTrue(torch.equal(assignments[0], assignments[1]))
+        self.assertTrue(torch.equal(assignments[0], assignments[2]))
+        self.assertEqual(torch.unique(assignments[0]).numel(), k)
+
+    def test_unpaired_silhouette_init_uses_the_best_separated_view(self):
+        torch.manual_seed(4)
+        k, per = 3, 20
+        labels = torch.arange(k).repeat_interleave(per)
+        noisy = torch.randn(k * per, 6) + torch.tensor([0.0, 0.0, 0.0, 4.0, 4.0, 4.0])
+        clean = (torch.eye(6)[:k] * 5.0)[labels] + 0.05 * torch.randn(k * per, 6)
+        model = PaperMvDOT([6, 6], num_clusters=k, latent_dim=6, hidden_dims=(8, 8, 8), mapping_init="identity")
+        no_pairs = torch.zeros(k * per, dtype=torch.bool)
+        initialize_paired_centers(model, [noisy, clean], no_pairs, seed=0, restarts=3, unpaired_init="silhouette")
+        assignment = torch.cdist(clean, model.centers).argmin(dim=1)
+        self.assertEqual(torch.unique(assignment).numel(), k)
+        for cluster in range(k):
+            self.assertEqual(torch.unique(assignment[labels == cluster]).numel(), 1)
 
     def test_joint_optimizer_excludes_barycenter_centers(self):
         model = PaperMvDOT([8, 8], num_clusters=3, latent_dim=4, hidden_dims=(6, 6, 8))
