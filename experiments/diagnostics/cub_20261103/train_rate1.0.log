@@ -1,0 +1,507 @@
+Device: cpu
+Samples: 600
+Aligned rate: 1.00
+Warm-up epochs: 200
+Joint-training epochs: 100
+Experiment directory: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0
+Warm-up 1/200 | reconstruction_loss=0.309645
+Warm-up 2/200 | reconstruction_loss=0.298297
+Warm-up 3/200 | reconstruction_loss=0.275578
+Warm-up 4/200 | reconstruction_loss=0.214028
+Warm-up 5/200 | reconstruction_loss=0.131161
+Warm-up 6/200 | reconstruction_loss=0.116078
+Warm-up 7/200 | reconstruction_loss=0.075851
+Warm-up 8/200 | reconstruction_loss=0.073934
+Warm-up 9/200 | reconstruction_loss=0.059591
+Warm-up 10/200 | reconstruction_loss=0.061093
+Warm-up 11/200 | reconstruction_loss=0.058101
+Warm-up 12/200 | reconstruction_loss=0.055367
+Warm-up 13/200 | reconstruction_loss=0.056086
+Warm-up 14/200 | reconstruction_loss=0.052785
+Warm-up 15/200 | reconstruction_loss=0.054153
+Warm-up 16/200 | reconstruction_loss=0.052183
+Warm-up 17/200 | reconstruction_loss=0.051592
+Warm-up 18/200 | reconstruction_loss=0.052188
+Warm-up 19/200 | reconstruction_loss=0.049829
+Warm-up 20/200 | reconstruction_loss=0.050392
+Warm-up 21/200 | reconstruction_loss=0.049437
+Warm-up 22/200 | reconstruction_loss=0.048880
+Warm-up 23/200 | reconstruction_loss=0.049371
+Warm-up 24/200 | reconstruction_loss=0.048882
+Warm-up 25/200 | reconstruction_loss=0.049150
+Warm-up 26/200 | reconstruction_loss=0.048821
+Warm-up 27/200 | reconstruction_loss=0.049025
+Warm-up 28/200 | reconstruction_loss=0.048215
+Warm-up 29/200 | reconstruction_loss=0.049114
+Warm-up 30/200 | reconstruction_loss=0.048570
+Warm-up 31/200 | reconstruction_loss=0.047741
+Warm-up 32/200 | reconstruction_loss=0.047349
+Warm-up 33/200 | reconstruction_loss=0.048135
+Warm-up 34/200 | reconstruction_loss=0.047320
+Warm-up 35/200 | reconstruction_loss=0.047681
+Warm-up 36/200 | reconstruction_loss=0.047340
+Warm-up 37/200 | reconstruction_loss=0.046951
+Warm-up 38/200 | reconstruction_loss=0.046250
+Warm-up 39/200 | reconstruction_loss=0.046730
+Warm-up 40/200 | reconstruction_loss=0.046212
+Warm-up 41/200 | reconstruction_loss=0.046859
+Warm-up 42/200 | reconstruction_loss=0.046332
+Warm-up 43/200 | reconstruction_loss=0.046351
+Warm-up 44/200 | reconstruction_loss=0.045763
+Warm-up 45/200 | reconstruction_loss=0.045531
+Warm-up 46/200 | reconstruction_loss=0.045091
+Warm-up 47/200 | reconstruction_loss=0.045567
+Warm-up 48/200 | reconstruction_loss=0.046347
+Warm-up 49/200 | reconstruction_loss=0.045519
+Warm-up 50/200 | reconstruction_loss=0.044888
+Warm-up 51/200 | reconstruction_loss=0.045105
+Warm-up 52/200 | reconstruction_loss=0.044732
+Warm-up 53/200 | reconstruction_loss=0.044671
+Warm-up 54/200 | reconstruction_loss=0.045140
+Warm-up 55/200 | reconstruction_loss=0.045180
+Warm-up 56/200 | reconstruction_loss=0.044649
+Warm-up 57/200 | reconstruction_loss=0.044685
+Warm-up 58/200 | reconstruction_loss=0.044579
+Warm-up 59/200 | reconstruction_loss=0.044325
+Warm-up 60/200 | reconstruction_loss=0.044205
+Warm-up 61/200 | reconstruction_loss=0.043958
+Warm-up 62/200 | reconstruction_loss=0.044044
+Warm-up 63/200 | reconstruction_loss=0.043822
+Warm-up 64/200 | reconstruction_loss=0.044012
+Warm-up 65/200 | reconstruction_loss=0.043992
+Warm-up 66/200 | reconstruction_loss=0.043781
+Warm-up 67/200 | reconstruction_loss=0.043593
+Warm-up 68/200 | reconstruction_loss=0.043151
+Warm-up 69/200 | reconstruction_loss=0.043295
+Warm-up 70/200 | reconstruction_loss=0.043073
+Warm-up 71/200 | reconstruction_loss=0.042740
+Warm-up 72/200 | reconstruction_loss=0.042869
+Warm-up 73/200 | reconstruction_loss=0.042836
+Warm-up 74/200 | reconstruction_loss=0.042837
+Warm-up 75/200 | reconstruction_loss=0.042732
+Warm-up 76/200 | reconstruction_loss=0.042676
+Warm-up 77/200 | reconstruction_loss=0.042204
+Warm-up 78/200 | reconstruction_loss=0.042460
+Warm-up 79/200 | reconstruction_loss=0.042323
+Warm-up 80/200 | reconstruction_loss=0.042234
+Warm-up 81/200 | reconstruction_loss=0.042010
+Warm-up 82/200 | reconstruction_loss=0.041751
+Warm-up 83/200 | reconstruction_loss=0.041852
+Warm-up 84/200 | reconstruction_loss=0.041633
+Warm-up 85/200 | reconstruction_loss=0.041205
+Warm-up 86/200 | reconstruction_loss=0.040939
+Warm-up 87/200 | reconstruction_loss=0.041402
+Warm-up 88/200 | reconstruction_loss=0.040580
+Warm-up 89/200 | reconstruction_loss=0.039781
+Warm-up 90/200 | reconstruction_loss=0.039346
+Warm-up 91/200 | reconstruction_loss=0.038917
+Warm-up 92/200 | reconstruction_loss=0.038179
+Warm-up 93/200 | reconstruction_loss=0.037929
+Warm-up 94/200 | reconstruction_loss=0.036969
+Warm-up 95/200 | reconstruction_loss=0.036260
+Warm-up 96/200 | reconstruction_loss=0.035927
+Warm-up 97/200 | reconstruction_loss=0.035250
+Warm-up 98/200 | reconstruction_loss=0.034694
+Warm-up 99/200 | reconstruction_loss=0.034246
+Warm-up 100/200 | reconstruction_loss=0.034146
+Warm-up 101/200 | reconstruction_loss=0.034234
+Warm-up 102/200 | reconstruction_loss=0.034328
+Warm-up 103/200 | reconstruction_loss=0.034002
+Warm-up 104/200 | reconstruction_loss=0.033647
+Warm-up 105/200 | reconstruction_loss=0.034031
+Warm-up 106/200 | reconstruction_loss=0.033631
+Warm-up 107/200 | reconstruction_loss=0.032942
+Warm-up 108/200 | reconstruction_loss=0.033027
+Warm-up 109/200 | reconstruction_loss=0.032891
+Warm-up 110/200 | reconstruction_loss=0.032413
+Warm-up 111/200 | reconstruction_loss=0.031981
+Warm-up 112/200 | reconstruction_loss=0.032132
+Warm-up 113/200 | reconstruction_loss=0.031889
+Warm-up 114/200 | reconstruction_loss=0.031864
+Warm-up 115/200 | reconstruction_loss=0.031594
+Warm-up 116/200 | reconstruction_loss=0.031214
+Warm-up 117/200 | reconstruction_loss=0.031304
+Warm-up 118/200 | reconstruction_loss=0.031009
+Warm-up 119/200 | reconstruction_loss=0.030801
+Warm-up 120/200 | reconstruction_loss=0.030202
+Warm-up 121/200 | reconstruction_loss=0.030325
+Warm-up 122/200 | reconstruction_loss=0.030266
+Warm-up 123/200 | reconstruction_loss=0.029064
+Warm-up 124/200 | reconstruction_loss=0.029366
+Warm-up 125/200 | reconstruction_loss=0.028351
+Warm-up 126/200 | reconstruction_loss=0.028067
+Warm-up 127/200 | reconstruction_loss=0.027314
+Warm-up 128/200 | reconstruction_loss=0.026538
+Warm-up 129/200 | reconstruction_loss=0.025574
+Warm-up 130/200 | reconstruction_loss=0.024723
+Warm-up 131/200 | reconstruction_loss=0.024132
+Warm-up 132/200 | reconstruction_loss=0.023919
+Warm-up 133/200 | reconstruction_loss=0.023162
+Warm-up 134/200 | reconstruction_loss=0.022771
+Warm-up 135/200 | reconstruction_loss=0.022506
+Warm-up 136/200 | reconstruction_loss=0.021661
+Warm-up 137/200 | reconstruction_loss=0.021930
+Warm-up 138/200 | reconstruction_loss=0.021370
+Warm-up 139/200 | reconstruction_loss=0.021406
+Warm-up 140/200 | reconstruction_loss=0.021233
+Warm-up 141/200 | reconstruction_loss=0.020863
+Warm-up 142/200 | reconstruction_loss=0.021117
+Warm-up 143/200 | reconstruction_loss=0.021031
+Warm-up 144/200 | reconstruction_loss=0.021123
+Warm-up 145/200 | reconstruction_loss=0.020810
+Warm-up 146/200 | reconstruction_loss=0.020724
+Warm-up 147/200 | reconstruction_loss=0.020182
+Warm-up 148/200 | reconstruction_loss=0.020582
+Warm-up 149/200 | reconstruction_loss=0.020177
+Warm-up 150/200 | reconstruction_loss=0.020506
+Warm-up 151/200 | reconstruction_loss=0.020238
+Warm-up 152/200 | reconstruction_loss=0.020325
+Warm-up 153/200 | reconstruction_loss=0.020045
+Warm-up 154/200 | reconstruction_loss=0.020085
+Warm-up 155/200 | reconstruction_loss=0.019847
+Warm-up 156/200 | reconstruction_loss=0.019989
+Warm-up 157/200 | reconstruction_loss=0.019642
+Warm-up 158/200 | reconstruction_loss=0.019602
+Warm-up 159/200 | reconstruction_loss=0.019454
+Warm-up 160/200 | reconstruction_loss=0.019515
+Warm-up 161/200 | reconstruction_loss=0.019307
+Warm-up 162/200 | reconstruction_loss=0.019260
+Warm-up 163/200 | reconstruction_loss=0.019214
+Warm-up 164/200 | reconstruction_loss=0.019184
+Warm-up 165/200 | reconstruction_loss=0.019068
+Warm-up 166/200 | reconstruction_loss=0.019076
+Warm-up 167/200 | reconstruction_loss=0.018866
+Warm-up 168/200 | reconstruction_loss=0.018800
+Warm-up 169/200 | reconstruction_loss=0.018974
+Warm-up 170/200 | reconstruction_loss=0.018618
+Warm-up 171/200 | reconstruction_loss=0.018642
+Warm-up 172/200 | reconstruction_loss=0.018321
+Warm-up 173/200 | reconstruction_loss=0.018587
+Warm-up 174/200 | reconstruction_loss=0.018488
+Warm-up 175/200 | reconstruction_loss=0.018745
+Warm-up 176/200 | reconstruction_loss=0.018680
+Warm-up 177/200 | reconstruction_loss=0.018264
+Warm-up 178/200 | reconstruction_loss=0.017965
+Warm-up 179/200 | reconstruction_loss=0.018054
+Warm-up 180/200 | reconstruction_loss=0.018024
+Warm-up 181/200 | reconstruction_loss=0.017929
+Warm-up 182/200 | reconstruction_loss=0.017820
+Warm-up 183/200 | reconstruction_loss=0.017822
+Warm-up 184/200 | reconstruction_loss=0.017789
+Warm-up 185/200 | reconstruction_loss=0.017577
+Warm-up 186/200 | reconstruction_loss=0.017762
+Warm-up 187/200 | reconstruction_loss=0.017284
+Warm-up 188/200 | reconstruction_loss=0.017271
+Warm-up 189/200 | reconstruction_loss=0.017081
+Warm-up 190/200 | reconstruction_loss=0.017121
+Warm-up 191/200 | reconstruction_loss=0.016534
+Warm-up 192/200 | reconstruction_loss=0.016547
+Warm-up 193/200 | reconstruction_loss=0.016511
+Warm-up 194/200 | reconstruction_loss=0.016647
+Warm-up 195/200 | reconstruction_loss=0.016606
+Warm-up 196/200 | reconstruction_loss=0.016862
+Warm-up 197/200 | reconstruction_loss=0.016116
+Warm-up 198/200 | reconstruction_loss=0.016130
+Warm-up 199/200 | reconstruction_loss=0.016155
+Warm-up 200/200 | reconstruction_loss=0.015817
+Epoch 1/100 global matching refreshed | posterior_entropy=2.3005 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 1/100 | loss=49.1448 Lrec=0.0424 Lmm=49.1024 Lsm=0.0000 center_grad=3.375e+00 | ACC=0.3050 NMI=0.3114 ARI=0.1711 ref=1 ACC_ref0=0.3050 ACC_ref1=0.3050 H(q)=2.2972 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_1.pt
+Epoch 2/100 global matching refreshed | posterior_entropy=2.2972 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 2/100 | loss=15.3503 Lrec=0.0696 Lmm=15.2807 Lsm=0.0000 center_grad=1.578e+00 | ACC=0.3367 NMI=0.3385 ARI=0.1815 ref=1 ACC_ref0=0.3367 ACC_ref1=0.3367 H(q)=2.2949 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_2.pt
+Epoch 3/100 global matching refreshed | posterior_entropy=2.2949 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 3/100 | loss=6.7487 Lrec=0.0621 Lmm=6.6865 Lsm=0.0000 center_grad=1.079e+00 | ACC=0.4683 NMI=0.4663 ARI=0.2844 ref=1 ACC_ref0=0.4683 ACC_ref1=0.4683 H(q)=2.2945 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_3.pt
+Epoch 4/100 global matching refreshed | posterior_entropy=2.2945 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 4/100 | loss=3.7719 Lrec=0.0507 Lmm=3.7213 Lsm=0.0000 center_grad=1.012e+00 | ACC=0.5283 NMI=0.5316 ARI=0.3480 ref=1 ACC_ref0=0.5283 ACC_ref1=0.5283 H(q)=2.2956 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_4.pt
+Epoch 5/100 global matching refreshed | posterior_entropy=2.2956 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 5/100 | loss=2.6409 Lrec=0.0418 Lmm=2.5990 Lsm=0.0000 center_grad=1.048e+00 | ACC=0.5500 NMI=0.5471 ARI=0.3833 ref=1 ACC_ref0=0.5500 ACC_ref1=0.5500 H(q)=2.2969 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_5.pt
+Epoch 6/100 global matching refreshed | posterior_entropy=2.2969 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 6/100 | loss=2.1802 Lrec=0.0452 Lmm=2.1350 Lsm=0.0000 center_grad=1.078e+00 | ACC=0.5550 NMI=0.5584 ARI=0.4016 ref=1 ACC_ref0=0.5550 ACC_ref1=0.5550 H(q)=2.2978 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_6.pt
+Epoch 7/100 global matching refreshed | posterior_entropy=2.2978 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 7/100 | loss=1.9553 Lrec=0.0545 Lmm=1.9008 Lsm=0.0000 center_grad=1.089e+00 | ACC=0.5317 NMI=0.5510 ARI=0.3846 ref=1 ACC_ref0=0.5317 ACC_ref1=0.5317 H(q)=2.2983 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_7.pt
+Epoch 8/100 global matching refreshed | posterior_entropy=2.2983 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 8/100 | loss=1.7976 Lrec=0.0569 Lmm=1.7407 Lsm=0.0000 center_grad=1.077e+00 | ACC=0.5100 NMI=0.5157 ARI=0.3253 ref=1 ACC_ref0=0.5100 ACC_ref1=0.5100 H(q)=2.2987 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_8.pt
+Epoch 9/100 global matching refreshed | posterior_entropy=2.2987 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 9/100 | loss=1.6623 Lrec=0.0528 Lmm=1.6095 Lsm=0.0000 center_grad=1.053e+00 | ACC=0.4083 NMI=0.4339 ARI=0.2095 ref=1 ACC_ref0=0.4083 ACC_ref1=0.4083 H(q)=2.2991 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_9.pt
+Epoch 10/100 global matching refreshed | posterior_entropy=2.2991 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 10/100 | loss=1.5405 Lrec=0.0488 Lmm=1.4917 Lsm=0.0000 center_grad=1.020e+00 | ACC=0.3483 NMI=0.3741 ARI=0.1550 ref=1 ACC_ref0=0.3483 ACC_ref1=0.3483 H(q)=2.2996 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_10.pt
+Epoch 11/100 global matching refreshed | posterior_entropy=2.2996 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 11/100 | loss=1.4402 Lrec=0.0466 Lmm=1.3936 Lsm=0.0000 center_grad=9.911e-01 | ACC=0.3100 NMI=0.3354 ARI=0.1183 ref=1 ACC_ref0=0.3100 ACC_ref1=0.3100 H(q)=2.3002 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_11.pt
+Epoch 12/100 global matching refreshed | posterior_entropy=2.3002 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 12/100 | loss=1.3639 Lrec=0.0465 Lmm=1.3174 Lsm=0.0000 center_grad=9.762e-01 | ACC=0.2550 NMI=0.2743 ARI=0.0712 ref=1 ACC_ref0=0.2550 ACC_ref1=0.2550 H(q)=2.3001 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_12.pt
+Epoch 13/100 global matching refreshed | posterior_entropy=2.3001 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 13/100 | loss=1.3051 Lrec=0.0492 Lmm=1.2558 Lsm=0.0000 center_grad=9.639e-01 | ACC=0.2483 NMI=0.2825 ARI=0.0610 ref=1 ACC_ref0=0.2483 ACC_ref1=0.2483 H(q)=2.2988 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_13.pt
+Epoch 14/100 global matching refreshed | posterior_entropy=2.2988 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 14/100 | loss=1.2757 Lrec=0.0515 Lmm=1.2242 Lsm=0.0000 center_grad=9.524e-01 | ACC=0.2600 NMI=0.3022 ARI=0.0682 ref=1 ACC_ref0=0.2600 ACC_ref1=0.2600 H(q)=2.2970 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_14.pt
+Epoch 15/100 global matching refreshed | posterior_entropy=2.2970 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 15/100 | loss=1.2396 Lrec=0.0513 Lmm=1.1884 Lsm=0.0000 center_grad=9.348e-01 | ACC=0.3050 NMI=0.3592 ARI=0.1007 ref=1 ACC_ref0=0.3050 ACC_ref1=0.3050 H(q)=2.2950 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_15.pt
+Epoch 16/100 global matching refreshed | posterior_entropy=2.2950 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 16/100 | loss=1.1880 Lrec=0.0516 Lmm=1.1364 Lsm=0.0000 center_grad=9.121e-01 | ACC=0.3467 NMI=0.4144 ARI=0.1472 ref=1 ACC_ref0=0.3467 ACC_ref1=0.3467 H(q)=2.2925 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_16.pt
+Epoch 17/100 global matching refreshed | posterior_entropy=2.2925 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 17/100 | loss=1.1341 Lrec=0.0520 Lmm=1.0821 Lsm=0.0000 center_grad=8.869e-01 | ACC=0.3850 NMI=0.4376 ARI=0.1861 ref=1 ACC_ref0=0.3850 ACC_ref1=0.3850 H(q)=2.2899 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_17.pt
+Epoch 18/100 global matching refreshed | posterior_entropy=2.2899 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 18/100 | loss=1.0887 Lrec=0.0546 Lmm=1.0340 Lsm=0.0000 center_grad=8.604e-01 | ACC=0.3933 NMI=0.4366 ARI=0.2040 ref=1 ACC_ref0=0.3933 ACC_ref1=0.3933 H(q)=2.2859 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_18.pt
+Epoch 19/100 global matching refreshed | posterior_entropy=2.2859 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 19/100 | loss=1.0451 Lrec=0.0579 Lmm=0.9872 Lsm=0.0000 center_grad=8.263e-01 | ACC=0.4150 NMI=0.4582 ARI=0.2418 ref=1 ACC_ref0=0.4150 ACC_ref1=0.4150 H(q)=2.2808 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_19.pt
+Epoch 20/100 global matching refreshed | posterior_entropy=2.2808 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 20/100 | loss=1.0153 Lrec=0.0592 Lmm=0.9561 Lsm=0.0000 center_grad=7.935e-01 | ACC=0.4367 NMI=0.4648 ARI=0.2676 ref=1 ACC_ref0=0.4367 ACC_ref1=0.4367 H(q)=2.2753 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_20.pt
+Epoch 21/100 global matching refreshed | posterior_entropy=2.2753 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 21/100 | loss=0.9727 Lrec=0.0568 Lmm=0.9158 Lsm=0.0000 center_grad=7.511e-01 | ACC=0.4583 NMI=0.4770 ARI=0.2879 ref=1 ACC_ref0=0.4583 ACC_ref1=0.4583 H(q)=2.2711 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_21.pt
+Epoch 22/100 global matching refreshed | posterior_entropy=2.2711 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 22/100 | loss=0.9399 Lrec=0.0516 Lmm=0.8882 Lsm=0.0000 center_grad=7.206e-01 | ACC=0.4867 NMI=0.4961 ARI=0.3086 ref=0 ACC_ref0=0.4867 ACC_ref1=0.4867 H(q)=2.2690 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_22.pt
+Epoch 23/100 global matching refreshed | posterior_entropy=2.2690 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 23/100 | loss=0.9076 Lrec=0.0463 Lmm=0.8613 Lsm=0.0000 center_grad=6.901e-01 | ACC=0.5167 NMI=0.5190 ARI=0.3346 ref=0 ACC_ref0=0.5167 ACC_ref1=0.5167 H(q)=2.2661 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_23.pt
+Epoch 24/100 global matching refreshed | posterior_entropy=2.2661 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 24/100 | loss=0.8745 Lrec=0.0426 Lmm=0.8318 Lsm=0.0000 center_grad=6.534e-01 | ACC=0.5333 NMI=0.5160 ARI=0.3441 ref=0 ACC_ref0=0.5333 ACC_ref1=0.5333 H(q)=2.2650 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_24.pt
+Epoch 25/100 global matching refreshed | posterior_entropy=2.2650 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 25/100 | loss=0.8510 Lrec=0.0397 Lmm=0.8113 Lsm=0.0000 center_grad=6.320e-01 | ACC=0.5433 NMI=0.5282 ARI=0.3648 ref=0 ACC_ref0=0.5433 ACC_ref1=0.5433 H(q)=2.2657 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_25.pt
+Epoch 26/100 global matching refreshed | posterior_entropy=2.2657 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 26/100 | loss=0.8249 Lrec=0.0379 Lmm=0.7870 Lsm=0.0000 center_grad=6.259e-01 | ACC=0.5433 NMI=0.5293 ARI=0.3673 ref=0 ACC_ref0=0.5433 ACC_ref1=0.5433 H(q)=2.2659 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_26.pt
+Epoch 27/100 global matching refreshed | posterior_entropy=2.2659 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 27/100 | loss=0.7954 Lrec=0.0380 Lmm=0.7574 Lsm=0.0000 center_grad=6.049e-01 | ACC=0.5617 NMI=0.5398 ARI=0.3749 ref=0 ACC_ref0=0.5617 ACC_ref1=0.5617 H(q)=2.2652 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_27.pt
+Epoch 28/100 global matching refreshed | posterior_entropy=2.2652 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 28/100 | loss=0.7700 Lrec=0.0370 Lmm=0.7330 Lsm=0.0000 center_grad=5.901e-01 | ACC=0.5683 NMI=0.5486 ARI=0.3881 ref=0 ACC_ref0=0.5683 ACC_ref1=0.5683 H(q)=2.2650 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_28.pt
+Epoch 29/100 global matching refreshed | posterior_entropy=2.2650 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 29/100 | loss=0.7405 Lrec=0.0367 Lmm=0.7037 Lsm=0.0000 center_grad=5.745e-01 | ACC=0.5717 NMI=0.5465 ARI=0.3892 ref=0 ACC_ref0=0.5717 ACC_ref1=0.5717 H(q)=2.2651 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_29.pt
+Epoch 30/100 global matching refreshed | posterior_entropy=2.2651 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 30/100 | loss=0.7205 Lrec=0.0370 Lmm=0.6835 Lsm=0.0000 center_grad=5.615e-01 | ACC=0.5650 NMI=0.5355 ARI=0.3823 ref=0 ACC_ref0=0.5650 ACC_ref1=0.5650 H(q)=2.2644 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_30.pt
+Epoch 31/100 global matching refreshed | posterior_entropy=2.2644 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 31/100 | loss=0.6812 Lrec=0.0366 Lmm=0.6446 Lsm=0.0000 center_grad=5.430e-01 | ACC=0.5800 NMI=0.5513 ARI=0.3982 ref=0 ACC_ref0=0.5800 ACC_ref1=0.5800 H(q)=2.2640 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_31.pt
+Epoch 32/100 global matching refreshed | posterior_entropy=2.2640 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 32/100 | loss=0.6651 Lrec=0.0355 Lmm=0.6296 Lsm=0.0000 center_grad=5.310e-01 | ACC=0.5833 NMI=0.5532 ARI=0.3969 ref=0 ACC_ref0=0.5833 ACC_ref1=0.5833 H(q)=2.2630 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_32.pt
+Epoch 33/100 global matching refreshed | posterior_entropy=2.2630 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 33/100 | loss=0.6391 Lrec=0.0350 Lmm=0.6041 Lsm=0.0000 center_grad=5.147e-01 | ACC=0.5950 NMI=0.5589 ARI=0.3971 ref=0 ACC_ref0=0.5950 ACC_ref1=0.5950 H(q)=2.2622 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_33.pt
+Epoch 34/100 global matching refreshed | posterior_entropy=2.2622 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 34/100 | loss=0.6221 Lrec=0.0349 Lmm=0.5873 Lsm=0.0000 center_grad=4.976e-01 | ACC=0.5983 NMI=0.5553 ARI=0.3933 ref=0 ACC_ref0=0.5983 ACC_ref1=0.5983 H(q)=2.2615 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_34.pt
+Epoch 35/100 global matching refreshed | posterior_entropy=2.2615 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 35/100 | loss=0.5985 Lrec=0.0351 Lmm=0.5634 Lsm=0.0000 center_grad=4.813e-01 | ACC=0.6067 NMI=0.5613 ARI=0.3948 ref=0 ACC_ref0=0.6067 ACC_ref1=0.6067 H(q)=2.2605 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_35.pt
+Epoch 36/100 global matching refreshed | posterior_entropy=2.2605 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 36/100 | loss=0.5761 Lrec=0.0336 Lmm=0.5425 Lsm=0.0000 center_grad=4.631e-01 | ACC=0.6050 NMI=0.5612 ARI=0.3896 ref=0 ACC_ref0=0.6050 ACC_ref1=0.6050 H(q)=2.2600 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_36.pt
+Epoch 37/100 global matching refreshed | posterior_entropy=2.2600 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 37/100 | loss=0.5500 Lrec=0.0336 Lmm=0.5164 Lsm=0.0000 center_grad=4.452e-01 | ACC=0.6100 NMI=0.5645 ARI=0.3988 ref=0 ACC_ref0=0.6100 ACC_ref1=0.6100 H(q)=2.2601 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_37.pt
+Epoch 38/100 global matching refreshed | posterior_entropy=2.2601 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 38/100 | loss=0.5346 Lrec=0.0337 Lmm=0.5009 Lsm=0.0000 center_grad=4.318e-01 | ACC=0.6067 NMI=0.5647 ARI=0.3917 ref=0 ACC_ref0=0.6067 ACC_ref1=0.6067 H(q)=2.2594 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_38.pt
+Epoch 39/100 global matching refreshed | posterior_entropy=2.2594 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 39/100 | loss=0.5283 Lrec=0.0332 Lmm=0.4952 Lsm=0.0000 center_grad=4.237e-01 | ACC=0.6067 NMI=0.5671 ARI=0.3921 ref=0 ACC_ref0=0.6067 ACC_ref1=0.6067 H(q)=2.2590 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_39.pt
+Epoch 40/100 global matching refreshed | posterior_entropy=2.2590 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 40/100 | loss=0.5027 Lrec=0.0331 Lmm=0.4697 Lsm=0.0000 center_grad=4.106e-01 | ACC=0.6183 NMI=0.5765 ARI=0.4091 ref=0 ACC_ref0=0.6183 ACC_ref1=0.6183 H(q)=2.2593 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_40.pt
+Epoch 41/100 global matching refreshed | posterior_entropy=2.2593 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 41/100 | loss=0.4875 Lrec=0.0321 Lmm=0.4554 Lsm=0.0000 center_grad=4.024e-01 | ACC=0.6100 NMI=0.5716 ARI=0.4004 ref=0 ACC_ref0=0.6100 ACC_ref1=0.6100 H(q)=2.2592 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_41.pt
+Epoch 42/100 global matching refreshed | posterior_entropy=2.2592 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 42/100 | loss=0.4764 Lrec=0.0322 Lmm=0.4442 Lsm=0.0000 center_grad=3.997e-01 | ACC=0.6050 NMI=0.5772 ARI=0.4036 ref=0 ACC_ref0=0.6050 ACC_ref1=0.6050 H(q)=2.2588 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_42.pt
+Epoch 43/100 global matching refreshed | posterior_entropy=2.2588 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 43/100 | loss=0.4590 Lrec=0.0322 Lmm=0.4267 Lsm=0.0000 center_grad=3.901e-01 | ACC=0.6067 NMI=0.5746 ARI=0.3989 ref=0 ACC_ref0=0.6067 ACC_ref1=0.6067 H(q)=2.2586 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_43.pt
+Epoch 44/100 global matching refreshed | posterior_entropy=2.2586 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 44/100 | loss=0.4626 Lrec=0.0318 Lmm=0.4308 Lsm=0.0000 center_grad=3.864e-01 | ACC=0.6183 NMI=0.5878 ARI=0.4224 ref=0 ACC_ref0=0.6183 ACC_ref1=0.6183 H(q)=2.2590 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_44.pt
+Epoch 45/100 global matching refreshed | posterior_entropy=2.2590 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 45/100 | loss=0.4423 Lrec=0.0315 Lmm=0.4108 Lsm=0.0000 center_grad=3.763e-01 | ACC=0.6100 NMI=0.5792 ARI=0.4035 ref=0 ACC_ref0=0.6100 ACC_ref1=0.6100 H(q)=2.2587 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_45.pt
+Epoch 46/100 global matching refreshed | posterior_entropy=2.2587 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 46/100 | loss=0.4389 Lrec=0.0310 Lmm=0.4079 Lsm=0.0000 center_grad=3.734e-01 | ACC=0.6067 NMI=0.5862 ARI=0.4033 ref=0 ACC_ref0=0.6067 ACC_ref1=0.6067 H(q)=2.2581 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_46.pt
+Epoch 47/100 global matching refreshed | posterior_entropy=2.2581 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 47/100 | loss=0.4317 Lrec=0.0309 Lmm=0.4009 Lsm=0.0000 center_grad=3.694e-01 | ACC=0.6100 NMI=0.5791 ARI=0.4044 ref=0 ACC_ref0=0.6100 ACC_ref1=0.6100 H(q)=2.2584 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_47.pt
+Epoch 48/100 global matching refreshed | posterior_entropy=2.2584 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 48/100 | loss=0.4188 Lrec=0.0305 Lmm=0.3883 Lsm=0.0000 center_grad=3.576e-01 | ACC=0.6133 NMI=0.5867 ARI=0.4097 ref=0 ACC_ref0=0.6133 ACC_ref1=0.6133 H(q)=2.2581 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_48.pt
+Epoch 49/100 global matching refreshed | posterior_entropy=2.2581 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 49/100 | loss=0.4102 Lrec=0.0305 Lmm=0.3797 Lsm=0.0000 center_grad=3.569e-01 | ACC=0.6033 NMI=0.5815 ARI=0.3954 ref=0 ACC_ref0=0.6033 ACC_ref1=0.6033 H(q)=2.2577 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_49.pt
+Epoch 50/100 global matching refreshed | posterior_entropy=2.2577 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 50/100 | loss=0.3972 Lrec=0.0303 Lmm=0.3669 Lsm=0.0000 center_grad=3.481e-01 | ACC=0.6133 NMI=0.5899 ARI=0.4103 ref=0 ACC_ref0=0.6133 ACC_ref1=0.6133 H(q)=2.2584 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_50.pt
+Epoch 51/100 global matching refreshed | posterior_entropy=2.2584 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 51/100 | loss=0.3941 Lrec=0.0300 Lmm=0.3641 Lsm=0.0000 center_grad=3.436e-01 | ACC=0.6050 NMI=0.5809 ARI=0.4010 ref=0 ACC_ref0=0.6050 ACC_ref1=0.6050 H(q)=2.2583 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_51.pt
+Epoch 52/100 global matching refreshed | posterior_entropy=2.2583 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 52/100 | loss=0.3841 Lrec=0.0298 Lmm=0.3543 Lsm=0.0000 center_grad=3.325e-01 | ACC=0.6017 NMI=0.5823 ARI=0.4081 ref=0 ACC_ref0=0.6017 ACC_ref1=0.6017 H(q)=2.2582 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_52.pt
+Epoch 53/100 global matching refreshed | posterior_entropy=2.2582 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 53/100 | loss=0.3960 Lrec=0.0297 Lmm=0.3663 Lsm=0.0000 center_grad=3.477e-01 | ACC=0.6133 NMI=0.5915 ARI=0.4131 ref=0 ACC_ref0=0.6133 ACC_ref1=0.6133 H(q)=2.2590 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_53.pt
+Epoch 54/100 global matching refreshed | posterior_entropy=2.2590 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 54/100 | loss=0.3839 Lrec=0.0298 Lmm=0.3542 Lsm=0.0000 center_grad=3.369e-01 | ACC=0.5983 NMI=0.5791 ARI=0.3953 ref=0 ACC_ref0=0.5983 ACC_ref1=0.5983 H(q)=2.2583 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_54.pt
+Epoch 55/100 global matching refreshed | posterior_entropy=2.2583 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 55/100 | loss=0.3982 Lrec=0.0287 Lmm=0.3695 Lsm=0.0000 center_grad=3.467e-01 | ACC=0.6017 NMI=0.5843 ARI=0.3922 ref=0 ACC_ref0=0.6017 ACC_ref1=0.6017 H(q)=2.2573 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_55.pt
+Epoch 56/100 global matching refreshed | posterior_entropy=2.2573 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 56/100 | loss=0.3636 Lrec=0.0292 Lmm=0.3345 Lsm=0.0000 center_grad=3.278e-01 | ACC=0.6233 NMI=0.5982 ARI=0.4224 ref=0 ACC_ref0=0.6233 ACC_ref1=0.6233 H(q)=2.2590 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_56.pt
+Epoch 57/100 global matching refreshed | posterior_entropy=2.2590 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 57/100 | loss=0.3737 Lrec=0.0286 Lmm=0.3451 Lsm=0.0000 center_grad=3.298e-01 | ACC=0.6200 NMI=0.5937 ARI=0.4148 ref=0 ACC_ref0=0.6200 ACC_ref1=0.6200 H(q)=2.2593 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_57.pt
+Epoch 58/100 global matching refreshed | posterior_entropy=2.2593 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 58/100 | loss=0.3681 Lrec=0.0290 Lmm=0.3391 Lsm=0.0000 center_grad=3.238e-01 | ACC=0.5933 NMI=0.5778 ARI=0.3815 ref=0 ACC_ref0=0.5933 ACC_ref1=0.5933 H(q)=2.2575 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_58.pt
+Epoch 59/100 global matching refreshed | posterior_entropy=2.2575 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 59/100 | loss=0.3668 Lrec=0.0288 Lmm=0.3380 Lsm=0.0000 center_grad=3.204e-01 | ACC=0.5883 NMI=0.5757 ARI=0.3702 ref=0 ACC_ref0=0.5883 ACC_ref1=0.5883 H(q)=2.2568 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_59.pt
+Epoch 60/100 global matching refreshed | posterior_entropy=2.2568 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 60/100 | loss=0.3641 Lrec=0.0288 Lmm=0.3353 Lsm=0.0000 center_grad=3.281e-01 | ACC=0.6200 NMI=0.5962 ARI=0.4175 ref=0 ACC_ref0=0.6200 ACC_ref1=0.6200 H(q)=2.2590 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_60.pt
+Epoch 61/100 global matching refreshed | posterior_entropy=2.2590 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 61/100 | loss=0.3446 Lrec=0.0288 Lmm=0.3158 Lsm=0.0000 center_grad=3.130e-01 | ACC=0.6300 NMI=0.6053 ARI=0.4305 ref=0 ACC_ref0=0.6300 ACC_ref1=0.6300 H(q)=2.2602 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_61.pt
+Epoch 62/100 global matching refreshed | posterior_entropy=2.2602 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 62/100 | loss=0.3741 Lrec=0.0294 Lmm=0.3446 Lsm=0.0000 center_grad=3.252e-01 | ACC=0.6100 NMI=0.5864 ARI=0.4065 ref=0 ACC_ref0=0.6100 ACC_ref1=0.6100 H(q)=2.2590 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_62.pt
+Epoch 63/100 global matching refreshed | posterior_entropy=2.2590 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 63/100 | loss=0.3310 Lrec=0.0288 Lmm=0.3023 Lsm=0.0000 center_grad=3.036e-01 | ACC=0.5867 NMI=0.5767 ARI=0.3805 ref=0 ACC_ref0=0.5867 ACC_ref1=0.5867 H(q)=2.2574 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_63.pt
+Epoch 64/100 global matching refreshed | posterior_entropy=2.2574 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 64/100 | loss=0.3497 Lrec=0.0294 Lmm=0.3202 Lsm=0.0000 center_grad=3.127e-01 | ACC=0.5917 NMI=0.5812 ARI=0.3812 ref=0 ACC_ref0=0.5917 ACC_ref1=0.5917 H(q)=2.2572 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_64.pt
+Epoch 65/100 global matching refreshed | posterior_entropy=2.2572 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 65/100 | loss=0.3329 Lrec=0.0287 Lmm=0.3042 Lsm=0.0000 center_grad=3.079e-01 | ACC=0.6167 NMI=0.5881 ARI=0.4093 ref=0 ACC_ref0=0.6167 ACC_ref1=0.6167 H(q)=2.2594 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_65.pt
+Epoch 66/100 global matching refreshed | posterior_entropy=2.2594 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 66/100 | loss=0.3384 Lrec=0.0296 Lmm=0.3087 Lsm=0.0000 center_grad=3.068e-01 | ACC=0.6167 NMI=0.5879 ARI=0.4098 ref=0 ACC_ref0=0.6167 ACC_ref1=0.6167 H(q)=2.2593 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_66.pt
+Epoch 67/100 global matching refreshed | posterior_entropy=2.2593 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 67/100 | loss=0.3224 Lrec=0.0288 Lmm=0.2937 Lsm=0.0000 center_grad=2.919e-01 | ACC=0.6117 NMI=0.5922 ARI=0.4068 ref=0 ACC_ref0=0.6117 ACC_ref1=0.6117 H(q)=2.2578 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_67.pt
+Epoch 68/100 global matching refreshed | posterior_entropy=2.2578 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 68/100 | loss=0.3210 Lrec=0.0287 Lmm=0.2923 Lsm=0.0000 center_grad=2.817e-01 | ACC=0.6083 NMI=0.5887 ARI=0.4006 ref=0 ACC_ref0=0.6083 ACC_ref1=0.6083 H(q)=2.2574 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_68.pt
+Epoch 69/100 global matching refreshed | posterior_entropy=2.2574 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 69/100 | loss=0.3075 Lrec=0.0284 Lmm=0.2792 Lsm=0.0000 center_grad=2.817e-01 | ACC=0.6117 NMI=0.5884 ARI=0.3988 ref=0 ACC_ref0=0.6117 ACC_ref1=0.6117 H(q)=2.2584 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_69.pt
+Epoch 70/100 global matching refreshed | posterior_entropy=2.2584 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 70/100 | loss=0.3424 Lrec=0.0286 Lmm=0.3138 Lsm=0.0000 center_grad=2.924e-01 | ACC=0.6033 NMI=0.5843 ARI=0.3906 ref=0 ACC_ref0=0.6033 ACC_ref1=0.6033 H(q)=2.2581 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_70.pt
+Epoch 71/100 global matching refreshed | posterior_entropy=2.2581 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 71/100 | loss=0.3033 Lrec=0.0281 Lmm=0.2752 Lsm=0.0000 center_grad=2.813e-01 | ACC=0.6000 NMI=0.5805 ARI=0.3864 ref=0 ACC_ref0=0.6000 ACC_ref1=0.6000 H(q)=2.2574 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_71.pt
+Epoch 72/100 global matching refreshed | posterior_entropy=2.2574 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 72/100 | loss=0.3042 Lrec=0.0279 Lmm=0.2763 Lsm=0.0000 center_grad=2.783e-01 | ACC=0.6067 NMI=0.5835 ARI=0.3942 ref=0 ACC_ref0=0.6067 ACC_ref1=0.6067 H(q)=2.2579 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_72.pt
+Epoch 73/100 global matching refreshed | posterior_entropy=2.2579 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 73/100 | loss=0.2968 Lrec=0.0279 Lmm=0.2688 Lsm=0.0000 center_grad=2.777e-01 | ACC=0.6050 NMI=0.5807 ARI=0.3895 ref=0 ACC_ref0=0.6050 ACC_ref1=0.6050 H(q)=2.2585 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_73.pt
+Epoch 74/100 global matching refreshed | posterior_entropy=2.2585 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 74/100 | loss=0.3079 Lrec=0.0277 Lmm=0.2802 Lsm=0.0000 center_grad=2.834e-01 | ACC=0.6000 NMI=0.5774 ARI=0.3828 ref=0 ACC_ref0=0.6000 ACC_ref1=0.6000 H(q)=2.2576 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_74.pt
+Epoch 75/100 global matching refreshed | posterior_entropy=2.2576 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 75/100 | loss=0.3142 Lrec=0.0274 Lmm=0.2868 Lsm=0.0000 center_grad=2.845e-01 | ACC=0.6067 NMI=0.5862 ARI=0.3942 ref=0 ACC_ref0=0.6067 ACC_ref1=0.6067 H(q)=2.2577 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_75.pt
+Epoch 76/100 global matching refreshed | posterior_entropy=2.2577 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 76/100 | loss=0.2904 Lrec=0.0280 Lmm=0.2624 Lsm=0.0000 center_grad=2.695e-01 | ACC=0.6100 NMI=0.5891 ARI=0.4012 ref=0 ACC_ref0=0.6100 ACC_ref1=0.6100 H(q)=2.2582 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_76.pt
+Epoch 77/100 global matching refreshed | posterior_entropy=2.2582 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 77/100 | loss=0.2861 Lrec=0.0274 Lmm=0.2587 Lsm=0.0000 center_grad=2.712e-01 | ACC=0.6050 NMI=0.5862 ARI=0.3929 ref=0 ACC_ref0=0.6050 ACC_ref1=0.6050 H(q)=2.2579 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_77.pt
+Epoch 78/100 global matching refreshed | posterior_entropy=2.2579 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 78/100 | loss=0.3063 Lrec=0.0272 Lmm=0.2791 Lsm=0.0000 center_grad=2.750e-01 | ACC=0.6033 NMI=0.5837 ARI=0.3933 ref=0 ACC_ref0=0.6033 ACC_ref1=0.6033 H(q)=2.2579 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_78.pt
+Epoch 79/100 global matching refreshed | posterior_entropy=2.2579 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 79/100 | loss=0.2746 Lrec=0.0272 Lmm=0.2474 Lsm=0.0000 center_grad=2.646e-01 | ACC=0.6067 NMI=0.5866 ARI=0.3956 ref=0 ACC_ref0=0.6067 ACC_ref1=0.6067 H(q)=2.2579 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_79.pt
+Epoch 80/100 global matching refreshed | posterior_entropy=2.2579 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 80/100 | loss=0.2866 Lrec=0.0272 Lmm=0.2594 Lsm=0.0000 center_grad=2.643e-01 | ACC=0.6117 NMI=0.5912 ARI=0.3990 ref=0 ACC_ref0=0.6117 ACC_ref1=0.6117 H(q)=2.2586 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_80.pt
+Epoch 81/100 global matching refreshed | posterior_entropy=2.2586 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 81/100 | loss=0.2555 Lrec=0.0271 Lmm=0.2284 Lsm=0.0000 center_grad=2.466e-01 | ACC=0.6150 NMI=0.5918 ARI=0.4028 ref=0 ACC_ref0=0.6150 ACC_ref1=0.6150 H(q)=2.2591 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_81.pt
+Epoch 82/100 global matching refreshed | posterior_entropy=2.2591 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 82/100 | loss=0.2884 Lrec=0.0271 Lmm=0.2613 Lsm=0.0000 center_grad=2.592e-01 | ACC=0.6100 NMI=0.5887 ARI=0.3981 ref=0 ACC_ref0=0.6100 ACC_ref1=0.6100 H(q)=2.2579 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_82.pt
+Epoch 83/100 global matching refreshed | posterior_entropy=2.2579 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 83/100 | loss=0.2689 Lrec=0.0269 Lmm=0.2420 Lsm=0.0000 center_grad=2.510e-01 | ACC=0.6067 NMI=0.5858 ARI=0.3926 ref=0 ACC_ref0=0.6067 ACC_ref1=0.6067 H(q)=2.2571 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_83.pt
+Epoch 84/100 global matching refreshed | posterior_entropy=2.2571 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 84/100 | loss=0.2612 Lrec=0.0266 Lmm=0.2346 Lsm=0.0000 center_grad=2.457e-01 | ACC=0.6050 NMI=0.5856 ARI=0.3903 ref=0 ACC_ref0=0.6050 ACC_ref1=0.6050 H(q)=2.2581 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_84.pt
+Epoch 85/100 global matching refreshed | posterior_entropy=2.2581 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 85/100 | loss=0.3129 Lrec=0.0269 Lmm=0.2860 Lsm=0.0000 center_grad=2.801e-01 | ACC=0.6067 NMI=0.5838 ARI=0.3910 ref=0 ACC_ref0=0.6067 ACC_ref1=0.6067 H(q)=2.2590 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_85.pt
+Epoch 86/100 global matching refreshed | posterior_entropy=2.2590 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 86/100 | loss=0.2645 Lrec=0.0271 Lmm=0.2375 Lsm=0.0000 center_grad=2.556e-01 | ACC=0.6017 NMI=0.5799 ARI=0.3858 ref=0 ACC_ref0=0.6017 ACC_ref1=0.6017 H(q)=2.2575 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_86.pt
+Epoch 87/100 global matching refreshed | posterior_entropy=2.2575 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 87/100 | loss=0.2938 Lrec=0.0265 Lmm=0.2673 Lsm=0.0000 center_grad=2.602e-01 | ACC=0.6000 NMI=0.5800 ARI=0.3822 ref=0 ACC_ref0=0.6000 ACC_ref1=0.6000 H(q)=2.2570 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_87.pt
+Epoch 88/100 global matching refreshed | posterior_entropy=2.2570 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 88/100 | loss=0.2602 Lrec=0.0268 Lmm=0.2334 Lsm=0.0000 center_grad=2.449e-01 | ACC=0.6083 NMI=0.5828 ARI=0.3958 ref=0 ACC_ref0=0.6083 ACC_ref1=0.6083 H(q)=2.2594 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_88.pt
+Epoch 89/100 global matching refreshed | posterior_entropy=2.2594 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 89/100 | loss=0.2585 Lrec=0.0273 Lmm=0.2312 Lsm=0.0000 center_grad=2.465e-01 | ACC=0.6067 NMI=0.5817 ARI=0.3946 ref=0 ACC_ref0=0.6067 ACC_ref1=0.6067 H(q)=2.2594 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_89.pt
+Epoch 90/100 global matching refreshed | posterior_entropy=2.2594 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 90/100 | loss=0.2759 Lrec=0.0266 Lmm=0.2493 Lsm=0.0000 center_grad=2.549e-01 | ACC=0.6000 NMI=0.5795 ARI=0.3837 ref=0 ACC_ref0=0.6000 ACC_ref1=0.6000 H(q)=2.2576 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_90.pt
+Epoch 91/100 global matching refreshed | posterior_entropy=2.2576 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 91/100 | loss=0.2557 Lrec=0.0266 Lmm=0.2291 Lsm=0.0000 center_grad=2.438e-01 | ACC=0.6017 NMI=0.5800 ARI=0.3876 ref=0 ACC_ref0=0.6017 ACC_ref1=0.6017 H(q)=2.2580 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_91.pt
+Epoch 92/100 global matching refreshed | posterior_entropy=2.2580 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 92/100 | loss=0.3061 Lrec=0.0266 Lmm=0.2795 Lsm=0.0000 center_grad=2.634e-01 | ACC=0.6083 NMI=0.5834 ARI=0.3957 ref=0 ACC_ref0=0.6083 ACC_ref1=0.6083 H(q)=2.2593 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_92.pt
+Epoch 93/100 global matching refreshed | posterior_entropy=2.2593 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 93/100 | loss=0.2489 Lrec=0.0266 Lmm=0.2223 Lsm=0.0000 center_grad=2.435e-01 | ACC=0.6117 NMI=0.5855 ARI=0.3999 ref=0 ACC_ref0=0.6117 ACC_ref1=0.6117 H(q)=2.2597 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_93.pt
+Epoch 94/100 global matching refreshed | posterior_entropy=2.2597 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 94/100 | loss=0.2393 Lrec=0.0265 Lmm=0.2128 Lsm=0.0000 center_grad=2.290e-01 | ACC=0.6083 NMI=0.5867 ARI=0.3959 ref=0 ACC_ref0=0.6083 ACC_ref1=0.6083 H(q)=2.2578 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_94.pt
+Epoch 95/100 global matching refreshed | posterior_entropy=2.2578 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 95/100 | loss=0.2746 Lrec=0.0268 Lmm=0.2478 Lsm=0.0000 center_grad=2.304e-01 | ACC=0.6100 NMI=0.5871 ARI=0.3949 ref=0 ACC_ref0=0.6100 ACC_ref1=0.6100 H(q)=2.2575 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_95.pt
+Epoch 96/100 global matching refreshed | posterior_entropy=2.2575 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 96/100 | loss=0.2450 Lrec=0.0264 Lmm=0.2186 Lsm=0.0000 center_grad=2.308e-01 | ACC=0.6100 NMI=0.5871 ARI=0.3949 ref=0 ACC_ref0=0.6100 ACC_ref1=0.6100 H(q)=2.2591 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_96.pt
+Epoch 97/100 global matching refreshed | posterior_entropy=2.2591 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 97/100 | loss=0.2979 Lrec=0.0264 Lmm=0.2715 Lsm=0.0000 center_grad=2.587e-01 | ACC=0.6083 NMI=0.5827 ARI=0.3962 ref=0 ACC_ref0=0.6083 ACC_ref1=0.6083 H(q)=2.2595 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_97.pt
+Epoch 98/100 global matching refreshed | posterior_entropy=2.2595 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 98/100 | loss=0.2362 Lrec=0.0263 Lmm=0.2099 Lsm=0.0000 center_grad=2.317e-01 | ACC=0.6017 NMI=0.5790 ARI=0.3900 ref=0 ACC_ref0=0.6017 ACC_ref1=0.6017 H(q)=2.2575 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_98.pt
+Epoch 99/100 global matching refreshed | posterior_entropy=2.2575 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 99/100 | loss=0.2481 Lrec=0.0267 Lmm=0.2214 Lsm=0.0000 center_grad=2.335e-01 | ACC=0.6100 NMI=0.5885 ARI=0.3978 ref=0 ACC_ref0=0.6100 ACC_ref1=0.6100 H(q)=2.2574 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_99.pt
+Epoch 100/100 global matching refreshed | posterior_entropy=2.2574 edges=0 marginal_err=(0.00e+00,0.00e+00)
+Epoch 100/100 | loss=0.2522 Lrec=0.0273 Lmm=0.2248 Lsm=0.0000 center_grad=2.360e-01 | ACC=0.6100 NMI=0.5833 ARI=0.3939 ref=0 ACC_ref0=0.6100 ACC_ref1=0.6100 H(q)=2.2589 same_label_mass=nan pair_agree=nan global_match_edges=0 marginal_err=(0.00e+00,0.00e+00)
+Checkpoint saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\checkpoints\paper_mvdot_epoch_100.pt
+Metrics saved: C:\Users\aksha\AppData\Local\Temp\claude\c--Users-aksha-OneDrive-Documents-Arman-MVDOT-mvdot-reproduction\9e27ef89-f79b-40a0-a311-3efd393f612a\scratchpad\cub_rate1.0\metrics.csv
