@@ -208,6 +208,8 @@ def evaluate_paper_model(
     workers=0,
     bandwidth="mean",
     bandwidth_scale=1.0,
+    reference_view=None,
+    unaligned_prediction="fused",
 ):
     """Evaluate using full-dataset transport and globally supported sparse matching.
 
@@ -242,7 +244,7 @@ def evaluate_paper_model(
         sigma2 = posterior_bandwidth(costs, plans, mode=bandwidth, scale=bandwidth_scale)
         posteriors, affinities, _ = model.posteriors(common, costs, sigma2=sigma2)
         mean_transport_cost = [(plan * cost).sum().item() for plan, cost in zip(plans, costs)]
-        reference = int(np.argmin(mean_transport_cost))
+        reference = int(np.argmin(mean_transport_cost)) if reference_view is None else int(reference_view)
         inverse = (torch.as_tensor(mean_transport_cost, dtype=common[0].dtype, device=device) + 1e-8).reciprocal()
         weights = inverse / inverse.sum().clamp_min(1e-12)
 
@@ -300,7 +302,11 @@ def evaluate_paper_model(
             if aligned_indices.numel():
                 for view_index in range(num_views):
                     fused[aligned_indices] += weights[view_index] * common[view_index][aligned_indices]
-            if matchings:
+            if matchings and unaligned_prediction == "anchor":
+                # Extension: without reliable cross-view correspondence, predict
+                # unaligned samples from the reference view alone.
+                fused[unaligned_indices] = common[ref][unaligned_indices]
+            elif matchings:
                 unaligned_fused = weights[ref] * common[ref][unaligned_indices]
                 for other in range(num_views):
                     if other != ref:

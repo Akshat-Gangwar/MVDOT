@@ -15,7 +15,7 @@ from torch.utils.data import DataLoader
 from datasets.paper_alignment import PaperAlignedRateDataset
 from evaluation.paper_evaluation import evaluate_paper_model
 from models.paper_mvdot import POSTERIOR_BANDWIDTHS, PaperMvDOT
-from training.paper_training import CENTER_INITS, UNPAIRED_INITS, build_global_matching_state, build_joint_optimizer, initialize_barycenter, train_joint_epoch, warmup_autoencoders
+from training.paper_training import CENTER_INITS, MATCH_FILTERS, UNPAIRED_INITS, build_global_matching_state, freeze_anchor, build_joint_optimizer, initialize_barycenter, train_joint_epoch, warmup_autoencoders
 
 
 def parse_args():
@@ -56,6 +56,19 @@ def parse_args():
                         help="multiplier on the paired-prior L_sm term (1.0 = paper weight)")
     parser.add_argument("--unaligned-matching", choices=("on", "off"), default="on",
                         help="ablation: 'off' drops the L_sm term over matched unaligned samples")
+    parser.add_argument("--oracle-matching", action="store_true",
+                        help="DIAGNOSTIC ONLY (uses ground-truth pairing, not a valid result): train L_sm "
+                             "on the true correspondences of the unaligned samples instead of the learned matching")
+    parser.add_argument("--cycle-consistency", choices=("on", "off"), default="off",
+                        help="extension (>=3 views): rescore each pair's matching by agreement with two-step paths through the other views")
+    parser.add_argument("--match-filter", choices=MATCH_FILTERS, default="none",
+                        help="extension: 'mutual' trains L_sm only on mutual best matches")
+    parser.add_argument("--freeze-anchor", choices=("on", "off"), default="off",
+                        help="extension: freeze the anchor view (encoder, F, centers) chosen at center init; "
+                             "it also becomes the evaluation reference view")
+    parser.add_argument("--unaligned-prediction", choices=("fused", "anchor"), default="fused",
+                        help="extension: 'anchor' predicts unaligned samples from the anchor view chosen at center "
+                             "init (no cross-view fusion); it also becomes the evaluation reference view")
     parser.add_argument("--sinkhorn-iterations", type=int, default=200)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--workers", type=int, default=0)
@@ -138,6 +151,15 @@ def main():
         warmup_autoencoders(model, train_loader, warmup_optimizer, device, args.warmup_epochs, max_batches=args.max_train_batches)
 
     initialize_barycenter(model, train_dataset, args.batch_size, device, seed=args.seed, workers=args.workers, max_init_samples=args.max_init_samples, center_init=args.center_init, kmeans_restarts=args.kmeans_restarts, unpaired_init=args.unpaired_init)
+    anchor = None
+    if args.unaligned_prediction == "anchor":
+        anchor = getattr(model, "anchor_view", None)
+        if anchor is None:
+            raise ValueError("--unaligned-prediction anchor needs --center-init paired")
+        print(f"Unaligned samples predicted from anchor view {anchor}")
+    if args.freeze_anchor == "on":
+        anchor = freeze_anchor(model)
+        print(f"Anchor view {anchor} frozen (encoder, F, centers, masses)")
     joint_optimizer = build_joint_optimizer(model, args.learning_rate)
     csv_path = args.experiment_dir / "metrics.csv"
     fields = [
@@ -152,7 +174,8 @@ def main():
         "matching_same_label_mass", "true_pair_cluster_agreement",
         "aligned_pair_cluster_agreement",
         "matching_edges", "matching_row_marginal_error", "matching_col_marginal_error",
-        "matching_direct_edge_fraction", "matching_same_component_fraction"
+        "matching_direct_edge_fraction", "matching_same_component_fraction",
+        "train_matching_coverage", "train_matching_purity",
     ]
 
     with csv_path.open("w", newline="", encoding="utf-8") as file:
@@ -171,6 +194,9 @@ def main():
                 workers=args.workers,
                 bandwidth=args.posterior_bandwidth,
                 bandwidth_scale=args.bandwidth_scale,
+                oracle_matching=args.oracle_matching,
+                cycle_consistency=args.cycle_consistency == "on",
+                match_filter=args.match_filter,
             )
             print(
                 f"Epoch {epoch}/{args.epochs} global matching refreshed | "
@@ -197,8 +223,11 @@ def main():
                 unaligned_matching=args.unaligned_matching == "on",
                 paired_weight=args.paired_weight,
                 rec_weight=args.rec_weight,
+                update_centers=args.freeze_anchor != "on",
             )
-            row = {"epoch": epoch, **train_metrics, "train_posterior_entropy": matching_state["posterior_entropy"]}
+            row = {"epoch": epoch, **train_metrics, "train_posterior_entropy": matching_state["posterior_entropy"],
+                   **{key: matching_state[key] for key in ("train_matching_coverage", "train_matching_purity")
+                      if key in matching_state}}
             if not args.skip_evaluation:
                 evaluation = evaluate_paper_model(
                     model,
@@ -212,6 +241,8 @@ def main():
                     workers=args.workers,
                     bandwidth=args.posterior_bandwidth,
                     bandwidth_scale=args.bandwidth_scale,
+                    reference_view=anchor,
+                    unaligned_prediction=args.unaligned_prediction,
                 )
                 row.update({key: evaluation[key] for key in fields if "_ref" in key})
                 row["posterior_entropy"] = evaluation["posterior_entropy"]

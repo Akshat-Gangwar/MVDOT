@@ -25,7 +25,7 @@ This package is an implementation of the method described in the supplied 18-pag
 6. **Equation (35)'s printed sign conflicts with the prose and total minimization.** Minimizing positive `log(overlap)` would encourage lower overlap. The code uses negative log overlap, so minimizing the loss maximizes cluster-level agreement, consistent with the described intent.
 7. **Equation (31) is consistent; centers use only Eq. (31)–(32).** With `tau_k * s_k = sum_{v,i} T_ik h_i`, the shorthand `2 * tau_k * (c_k - s_k)` equals the explicit `2 * sum_{v,i} T_ik * (c_k - h_i)` (an earlier revision of these notes wrongly called it inconsistent). The code uses the explicit form, then projects centers to unit norm. Section 4.4 and Algorithm 1 also say `F_b` is optimized by backpropagating the full loss `L`; this implementation instead excludes centers from Adam and updates them only with the fixed-plan transport gradient. That is a deliberate deviation.
 8. **Mini-batch reductions and graph construction require choices.** Reconstruction is per-view mean squared error; the graph Laplacian is a weighted k-NN graph computed within the current training batch. The paper writes the reconstruction objective as squared Frobenius norms but does not fully spell out stochastic reduction details, and the graph's exact construction is not fully specified.
-9. **Initialization/bandwidth details are implementation choices.** The shared linear map uses PyTorch's default linear initialization. The paper does not give the Gaussian anchor-affinity bandwidth `sigma`. `--posterior-bandwidth mean` (the default and original choice) uses each center's mean cost over all samples; `--posterior-bandwidth plan` uses the transport-weighted mean cost of the mass assigned to each center. Either is estimated from the full pool and held fixed within each training epoch. In the original 80-epoch run with `mean`, `Lsm` sat at `0.5 * ln(10)`, the value for uniform posteriors, so the semantic matching term carried almost no signal. Posterior entropy is now logged (`ln K` means uniform).
+9. **Initialization/bandwidth details are implementation choices.** The shared linear map starts at the identity by default (item 13); `--mapping-init default` gives PyTorch's default linear initialization. The paper does not give the Gaussian anchor-affinity bandwidth `sigma`. `--posterior-bandwidth mean` (the default and original choice) uses each center's mean cost over all samples; `--posterior-bandwidth plan` uses the transport-weighted mean cost of the mass assigned to each center. Either is estimated from the full pool and held fixed within each training epoch. In the original 80-epoch run with `mean`, `Lsm` sat at `0.5 * ln(10)`, the value for uniform posteriors, so the semantic matching term carried almost no signal. Posterior entropy is now logged (`ln K` means uniform).
 10. **Dataset is an explicit approximation.** `datasets/noisymnist.pt` is the project's constructed MNIST/noisy-view variant. This package supports a configurable aligned rate and permutes the unaligned portion. It does not claim the generated view exactly matches the paper authors' NoisyMNIST preprocessing. The standard NoisyMNIST is different: Wang et al. (2015) pair each rotated digit with a *different* same-class image plus uniform noise. That file can be converted with `prepare_mat_views.py` (`NOISYMNIST_SETUP.md`), but no run has used it yet.
 11. **Reproducibility settings.** The CLI defaults are project defaults selected from or around the paper's reported value ranges, not a claim that one set of values is the authors' exact NoisyMNIST configuration. Keep seeds, aligned rate, CLI config, code revision, and dataset-generation parameters with every result.
 12. **Reference view selection is unstable when view costs tie.** Evaluation follows Algorithm 1 and picks the minimum-transport-cost view, but it also reports `acc/nmi/ari_ref{v}` for every reference choice from the same matching solve. In the original 80-epoch run every high-ACC epoch used view 0 as reference, and every ~32% epoch used view 1.
@@ -73,7 +73,7 @@ This package is an implementation of the method described in the supplied 18-pag
     - **The silhouette pick:** on warm-up latents it found the strongest view in each case probed (Caltech-5V: HOG, silhouette 0.463; CUB: the image view). The tightness and Davies-Bouldin scores got CUB wrong. During training, though, one CUB seed picked the text view (0.434 against 0.423).
     - **Single-view centers break CUB.** With centers from one view only, the other view's samples start equidistant from every center, and ACC after epoch 1 was 15-16% even when the right view was picked.
     - **Neither alternative wins on both datasets, so `geometry` stays the default.**
-25. **Rate-0.0 limitation (decision).** Without aligned pairs, this implementation does not reliably recover cross-view correspondence. Starting points are not enough: with `silhouette`, Caltech-5V reaches about 81% ACC after epoch 1 on two seeds, and joint training erodes it to about 65%. CUB at rate 0.0 does well (72.0) only because the image view's clusters survive training, not because of cross-view matching (item 21). This is reported as a limitation. The likely direction for a fix is the rate-0 training dynamics, for example keeping the anchor view's clustering stable while the other views adapt, not the initialization.
+25. **Rate-0.0 limitation (decision; see item 29, which revises it).** Without aligned pairs, this implementation does not reliably recover cross-view correspondence. Starting points are not enough: with `silhouette`, Caltech-5V reaches about 81% ACC after epoch 1 on two seeds, and joint training erodes it to about 65%. CUB at rate 0.0 does well (72.0) only because the image view's clusters survive training, not because of cross-view matching (item 21). This is reported as a limitation. The likely direction for a fix is the rate-0 training dynamics, for example keeping the anchor view's clustering stable while the other views adapt, not the initialization.
 26. **Final ablation protocol (`scripts/run_final_ablation.sh`).**
     - **Seeds:** fresh seeds 5-9. Seeds 42 and 1-4 were used for development decisions and are excluded.
     - **Configs:**
@@ -96,10 +96,52 @@ This package is an implementation of the method described in the supplied 18-pag
       - **The matching works at rate 0.5 only.** With `full`, same-label matching mass is 50.7% at rate 0.5, against 10% chance. At rate 0.0 it is 9.8%, so the rate-0.0 gain still comes from preserving view 0's clusters (view-0-only ACC 74.1), as in item 25.
       - Caltech-5V was not rerun on fresh seeds: it would take about 6 hours. Its results remain the seed-42 runs in item 23.
 
+27. **Oracle matching diagnostic (`--oracle-matching`, not a valid result).**
+    - **What it does:** trains `L_sm` on the true correspondences of the unaligned samples (from the dataset's `view_indices`) instead of the learned matching. It uses ground truth, so it is an upper bound on what better matching could give, never a result to report as the method's.
+    - **Results** (ACC / NMI / ARI, `full` settings, mean of the last 10 of 100 epochs):
+
+      | Setting | Paper ACC | Ours | Oracle |
+      |---|---|---|---|
+      | CUB 0.5 (seeds 5-9) | 77.67 | 79.6±4.9 | 81.3±4.4 / 76.3±3.9 / 67.9±5.3 |
+      | Caltech-5V 0.5 (seed 42) | 89.21 | 85.98 | 91.1 / 83.8 / 81.6 |
+      | Caltech-5V 0.0 (seed 42) | 86.57 | 52.59 | 70.7 / 56.0 / 47.0 |
+
+    - **Reading:** on CUB, matching is not the limit (under 2 points of headroom). On Caltech-5V at rate 0.5 the whole gap to the paper is the matching. At rate 0.0 perfect matching closes only about half the gap; the rest is cluster correspondence and fusion.
+    - Metrics and logs: `experiments/diagnostics/oracle_20261127/`.
+28. **Matching extensions (`--cycle-consistency`, `--match-filter`), not in the paper.**
+    - **Cycle consistency (needs 3 or more views):** Eqs. (34)-(36) solve each view pair independently. Each edge (i, j) of pair (m, n) is rescored by its agreement with the two-step paths through every other view p, mean_p (A^{mp} A^{pn})_{ij}, with A the row-stochastic matchings; new score = direct weight x cycle score.
+    - **Mutual filter:** `L_sm` trains only on mutual best matches (weight 1); samples without one drop out of `L_sm` for that epoch.
+    - Both are post-processing of the per-epoch matching in `refine_matchings`; labels are never used. New label-only diagnostics: `train_matching_purity` (share of trained weight on same-label pairs) and `train_matching_coverage`.
+    - **Pilot, Caltech-5V rate 0.5, seed 42** (ACC / NMI / ARI; purity and coverage averaged over the last 10 epochs):
+
+      | Config | ACC / NMI / ARI | Purity | Coverage |
+      |---|---|---|---|
+      | neither (item 23) | 86.0 / 76.7 / 73.1 | (eval mass 0.42) | 100% |
+      | cycle only | 85.9 / 76.0 / 72.7 | 0.59 | 100% |
+      | mutual only | 85.8 / 76.6 / 73.0 | 0.36 | 73% |
+      | both | 87.4 / 78.7 / 75.4 | 0.61 | 38% |
+
+    - **Decision:** single seed, and +1.4 ACC is within seed noise; even perfect matching (item 27) leaves under 2 points above the paper here. Both stay off by default and are not claimed as an improvement. Metrics and logs: `experiments/diagnostics/matching_fixes_20261208/`; runner `scripts/run_matching_pilot.sh`.
+29. **Rate-0.0 fix: stability anchor (`--unpaired-init anchor --unaligned-prediction anchor`), not in the paper.**
+    - **Diagnosis:** the anchor view's own clustering was never what failed. On Caltech-5V at rate 0.0, HOG alone stayed at 83-89% ACC through training, but the fused prediction (Algorithm 1) averages in the other views through a cross-view matching that sits at chance (14% same-label mass), which drags it to 15-60%. This corrects item 25's guess that training erodes the anchor.
+    - **Anchor choice:** the view whose spherical k-means is most stable across 8 random starts (mean pairwise ARI), label-free. On raw features it picks the best view on both datasets (CUB image 0.753 vs text 0.570; Caltech-5V HOG 0.777), where cosine silhouette picks the wrong one on both. Other views' clusters are matched to the anchor by centre geometry for the starting centres.
+    - **Prediction:** unaligned samples are predicted from the anchor view alone; the anchor is also the evaluation reference view. The other views still train through every loss.
+    - **Freezing the anchor (`--freeze-anchor on`) was tried and dropped.** It holds ACC at its epoch-1 value (seed 42: Caltech-5V 78.6, CUB 73.3), i.e. plain k-means on the warm-up anchor, and loses CUB's training gain. With fusion left on, freezing gave chance-level ACC (15.5).
+    - **Held-out results, rate 0.0, seeds 5-9** (ACC / NMI / ARI, mean ± std, each run the mean of its last 10 of 100 epochs; `full` settings plus the two flags):
+
+      | Dataset | Paper | Before (item 26 / item 23) | Stability anchor |
+      |---|---|---|---|
+      | CUB | 67.00 / 62.51 / 49.14 | 73.3±4.2 / 69.3±3.2 / 58.1±4.4 | **74.4±3.7** / 70.5±3.0 / 59.2±4.2 |
+      | Caltech-5V | 86.57 / 76.49 / 74.14 | 52.59 / 42.41 / 24.30 (seed 42) | **78.0±7.0** / 67.9±6.8 / 62.7±9.1 |
+
+    - The anchor was the image view on all 5 CUB seeds and HOG on 4 of 5 Caltech-5V seeds (seed 5 picked GIST and still reached 79.6). Caltech-5V per seed: 79.6, 79.1, 87.3, 67.7, 76.5.
+    - **Reading:** one setting now works on both datasets (before, `geometry` worked on CUB only). Caltech-5V gains about 25 points but stays 8.6 below the paper, and CUB's change is within noise. This works around the missing cross-view correspondence (it predicts from one view) rather than solving it.
+    - Metrics and logs: `experiments/diagnostics/rate0_anchor_20261208/` (`heldout/`, `dev_s42/`, `dev_s42_freeze/`, and the first silhouette/freeze pilots in `pilot_silhouette_freeze/`); runner `scripts/run_rate0_anchor.sh` (`EXTRA="--freeze-anchor on"` for the frozen variant).
+
 ## Checks performed for this bundle
 
 - `python -m py_compile` on the main model, objectives, transport solver, trainer, evaluator and CLI.
-- `python -m pytest tests -q` (2026-11-27): 89 passed, 1 skipped. This includes tests for the paired and silhouette center inits, three-view training and evaluation, independent per-view unalignment, and both `.mat` layouts. The original bundle had 12 unittest tests.
+- `python -m pytest tests -q` (2026-12-08): 96 passed, 1 skipped. Since 2026-11-27 this adds tests for the oracle matching, cycle consistency, the mutual filter, the stability anchor and anchor prediction. This includes tests for the paired and silhouette center inits, three-view training and evaluation, independent per-view unalignment, and both `.mat` layouts. The original bundle had 12 unittest tests.
 - One end-to-end CLI run on a 48-sample synthetic two-view dataset: warm-up, global matching refresh, two minibatch updates, evaluation, metrics CSV and checkpoint all completed. Matching marginal errors were below `1e-7` in that run.
 
 The build environment did not have the user's actual Windows project or RTX 5050 available. The full 70,000-sample/80-epoch run was not executed here. Run the small integration test in your project before committing to a full training job.

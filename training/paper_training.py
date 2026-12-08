@@ -1,5 +1,6 @@
 import numpy as np
 import torch
+from scipy.sparse import csr_matrix
 from torch.utils.data import DataLoader
 
 from evaluation.paper_evaluation import global_sparse_matching
@@ -78,7 +79,27 @@ def _structure_correspondence(centers_left, centers_right, seed=0, starts=50):
     return best_perm
 
 
-UNPAIRED_INITS = ("geometry", "silhouette", "stacked")
+UNPAIRED_INITS = ("geometry", "silhouette", "stacked", "anchor")
+
+
+def _clustering_stability(model, latent, seed=0, runs=8):
+    """Label-free view quality: mean pairwise ARI between spherical k-means
+    solutions from different random starts (a real cluster structure is
+    reproducible). Restores the model's centers and masses afterwards."""
+    from itertools import combinations
+    from sklearn.metrics import adjusted_rand_score
+
+    saved_centers = model.centers.detach().clone()
+    saved_masses = model.masses.detach().clone()
+    samples = normalize_rows(latent)
+    labelings = []
+    with torch.no_grad():
+        for run in range(runs):
+            model.initialize_spherical_kmeans([latent], seed=seed * 1000 + run, restarts=1)
+            labelings.append((samples @ model.centers.T).argmax(dim=1).cpu().numpy())
+        model.centers.copy_(saved_centers)
+        model.masses.copy_(saved_masses)
+    return float(np.mean([adjusted_rand_score(a, b) for a, b in combinations(labelings, 2)]))
 
 
 def initialize_paired_centers(model, latent_views, aligned, seed=42, restarts=1, unpaired_init="geometry"):
@@ -95,7 +116,12 @@ def initialize_paired_centers(model, latent_views, aligned, seed=42, restarts=1,
     Without aligned pairs, ``unpaired_init`` decides:
     "geometry" matches clusters to view 0 by center geometry (often no better
     than chance); "silhouette" uses only the clusters of the view with the
-    highest cosine silhouette (label-free); "stacked" falls back to Eq. (28).
+    highest cosine silhouette (label-free); "stacked" falls back to Eq. (28);
+    "anchor" picks the view whose clustering is most stable across k-means
+    seeds (mean pairwise ARI, label-free) as reference and matches every other
+    view's clusters to it by center geometry.
+
+    The reference view is stored as ``model.anchor_view``.
     """
     from scipy.optimize import linear_sum_assignment
     from sklearn.metrics import silhouette_score
@@ -132,6 +158,15 @@ def initialize_paired_centers(model, latent_views, aligned, seed=42, restarts=1,
         reference = int(np.argmax(agreement))
         perms = [assignment(reference, v)[0] if v != reference else np.arange(k) for v in range(num_views)]
         source = f"{int(aligned_np.sum())} aligned pairs"
+    elif unpaired_init == "anchor":
+        scores = [_clustering_stability(model, latent, seed=seed) for latent in latent_views]
+        reference = int(np.argmax(scores))
+        perms = [
+            _structure_correspondence(view_centers[reference], view_centers[v], seed=seed)
+            if v != reference else np.arange(k)
+            for v in range(num_views)
+        ]
+        source = f"cluster geometry (anchor chosen by clustering stability {[round(float(x), 3) for x in scores]})"
     elif unpaired_init == "silhouette":
         scores = [
             silhouette_score(normalize_rows(latent).cpu().numpy(), labels, metric="cosine")
@@ -139,19 +174,22 @@ def initialize_paired_centers(model, latent_views, aligned, seed=42, restarts=1,
             for latent, labels in zip(latent_views, view_labels)
         ]
         reference = int(np.argmax(scores))
+        model.anchor_view = reference
+    if unpaired_init == "silhouette" and not aligned_np.any():
         with torch.no_grad():
             model.centers.copy_(view_centers[reference])
             model.masses.fill_(1.0 / k)
         print(f"Center init: no aligned pairs, clusters of view {reference} "
               f"(cosine silhouette {[round(float(s), 3) for s in scores]})")
         return
-    else:
+    elif unpaired_init == "geometry" and not aligned_np.any():
         reference = 0
         perms = [
             _structure_correspondence(view_centers[0], view_centers[v], seed=seed) if v else np.arange(k)
             for v in range(num_views)
         ]
         source = "cluster geometry"
+    model.anchor_view = reference
     combined = sum(
         centers[torch.as_tensor(perm, device=centers.device)] for centers, perm in zip(view_centers, perms)
     )
@@ -213,9 +251,25 @@ def initialize_barycenter(
     model.project_centers_()
 
 
+def freeze_anchor(model):
+    """Extension for unaligned data: keep the anchor view's clustering fixed.
+
+    Freezes the anchor view's autoencoder and the shared map F, so the anchor's
+    H does not move; the caller also stops center and mass updates. The other
+    views' encoders keep training and adapt to the anchor's clusters.
+    """
+    anchor = getattr(model, "anchor_view", None)
+    if anchor is None:
+        raise ValueError("freeze_anchor needs model.anchor_view, set by --center-init paired")
+    for parameter in list(model.autoencoders[anchor].parameters()) + list(model.mapping.parameters()):
+        parameter.requires_grad_(False)
+    return anchor
+
+
 def build_joint_optimizer(model, learning_rate):
     """Adam optimizes encoders, decoders and F_m; centers use Eq. (32)."""
-    parameters = [parameter for name, parameter in model.named_parameters() if name != "centers"]
+    parameters = [parameter for name, parameter in model.named_parameters()
+                  if name != "centers" and parameter.requires_grad]
     return torch.optim.Adam(parameters, lr=learning_rate)
 
 
@@ -246,8 +300,15 @@ def build_global_matching_state(
     workers=0,
     bandwidth="mean",
     bandwidth_scale=1.0,
+    oracle_matching=False,
+    cycle_consistency=False,
+    match_filter="none",
 ):
     """Refresh full-pool unpaired matching once per epoch.
+
+    ``oracle_matching`` is a diagnostic: it replaces the learned matching with
+    the ground-truth correspondence of the unaligned rows (from the dataset's
+    ``view_indices``), to measure how much of the gap the matching explains.
 
     The model is evaluated over all samples to create a global posterior/affinity
     cache. Sparse matching is then solved over the complete unaligned pool. The
@@ -308,11 +369,18 @@ def build_global_matching_state(
         pairs = []
         for m in range(model.num_views):
             for n in range(m + 1, model.num_views):
-                pair = _pair_matching_state(
-                    posteriors[m], posteriors[n], affinities[m], affinities[n], unaligned_indices,
-                    model.num_clusters, graph_neighbors, matching_epsilon, sinkhorn_iterations,
-                )
+                if oracle_matching:
+                    pair = _oracle_pair_state(posteriors[m], posteriors[n], unaligned_indices, dataset, m, n)
+                else:
+                    pair = _pair_matching_state(
+                        posteriors[m], posteriors[n], affinities[m], affinities[n], unaligned_indices,
+                        model.num_clusters, graph_neighbors, matching_epsilon, sinkhorn_iterations,
+                    )
                 pairs.append({"views": (m, n), **pair})
+
+        refine_matchings(pairs, pool_size, cycle_consistency=cycle_consistency and not oracle_matching,
+                         match_filter="none" if oracle_matching else match_filter)
+        training_matching_info = _training_matching_diagnostics(pairs, unaligned_indices, dataset)
 
     # Eq. (36) sums over every view pair; the top-level matching keys mirror
     # pair (0, 1) so two-view callers keep working.
@@ -327,6 +395,123 @@ def build_global_matching_state(
         **{key: float(np.mean([pair[key] for pair in pairs])) for key in MATCHING_INFO_KEYS},
         "transport_distances": transport_distances.detach(),
         "posterior_entropy": posterior_entropy,
+        **training_matching_info,
+    }
+
+
+MATCH_FILTERS = ("none", "mutual")
+
+
+def _pair_operator(pair, pool_size, forward=True):
+    """Row-stochastic sparse matrix of the matching: view m -> view n if
+    ``forward``, else view n -> view m."""
+    rows = pair["rows"].detach().cpu().numpy()
+    cols = pair["cols"].detach().cpu().numpy()
+    if forward:
+        weights = pair["row_weights"].detach().cpu().numpy().astype(np.float64)
+        return csr_matrix((weights, (rows, cols)), shape=(pool_size, pool_size))
+    weights = pair["col_weights"].detach().cpu().numpy().astype(np.float64)
+    return csr_matrix((weights, (cols, rows)), shape=(pool_size, pool_size))
+
+
+def _normalized_edge_weights(scores, rows, cols, pool_size):
+    """Row- and column-normalize per-edge scores; rows or columns whose scores
+    are all zero get zero weight (those samples drop out of L_sm)."""
+    row_sum = np.bincount(rows, weights=scores, minlength=pool_size)
+    col_sum = np.bincount(cols, weights=scores, minlength=pool_size)
+    row_w = np.divide(scores, row_sum[rows], out=np.zeros_like(scores), where=row_sum[rows] > 0)
+    col_w = np.divide(scores, col_sum[cols], out=np.zeros_like(scores), where=col_sum[cols] > 0)
+    return row_w, col_w
+
+
+def refine_matchings(pairs, pool_size, cycle_consistency=False, match_filter="none"):
+    """Extensions beyond the paper, applied to the per-epoch sparse matchings.
+
+    cycle_consistency (needs >= 3 views): Eqs. (34)-(36) solve every view pair
+    independently, so the matchings can contradict each other. Each edge (i, j)
+    of pair (m, n) is rescored by how strongly the two-step paths through every
+    other view p agree with it: mean_p (A^{mp} A^{pn})_{ij}, with A the
+    row-stochastic matchings. Its new score is (direct weight) x (cycle score).
+
+    match_filter="mutual": L_sm (Eq. 35) trains on every matched pair, most of
+    which are wrong early on. Keep only mutual best matches: edge (i, j) is kept
+    when j is i's highest-scoring partner and i is j's, with weight 1.
+
+    Labels are never used. Edges keep their positions; only weights change.
+    """
+    if match_filter not in MATCH_FILTERS:
+        raise ValueError(f"match_filter must be one of {MATCH_FILTERS}")
+    if pool_size < 2 or (not cycle_consistency and match_filter == "none"):
+        return
+    num_views = 1 + max(max(pair["views"]) for pair in pairs)
+    lookup = {pair["views"]: pair for pair in pairs}
+
+    def operator(a, b):
+        if a < b:
+            return _pair_operator(lookup[(a, b)], pool_size, forward=True)
+        return _pair_operator(lookup[(b, a)], pool_size, forward=False)
+
+    new_scores = []
+    for pair in pairs:
+        m, n = pair["views"]
+        rows = pair["rows"].detach().cpu().numpy()
+        cols = pair["cols"].detach().cpu().numpy()
+        scores = 0.5 * (pair["row_weights"].detach().cpu().numpy().astype(np.float64)
+                        + pair["col_weights"].detach().cpu().numpy().astype(np.float64))
+        others = [p for p in range(num_views) if p not in (m, n)]
+        if cycle_consistency and others and rows.size:
+            cycle = csr_matrix((pool_size, pool_size))
+            for p in others:
+                cycle = cycle + operator(m, p) @ operator(p, n)
+            cycle_scores = np.asarray(cycle.tocsr()[rows.astype(np.int64, copy=True), cols.astype(np.int64, copy=True)]).ravel() / len(others)
+            scores = scores * cycle_scores
+        new_scores.append(scores)
+
+    for pair, scores in zip(pairs, new_scores):
+        rows = pair["rows"].detach().cpu().numpy()
+        cols = pair["cols"].detach().cpu().numpy()
+        if match_filter == "mutual" and rows.size:
+            row_best = np.zeros(pool_size)
+            col_best = np.zeros(pool_size)
+            np.maximum.at(row_best, rows, scores)
+            np.maximum.at(col_best, cols, scores)
+            keep = (scores > 0) & (scores >= row_best[rows]) & (scores >= col_best[cols])
+            scores = keep.astype(np.float64)
+        row_w, col_w = _normalized_edge_weights(scores, rows, cols, pool_size)
+        reference = pair["row_weights"]
+        pair["row_weights"] = torch.as_tensor(row_w, dtype=reference.dtype, device=reference.device)
+        pair["col_weights"] = torch.as_tensor(col_w, dtype=reference.dtype, device=reference.device)
+
+
+def _training_matching_diagnostics(pairs, unaligned_indices, dataset):
+    """Label-only diagnostics of the matching L_sm actually trains on (never fed
+    back): the fraction of unaligned rows that keep any weight, and the share of
+    their weight on same-label partners."""
+    view_indices = getattr(dataset, "view_indices", None)
+    labels = getattr(dataset, "labels", None)
+    unaligned = unaligned_indices.detach().cpu().numpy()
+    if view_indices is None or labels is None or unaligned.size == 0:
+        return {}
+    labels = np.asarray(labels)
+    coverage, purity = [], []
+    for pair in pairs:
+        m, n = pair["views"]
+        rows = pair["rows"].detach().cpu().numpy()
+        cols = pair["cols"].detach().cpu().numpy()
+        weights = pair["row_weights"].detach().cpu().numpy()
+        if rows.size == 0:
+            continue
+        left = labels[np.asarray(view_indices[m])[unaligned[rows]]]
+        right = labels[np.asarray(view_indices[n])[unaligned[cols]]]
+        covered = np.bincount(rows, weights=weights, minlength=unaligned.size) > 0
+        coverage.append(float(covered.mean()))
+        total = weights.sum()
+        purity.append(float((weights * (left == right)).sum() / total) if total > 0 else 0.0)
+    if not coverage:
+        return {}
+    return {
+        "train_matching_coverage": float(np.mean(coverage)),
+        "train_matching_purity": float(np.mean(purity)),
     }
 
 
@@ -337,6 +522,42 @@ MATCHING_INFO_KEYS = (
     "matching_direct_edge_fraction",
     "matching_same_component_fraction",
 )
+
+
+def _oracle_pair_state(posterior_m, posterior_n, unaligned_indices, dataset, m, n):
+    """Diagnostic: one weight-1 edge from each unaligned row of view m to the
+    row of view n that holds the same underlying sample."""
+    view_indices = getattr(dataset, "view_indices", None)
+    if view_indices is None:
+        raise ValueError("--oracle-matching needs a dataset with view_indices")
+    unaligned_np = unaligned_indices.detach().cpu().numpy()
+    pool_size = unaligned_np.size
+    device = posterior_m.device
+    samples_m = np.asarray(view_indices[m])[unaligned_np]
+    samples_n = np.asarray(view_indices[n])[unaligned_np]
+    offset_of_sample_n = {int(sample): offset for offset, sample in enumerate(samples_n)}
+    cols_np = np.array([offset_of_sample_n[int(sample)] for sample in samples_m], dtype=np.int64)
+    rows = torch.arange(pool_size, dtype=torch.long, device=device)
+    cols = torch.as_tensor(cols_np, dtype=torch.long, device=device)
+    ones = torch.ones(pool_size, dtype=posterior_m.dtype, device=device)
+    return {
+        "global_posteriors": [
+            posterior_m.index_select(0, unaligned_indices).detach(),
+            posterior_n.index_select(0, unaligned_indices).detach(),
+        ],
+        "rows": rows,
+        "cols": cols,
+        "row_weights": ones,
+        "col_weights": ones.clone(),
+        "row_ptr": np.arange(pool_size + 1, dtype=np.int64),
+        "col_order": np.argsort(cols_np, kind="stable").astype(np.int64),
+        "col_ptr": np.arange(pool_size + 1, dtype=np.int64),
+        "matching_edges": float(pool_size),
+        "matching_row_marginal_error": 0.0,
+        "matching_col_marginal_error": 0.0,
+        "matching_direct_edge_fraction": 1.0,
+        "matching_same_component_fraction": 1.0,
+    }
 
 
 def _pair_matching_state(
@@ -409,7 +630,9 @@ def train_joint_epoch(
     unaligned_matching=True,
     paired_weight=1.0,
     rec_weight=1.0,
+    update_centers=True,
 ):
+    """``update_centers=False`` (anchor freezing) keeps centers and masses fixed."""
     model.train()
     totals = {}
     batches = 0
@@ -452,11 +675,12 @@ def train_joint_epoch(
         loss.backward()
         model.centers.grad = None
         optimizer.step()
-        with torch.no_grad():
-            model.centers.add_(center_gradient, alpha=-center_learning_rate)
-            model.project_centers_()
         previous_masses = model.masses.clone()
-        model.update_masses_from_plans_(plans, momentum=momentum)
+        if update_centers:
+            with torch.no_grad():
+                model.centers.add_(center_gradient, alpha=-center_learning_rate)
+                model.project_centers_()
+            model.update_masses_from_plans_(plans, momentum=momentum)
 
         for key, value in metrics.items():
             totals[key] = totals.get(key, 0.0) + value.detach().item()
